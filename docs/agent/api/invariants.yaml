@@ -1,0 +1,319 @@
+schema_version: '1.0'
+artifact: invariants
+artifact_id: repo:invariants
+legacy_artifact_id: inv-tenzu-system-languages-v1
+scope:
+  id: scope:repo
+  kind: repo
+  source: .
+  docs_path: docs/agent/api
+status: partial
+evidence_mode: mixed
+last_validated: '2026-12-07'
+owners:
+  primary: coursework/REFACTOR-SCOPE.md
+  source_of_truth: true
+depends_on:
+  artifacts:
+  - repo:contracts
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:sort
+  kind: source
+  path: src/system/services.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 59
+  - 60
+  content: "    langs.sort(key=lambda x: (x.script_type, x.name.title()))\n    return langs"
+- id: ev:script-enum
+  kind: source
+  path: src/system/language_info.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 32
+  - 39
+  content: "class ScriptType(OrderedEnum):\n    LATIN = \"latin\"\n    CYRILLIC = \"cyrillic\"\n    GREEK = \"greek\"\n  \
+    \  HEBREW = \"hebrew\"\n    ARABIC = \"arabic\"\n    CHINESE_AND_DEVS = \"chinese_and_devs\"\n    OTHER = \"other\""
+- id: ev:unicode-order
+  kind: source
+  path: src/commons/utils/enum.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 51
+  - 55
+  content: "    def __lt__(self, other: Any) -> bool:\n        if self.__class__ is other.__class__:\n            ml = self.__class__.__members_list__()\n\
+    \            return ml.index(self) < ml.index(other)\n        return NotImplemented"
+- id: ev:find-script
+  kind: source
+  path: src/system/services.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 45
+  - 46
+  content: "        script_type = get_script_type(loc.generic_lang_code)\n        is_default = loc.code == settings.LANGUAGE_CODE"
+- id: ev:locale-source
+  kind: source
+  path: src/commons/i18n/__init__.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 48
+  - 55
+  content: "    for p in TRANSLATION_DIRECTORY.glob(\"*\"):\n        if p.is_dir():\n            language_code = translation.to_language(p.parts[-1])\n\
+    \            language_info = translation.get_language_info(language_code)\n            language_info[\"code\"] = language_code\n\
+    \            locales.append(\n                Locale(**language_info, generic_lang_code=language_code.split(\"-\")[0])\n\
+    \            )"
+- id: ev:classify
+  kind: source
+  path: src/system/language_info.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 42
+  - 55
+  content: "def get_script_type(identifier: str) -> ScriptType:\n    if identifier in i18n_choices.LATIN_LANGS:\n        return\
+    \ ScriptType.LATIN\n    if identifier in i18n_choices.CYRILLIC_LANGS:\n        return ScriptType.CYRILLIC\n    if identifier\
+    \ in i18n_choices.GREEK_LANGS:\n        return ScriptType.GREEK\n    if identifier in i18n_choices.HEBREW_LANGS:\n   \
+    \     return ScriptType.HEBREW\n    if identifier in i18n_choices.ARABIC_LANGS:\n        return ScriptType.ARABIC\n  \
+    \  if identifier in i18n_choices.CHINESE_AND_DEV_LANGS:\n        return ScriptType.CHINESE_AND_DEVS\n    return ScriptType.OTHER"
+- id: ev:direction-enum
+  kind: source
+  path: src/system/language_info.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 27
+  - 29
+  content: "class TextDirection(Enum):\n    RTL = \"rtl\"\n    LTR = \"ltr\""
+- id: ev:make-response
+  kind: source
+  path: src/system/services.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 49
+  - 56
+  content: "            LanguageInfo(\n                code=loc.code,\n                name=loc.name_local,\n            \
+    \    english_name=loc.name,\n                text_direction=TextDirection.RTL if loc.bidi else TextDirection.LTR,\n  \
+    \              is_default=is_default,\n                script_type=script_type,\n            )"
+- id: ev:alias
+  kind: source
+  path: src/base/serializers/__init__.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 29
+  - 34
+  content: "    model_config = ConfigDict(\n        alias_generator=to_camel,\n        validate_by_name=True,\n        validate_by_alias=True,\n\
+    \        from_attributes=True,\n    )"
+- id: ev:route
+  kind: source
+  path: src/system/api.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 34
+  - 41
+  content: "@system_router.get(\n    \"/system/languages\",\n    url_name=\"system.languages.list\",\n    summary=\"List system\
+    \ available languages\",\n    response=BaseDataSchema[list[LanguageSerializer]],\n    auth=None,\n    by_alias=True,\n\
+    )"
+- id: ev:envelope
+  kind: source
+  path: src/base/serializers/__init__.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 40
+  - 49
+  content: "class BaseDataSchema(BaseSchema, Generic[RootModel]):\n    \"\"\"\n    Utility class to nest given object into\
+    \ a {data: } structure\n    \"\"\"\n\n    data: RootModel\n\n    @staticmethod\n    def resolve_data(obj, context):\n\
+    \        return obj"
+- id: ev:empty
+  kind: source
+  path: src/system/services.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 43
+  - 44
+  content: "    langs: list[LanguageInfo] = []\n    for loc in i18n.get_locales():"
+- id: ev:schema-fields
+  kind: source
+  path: src/system/serializers.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 26
+  - 32
+  content: "class LanguageSerializer(BaseSchema):\n    code: str\n    name: str\n    english_name: str\n    script_type: ScriptType\n\
+    \    text_direction: TextDirection\n    is_default: bool"
+- id: ev:test-empty
+  kind: source
+  path: src/tests/system/test_languages_contract.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 124
+  - 124
+  content: '    assert body == {"data": []}'
+- id: ev:test-full
+  kind: source
+  path: src/tests/system/test_languages_contract.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 64
+  - 64
+  content: 'async def test_list_languages_full_payload(async_client, configure_languages):'
+- id: ev:test-variant
+  kind: source
+  path: src/tests/system/test_languages_contract.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 128
+  - 128
+  content: 'async def test_list_languages_default_matches_full_code(async_client, configure_languages):'
+- id: ev:test-groups
+  kind: source
+  path: src/tests/system/test_languages_contract.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 153
+  - 153
+  content: 'async def test_list_languages_other_script_groups(async_client, configure_languages):'
+- id: ev:test-admin
+  kind: source
+  path: src/tests/system/test_languages_contract.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 199
+  - 199
+  content: 'def test_language_service_preserves_admin_choice_attributes(configure_languages):'
+- id: ev:verified-language-post-change
+  kind: verified_differential
+  path: coursework/evidence/03-refactor/post-runs/20261207T041601Z-16f82eb7/baseline-differential.json
+  symbol: null
+  command: pwsh -NoProfile -File coursework/run-language-post-refactor.ps1
+  observation: 2 项原有测试和 6 项契约与 Admin 检查通过；5 份客户端快照、独立回环 HTTP 和 OpenAPI 前后字节一致。
+  confidence: high
+unknowns: []
+invariants:
+- id: invariant:system-languages-001
+  legacy_id: inv-001
+  statement: 先按 ScriptType 声明顺序，再按本地名称的 Python Unicode str.title() 值；并列键保留输入顺序。
+  contract_ref: contract:system-languages-get
+  status: current
+  evidence_refs:
+  - ev:sort
+  - ev:script-enum
+  - ev:unicode-order
+  - ev:test-full
+  - ev:test-groups
+  - ev:test-admin
+- id: invariant:system-languages-002
+  legacy_id: inv-002
+  statement: isDefault 等于完整 loc.code 与 settings.LANGUAGE_CODE 直接比较的结果。
+  contract_ref: contract:system-languages-get
+  status: current
+  evidence_refs:
+  - ev:find-script
+  - ev:test-variant
+- id: invariant:system-languages-003
+  legacy_id: inv-003
+  statement: 按 generic_lang_code 分类；语言条目由完整 code 按首个连字符分段；未识别分类为 other。
+  contract_ref: contract:system-languages-get
+  status: current
+  evidence_refs:
+  - ev:find-script
+  - ev:locale-source
+  - ev:classify
+  - ev:test-full
+- id: invariant:system-languages-004
+  legacy_id: inv-004
+  statement: loc.bidi 为真值时输出 rtl，否则 ltr。
+  contract_ref: contract:system-languages-get
+  status: current
+  evidence_refs:
+  - ev:direction-enum
+  - ev:make-response
+  - ev:test-full
+- id: invariant:system-languages-005
+  legacy_id: inv-005
+  statement: 由 BaseSchema 的 to_camel 和路由 by_alias 输出 JSON 别名。
+  contract_ref: contract:system-languages-get
+  status: current
+  evidence_refs:
+  - ev:alias
+  - ev:route
+  - ev:test-full
+- id: invariant:system-languages-006
+  legacy_id: inv-006
+  statement: 成功响应以 data 包装列表。
+  contract_ref: contract:system-languages-get
+  status: current
+  evidence_refs:
+  - ev:envelope
+  - ev:route
+  - ev:test-full
+- id: invariant:system-languages-007
+  legacy_id: inv-007
+  statement: '空语言输入得到 200 与 data: []。'
+  contract_ref: contract:system-languages-get
+  status: current
+  evidence_refs:
+  - ev:empty
+  - ev:sort
+  - ev:test-empty
+- id: invariant:system-languages-008
+  legacy_id: inv-008
+  statement: 六个字段为必填且不可为 null。普通字符串允许空字符串，源码无最小长度限制。
+  contract_ref: contract:system-languages-get
+  status: current
+  evidence_refs:
+  - ev:schema-fields
+  - ev:test-full

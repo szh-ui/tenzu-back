@@ -1,0 +1,198 @@
+schema_version: '1.0'
+artifact: dependency_rules
+artifact_id: repo:dependency-rules
+legacy_artifact_id: dep-tenzu-system-languages-v1
+scope:
+  id: scope:repo
+  kind: repo
+  source: .
+  docs_path: docs/agent/api
+status: partial
+evidence_mode: mixed
+last_validated: '2026-12-07'
+owners:
+  primary: coursework/REFACTOR-SCOPE.md
+  source_of_truth: true
+depends_on:
+  artifacts:
+  - repo:architecture
+  - repo:contracts
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:route-call
+  kind: source
+  path: src/system/api.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 43
+  - 43
+  content: '    return system_services.get_available_languages_info()'
+- id: ev:service-import
+  kind: source
+  path: src/system/services.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 25
+  - 25
+  content: from system.language_info import LanguageInfo, TextDirection, get_script_type
+- id: ev:make-response
+  kind: source
+  path: src/system/services.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 49
+  - 56
+  content: "            LanguageInfo(\n                code=loc.code,\n                name=loc.name_local,\n            \
+    \    english_name=loc.name,\n                text_direction=TextDirection.RTL if loc.bidi else TextDirection.LTR,\n  \
+    \              is_default=is_default,\n                script_type=script_type,\n            )"
+- id: ev:auth-example
+  kind: source
+  path: src/auth/services/__init__.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 56
+  - 56
+  content: '    return AuthConfigSerializer.model_validate(get_socialaccount_config_data(request))'
+- id: ev:user-example
+  kind: source
+  path: src/users/services/__init__.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 476
+  - 476
+  content: '    return UserDeleteInfoSerializer('
+- id: ev:admin
+  kind: source
+  path: src/users/admin.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 131
+  - 132
+  content: "                    (lang.code, lang.english_name)\n                    for lang in get_available_languages_info()"
+- id: ev:no-serializer-reverse
+  kind: command
+  path: coursework/evidence/01-recon/source-evidence-checks.txt
+  symbol: null
+  command: git --no-optional-locks grep -n -E -e (^[[:space:]]*(from[[:space:]]+system[.]services|from[[:space:]]+system[[:space:]]+import[[:space:]]+services|import[[:space:]]+system[.]services))
+    -- src/system/serializers.py
+  observation: '仅核查 system/serializers.py 的直接导入。 Exit code: 1.'
+  confidence: medium
+  log_section: direct serializers-to-services imports
+- id: ev:no-i18n-reverse
+  kind: command
+  path: coursework/evidence/01-recon/source-evidence-checks.txt
+  symbol: null
+  command: git --no-optional-locks grep -n -E -e ^[[:space:]]*(from|import)[[:space:]]+system([.[:space:]]|$) -- src/commons/i18n
+  observation: '仅核查 commons/i18n 直接导入。 Exit code: 1.'
+  confidence: medium
+  log_section: direct shared i18n-to-system imports
+- id: ev:no-base-domain
+  kind: command
+  path: coursework/evidence/01-recon/source-evidence-checks.txt
+  symbol: null
+  command: git --no-optional-locks grep -n -E -e LanguageSerializer|ScriptType|TextDirection|from[[:space:]]+system|import[[:space:]]+system
+    -- src/base/serializers/__init__.py
+  observation: '仅核查基类模块的语言接口标识或 system 导入。 Exit code: 1.'
+  confidence: medium
+  log_section: language-specific symbols in the generic base schema
+- id: ev:consumers
+  kind: command
+  path: coursework/evidence/01-recon/source-evidence-checks.txt
+  symbol: null
+  command: git --no-optional-locks grep -n -E -e get_available_languages_info|get_script_type|LanguageSerializer -- src
+  observation: '只枚举仓库 src 下可见静态引用，外部消费者待确认。 Exit code: 0.'
+  confidence: medium
+  log_section: service consumers in tracked and newly added files
+- id: ev:verified-language-post-change
+  kind: verified_differential
+  path: coursework/evidence/03-refactor/post-runs/20261207T041601Z-16f82eb7/baseline-differential.json
+  symbol: null
+  command: pwsh -NoProfile -File coursework/run-language-post-refactor.ps1
+  observation: 2 项原有测试和 6 项契约与 Admin 检查通过；5 份客户端快照、独立回环 HTTP 和 OpenAPI 前后字节一致。
+  confidence: high
+unknowns:
+- dr-002 仅适用于已批准的语言列表服务边界；仓库外消费者未纳入检索。
+layers:
+- system.api
+- system.services
+- system.serializers
+- commons.i18n
+- base.serializers
+- system.language_info
+rules:
+- id: dr-001
+  status: observed
+  description: 路由负责 HTTP 入口和把结果交给 schema，分类、默认设置和排序留在服务。
+  evidence_refs:
+  - ev:route-call
+  - ev:service-import
+- id: dr-002
+  status: observed
+  description: 在语言列表路径解除 system.services 对 system.serializers 的直接依赖。保留 Admin 所用字段属性。项目其他领域有服务构造 schema 的既有用法。
+  related_refs:
+  - contract:system-languages-get
+  - contract:system-languages-admin-choice
+  evidence_refs:
+  - ev:service-import
+  - ev:make-response
+  - ev:auth-example
+  - ev:user-example
+  - ev:admin
+  - ev:verified-language-post-change
+- id: dr-003
+  status: observed
+  description: 在 system/serializers.py 未检出对 system.services 的直接导入。
+  evidence_refs:
+  - ev:no-serializer-reverse
+- id: dr-004
+  status: observed
+  description: 在 commons/i18n 未检出 system 的直接导入。
+  evidence_refs:
+  - ev:no-i18n-reverse
+- id: dr-005
+  status: observed
+  description: 通用 BaseSchema 未检出语言接口专属依赖。
+  evidence_refs:
+  - ev:no-base-domain
+allowed_dependencies:
+- from: system.api
+  to: system.services
+- from: system.api
+  to: system.serializers
+- from: system.services
+  to: commons.i18n
+- from: system.api
+  to: system.language_info
+- from: system.services
+  to: system.language_info
+- from: system.serializers
+  to: system.language_info
+violations: []
+coupling_hotspots:
+- rule_ref: dr-002
+  status: resolved
+  description: 重构前服务构造 LanguageSerializer。当前只依赖中立模块与 i18n，保留 Admin 属性访问；验证差异见前后对照。
+  evidence_refs:
+  - ev:service-import
+  - ev:make-response
+  - ev:consumers
+  - ev:verified-language-post-change

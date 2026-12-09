@@ -1,0 +1,238 @@
+schema_version: '1.0'
+artifact: architecture
+artifact_id: repo:architecture
+legacy_artifact_id: arch-tenzu-system-languages-v1
+scope:
+  id: scope:repo
+  kind: repo
+  source: .
+  docs_path: docs/agent/api
+status: partial
+evidence_mode: mixed
+last_validated: '2026-12-07'
+owners:
+  primary: coursework/REFACTOR-SCOPE.md
+  source_of_truth: true
+depends_on:
+  artifacts:
+  - repo:repo-inventory
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:mount
+  kind: source
+  path: src/configurations/urls.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 50
+  - 50
+  content: '    path(f"api/{settings.API_VERSION}/", api.urls),'
+- id: ev:register
+  kind: source
+  path: src/configurations/api.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 157
+  - 157
+  content: api.add_router("", tags=["system"], router=system_router)
+- id: ev:route
+  kind: source
+  path: src/system/api.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 34
+  - 41
+  content: "@system_router.get(\n    \"/system/languages\",\n    url_name=\"system.languages.list\",\n    summary=\"List system\
+    \ available languages\",\n    response=BaseDataSchema[list[LanguageSerializer]],\n    auth=None,\n    by_alias=True,\n\
+    )"
+- id: ev:route-call
+  kind: source
+  path: src/system/api.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 43
+  - 43
+  content: '    return system_services.get_available_languages_info()'
+- id: ev:cache
+  kind: source
+  path: src/system/services.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 28
+  - 29
+  content: '@functools.lru_cache
+
+    def get_available_languages_info() -> list[LanguageInfo]:'
+- id: ev:locale-cache
+  kind: source
+  path: src/commons/i18n/__init__.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 39
+  - 40
+  content: '@functools.cache
+
+    def get_locales() -> list[Locale]:'
+- id: ev:locale-source
+  kind: source
+  path: src/commons/i18n/__init__.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 48
+  - 55
+  content: "    for p in TRANSLATION_DIRECTORY.glob(\"*\"):\n        if p.is_dir():\n            language_code = translation.to_language(p.parts[-1])\n\
+    \            language_info = translation.get_language_info(language_code)\n            language_info[\"code\"] = language_code\n\
+    \            locales.append(\n                Locale(**language_info, generic_lang_code=language_code.split(\"-\")[0])\n\
+    \            )"
+- id: ev:service-import
+  kind: source
+  path: src/system/services.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 25
+  - 25
+  content: from system.language_info import LanguageInfo, TextDirection, get_script_type
+- id: ev:admin
+  kind: source
+  path: src/users/admin.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 131
+  - 132
+  content: "                    (lang.code, lang.english_name)\n                    for lang in get_available_languages_info()"
+- id: ev:health
+  kind: source
+  path: src/configurations/api.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 150
+  - 151
+  content: "def healthcheck(request):\n    return HTTP_200_OK"
+- id: ev:no-local-counters
+  kind: command
+  path: coursework/evidence/01-recon/source-evidence-checks.txt
+  symbol: null
+  command: git --no-optional-locks grep -n -E -e \b(logging|logger|structlog|statsd|prometheus_client|metrics|metric|telemetry|opentelemetry)\b
+    -- src/system/api.py src/system/services.py
+  observation: '只在两个模块检索显式日志与指标标识；框架、中间件及动态调用未检查。 Exit code: 1.'
+  confidence: medium
+  log_section: direct local logging and metrics names
+- id: ev:verified-language-post-change
+  kind: verified_differential
+  path: coursework/evidence/03-refactor/post-runs/20261207T041601Z-16f82eb7/baseline-differential.json
+  symbol: null
+  command: pwsh -NoProfile -File coursework/run-language-post-refactor.ps1
+  observation: 2 项原有测试和 6 项契约与 Admin 检查通过；5 份客户端快照、独立回环 HTTP 和 OpenAPI 前后字节一致。
+  confidence: high
+- id: ev:neutral-language-types
+  kind: source
+  path: src/system/language_info.py
+  symbol: LanguageInfo
+  command: null
+  observation: 中立模块定义语言元数据对象，并持有脚本类型、方向及纯分类逻辑。
+  confidence: high
+  lines:
+  - 58
+  - 65
+unknowns:
+- 回环 HTTP 兼容性已验证；未评估启动时延或生产环境容量。
+architecture:
+  style: Django 模块化单体。使用 Django Ninja 组装公开 API。
+  style_rationale: 路由配置聚合领域路由。服务保留分类、默认标记与排序，返回中立的 LanguageInfo；HTTP 输出由既有 schema 处理。
+  alternatives_considered:
+  - 保留既有服务返回类型
+  - 提取窄范围的语言结果类型，API 保持现有 schema
+  boundaries:
+  - 公开 HTTP GET
+  - 服务与序列化
+  - 本地语言目录
+  - Django Admin 调用
+  reliability_expectations:
+    availability_target: null
+    degradation_strategy: 保留当前语言扫描行为。缓存命中与填充行为按现状。
+  observability_expectations:
+    logs: 限定源码检索未见直接日志调用。上层日志未纳入结论。
+    metrics: null
+    traces: null
+    alerts: null
+  security_assumptions:
+  - 该 GET 路由声明 auth=None。响应来源为受控语言元数据和配置。
+components:
+- id: component:system-languages-api
+  path: src/system/api.py
+  evidence_refs:
+  - ev:route
+  - ev:route-call
+- id: component:system-languages-service
+  path: src/system/services.py
+  evidence_refs:
+  - ev:service-import
+  - ev:cache
+- id: component:system-languages-schema
+  path: src/system/serializers.py
+  evidence_refs:
+  - ev:route
+  - ev:verified-language-post-change
+- id: component:i18n
+  path: src/commons/i18n/__init__.py
+  evidence_refs:
+  - ev:locale-source
+- id: component:user-admin
+  path: src/users/admin.py
+  evidence_refs:
+  - ev:admin
+- id: component:system-language-info
+  path: src/system/language_info.py
+  evidence_refs:
+  - ev:neutral-language-types
+dependency_direction:
+  observed: 当前 route -> service -> i18n/中立语言类型，route -> serializer，serializer -> 中立语言类型，Admin -> service。
+  proposed: 本次批准并验证的语言列表局部调整；不推广为其他领域的全局架构约束。
+execution_flows:
+- id: flow:system-languages-get
+  contract_ref: contract:system-languages-get
+  steps:
+  - Django URL 挂载
+  - Ninja 路由
+  - 读缓存或构造语言数据
+  - 按别名序列化 data
+  evidence_refs:
+  - ev:mount
+  - ev:route
+  - ev:cache
+side_effect_boundaries:
+- kind: filesystem
+  path: src/commons/i18n/__init__.py
+  description: 首次读取本地语言目录。故障行为和框架层影响待确认。
+  evidence_refs:
+  - ev:locale-source

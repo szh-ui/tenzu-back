@@ -1,0 +1,209 @@
+schema_version: '1.0'
+artifact: testing_strategy
+artifact_id: repo:testing-strategy
+legacy_artifact_id: null
+scope:
+  id: scope:repo
+  kind: repo
+  source: .
+  docs_path: docs/agent/api
+status: partial
+evidence_mode: mixed
+last_validated: '2026-12-07'
+owners:
+  primary: coursework/REFACTOR-SCOPE.md
+  source_of_truth: true
+depends_on:
+  artifacts:
+  - repo:contracts
+  - repo:invariants
+  - repo:dependency-rules
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:test-full
+  kind: source
+  path: src/tests/system/test_languages_contract.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 64
+  - 64
+  content: 'async def test_list_languages_full_payload(async_client, configure_languages):'
+- id: ev:test-empty
+  kind: source
+  path: src/tests/system/test_languages_contract.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 124
+  - 124
+  content: '    assert body == {"data": []}'
+- id: ev:test-variant
+  kind: source
+  path: src/tests/system/test_languages_contract.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 128
+  - 128
+  content: 'async def test_list_languages_default_matches_full_code(async_client, configure_languages):'
+- id: ev:test-groups
+  kind: source
+  path: src/tests/system/test_languages_contract.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 153
+  - 153
+  content: 'async def test_list_languages_other_script_groups(async_client, configure_languages):'
+- id: ev:test-post
+  kind: source
+  path: src/tests/system/test_languages_contract.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 193
+  - 195
+  content: "    assert response.status_code == 405\n    assert response.headers[\"Allow\"] == \"GET\"\n    assert response.content\
+    \ == b\"Method not allowed\""
+- id: ev:test-admin
+  kind: source
+  path: src/tests/system/test_languages_contract.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 199
+  - 199
+  content: 'def test_language_service_preserves_admin_choice_attributes(configure_languages):'
+- id: ev:no-io-test
+  kind: command
+  path: coursework/evidence/01-recon/source-evidence-checks.txt
+  symbol: null
+  command: git --no-optional-locks grep -n -E -e OSError|PermissionError|TRANSLATION_DIRECTORY|side_effect.*glob -- src/tests/system
+  observation: '仅核查 tests/system 中显式文件系统异常检索词，未推断全库覆盖。 Exit code: 1.'
+  confidence: medium
+  log_section: filesystem error simulation in system tests
+- id: ev:locale-source
+  kind: source
+  path: src/commons/i18n/__init__.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 48
+  - 55
+  content: "    for p in TRANSLATION_DIRECTORY.glob(\"*\"):\n        if p.is_dir():\n            language_code = translation.to_language(p.parts[-1])\n\
+    \            language_info = translation.get_language_info(language_code)\n            language_info[\"code\"] = language_code\n\
+    \            locales.append(\n                Locale(**language_info, generic_lang_code=language_code.split(\"-\")[0])\n\
+    \            )"
+- id: ev:pytest
+  kind: source
+  path: src/pytest.ini
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 2
+  - 2
+  content: addopts = -vvv --reuse-db --create-db --ignore=tests/integration --ignore=tests/unit --ds=tests.settings_test -n
+    logical
+- id: ev:verified-language-baseline
+  kind: verified_summary
+  path: coursework/evidence/02-baseline/VERIFIED-BASELINE.md
+  symbol: null
+  command: pwsh -NoProfile -File coursework/run-language-baseline-ecr.ps1
+  observation: Windows Docker 隔离基线完成。原有测试 2 项、新增契约与 Admin 检查 6 项均通过； 已保存 5 份 Django 测试客户端快照，并独立记录真实回环 HTTP GET 200、POST 405。
+    初始 Docker Hub 认证连接超时；成功运行使用摘要一致的官方 ECR 镜像。
+  confidence: high
+- id: ev:verified-language-post-change
+  kind: verified_differential
+  path: coursework/evidence/03-refactor/post-runs/20261207T041601Z-16f82eb7/baseline-differential.json
+  symbol: null
+  command: pwsh -NoProfile -File coursework/run-language-post-refactor.ps1
+  observation: 2 项原有测试和 6 项契约与 Admin 检查通过；5 份客户端快照、独立回环 HTTP 和 OpenAPI 前后字节一致。
+  confidence: high
+- id: ev:verified-comprehensive-comparison
+  kind: verified_comparison
+  path: coursework/evidence/03-refactor/post-runs/20261207T041601Z-16f82eb7/comprehensive-differential.json
+  symbol: null
+  command: null
+  observation: 以原始四个组件文件只读挂载作同环境对照，逐项结果一致。
+  confidence: high
+unknowns:
+- 默认套件前后各 1561 通过、相同 8 失败；另查 unit 和 integration 目录，前后分别相同 10、2 项收集错误。未修复这些非重构范围异常。
+test_structure:
+- path: src/tests/system/test_languages_contract.py
+  scenarios:
+  - 完整列表与七类文字体系
+  - 空列表
+  - 默认语言不匹配
+  - POST 拒绝
+  - 服务结果支持 Admin 属性及并列键顺序
+  evidence_refs:
+  - ev:test-full
+  - ev:test-empty
+  - ev:test-variant
+  - ev:test-groups
+  - ev:test-post
+  - ev:test-admin
+quality_attribute_coverage:
+- attribute: HTTP 兼容性
+  related_refs:
+  - contract:system-languages-get
+  - contract:system-languages-post
+  - invariant:system-languages-001
+  - invariant:system-languages-002
+  - invariant:system-languages-003
+  - invariant:system-languages-004
+  - invariant:system-languages-005
+  - invariant:system-languages-006
+  - invariant:system-languages-007
+  - invariant:system-languages-008
+  status: observed
+coverage_gaps:
+- title: 文件系统异常
+  status: outside_scope
+  rationale: 目录扫描用于取得输入，本次职责拆分保持扫描及异常传播路径。更改回退会改变空列表与错误含义。
+  evidence_refs:
+  - ev:no-io-test
+  - ev:locale-source
+risk_to_test_priorities:
+- priority: high
+  related_refs:
+  - contract:system-languages-get
+  - contract:system-languages-post
+  - dr-002
+  - contract:system-languages-admin-choice
+known_blockers:
+- 默认全套件仍有原始代码同现的 8 个导入/BlockNote 失败；主动收集的旧单元/集成测试同样有导入错误。
+test_plans:
+- id: testplan:system-languages-baseline
+  objective: 已完成定向原有/契约测试、五份客户端快照、独立真实回环 HTTP 与 OpenAPI 的前后对照。
+  layer: http
+  related_refs:
+  - contract:system-languages-get
+  - contract:system-languages-post
+  - contract:system-languages-admin-choice
+  - dr-002
+  evidence_refs:
+  - ev:test-full
+  - ev:test-post
+  - ev:test-admin
+  - ev:pytest
+  - ev:verified-language-baseline
+  - ev:verified-language-post-change
