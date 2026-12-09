@@ -1,0 +1,112 @@
+Source search log, 2026-12-02 (Asia/Shanghai).
+Repository scope is the path list shown for each command.
+Exit 1 means no lines matched in those paths. Dynamic imports, framework middleware, and external dependencies are outside the negative checks.
+
+## configuration and healthcheck
+git --no-optional-locks grep -n -E -e healthcheck|system_router|API_VERSION -- src/configurations/api.py src/configurations/urls.py src/configurations/conf/__init__.py
+Exit code: 0
+src/configurations/api.py:52:from system.api import system_router
+src/configurations/api.py:64:    version=settings.API_VERSION,
+src/configurations/api.py:143:    "/healthcheck",
+src/configurations/api.py:150:def healthcheck(request):
+src/configurations/api.py:157:api.add_router("", tags=["system"], router=system_router)
+src/configurations/conf/__init__.py:86:    API_VERSION: str = "v1"
+src/configurations/urls.py:50:    path(f"api/{settings.API_VERSION}/", api.urls),
+
+## service consumers in tracked and newly added files
+git --no-optional-locks grep -n -E -e get_available_languages_info|get_script_type|LanguageSerializer -- src
+Exit code: 0
+src/system/api.py:24:from system.serializers import LanguageSerializer
+src/system/api.py:37:    response=BaseDataSchema[list[LanguageSerializer]],
+src/system/api.py:41:async def list_languages(request) -> list[LanguageSerializer]:
+src/system/api.py:42:    return system_services.get_available_languages_info()
+src/system/serializers.py:41:def get_script_type(identifier: str) -> ScriptType:
+src/system/serializers.py:57:class LanguageSerializer(BaseSchema):
+src/system/services.py:26:    LanguageSerializer,
+src/system/services.py:28:    get_script_type,
+src/system/services.py:33:def get_available_languages_info() -> list[LanguageSerializer]:
+src/system/services.py:43:    :return a list of `LanguageSerializer` objects
+src/system/services.py:44:    :rtype list[system.serializers.LanguageSerializer]
+src/system/services.py:47:    langs: list[LanguageSerializer] = []
+src/system/services.py:49:        script_type = get_script_type(loc.generic_lang_code)
+src/system/services.py:53:            LanguageSerializer(
+src/tests/system/test_languages_contract.py:27:from system.services import get_available_languages_info
+src/tests/system/test_languages_contract.py:39:        get_available_languages_info.cache_clear()
+src/tests/system/test_languages_contract.py:42:    get_available_languages_info.cache_clear()
+src/tests/system/test_services.py:27:def test_get_available_languages_info_return_sorted_list():
+src/tests/system/test_services.py:70:        system_services.get_available_languages_info.cache_clear()  # prevent lru_cache from provoking flaky test
+src/tests/system/test_services.py:72:            lang.code for lang in system_services.get_available_languages_info()
+src/users/admin.py:31:from system.services import get_available_languages_info
+src/users/admin.py:132:                    for lang in get_available_languages_info()
+
+## representative services importing and building schemas
+git --no-optional-locks grep -n -E -e AuthConfigSerializer|VerificationInfoSerializer|UserDeleteInfoSerializer -- src/auth/services/__init__.py src/users/services/__init__.py
+Exit code: 0
+src/auth/services/__init__.py:21:from auth.serializers import AuthConfigSerializer
+src/auth/services/__init__.py:51:def get_auth_config(request) -> AuthConfigSerializer:
+src/auth/services/__init__.py:56:    return AuthConfigSerializer.model_validate(get_socialaccount_config_data(request))
+src/users/services/__init__.py:51:from users.serializers import UserDeleteInfoSerializer, VerificationInfoSerializer
+src/users/services/__init__.py:220:) -> VerificationInfoSerializer:
+src/users/services/__init__.py:244:async def verify_user_from_token(token: str) -> VerificationInfoSerializer:
+src/users/services/__init__.py:275:    return VerificationInfoSerializer(
+src/users/services/__init__.py:450:async def get_user_delete_info(user: User) -> UserDeleteInfoSerializer:
+src/users/services/__init__.py:476:    return UserDeleteInfoSerializer(
+
+## direct local logging and metrics names
+git --no-optional-locks grep -n -E -e \b(logging|logger|structlog|statsd|prometheus_client|metrics|metric|telemetry|opentelemetry)\b -- src/system/api.py src/system/services.py
+Exit code: 1
+(stdout empty)
+
+## direct serializers-to-services imports
+git --no-optional-locks grep -n -E -e (^[[:space:]]*(from[[:space:]]+system[.]services|from[[:space:]]+system[[:space:]]+import[[:space:]]+services|import[[:space:]]+system[.]services)) -- src/system/serializers.py
+Exit code: 1
+(stdout empty)
+
+## direct shared i18n-to-system imports
+git --no-optional-locks grep -n -E -e ^[[:space:]]*(from|import)[[:space:]]+system([.[:space:]]|$) -- src/commons/i18n
+Exit code: 1
+(stdout empty)
+
+## language-specific symbols in the generic base schema
+git --no-optional-locks grep -n -E -e LanguageSerializer|ScriptType|TextDirection|from[[:space:]]+system|import[[:space:]]+system -- src/base/serializers/__init__.py
+Exit code: 1
+(stdout empty)
+
+## filesystem error simulation in system tests
+git --no-optional-locks grep -n -E -e OSError|PermissionError|TRANSLATION_DIRECTORY|side_effect.*glob -- src/tests/system
+Exit code: 1
+(stdout empty)
+
+## locale discovery, classification membership and ordering
+git --no-optional-locks grep -n -E -e "TRANSLATION_DIRECTORY|generic_lang_code|class OrderedEnum|def __lt__|CHINESE_AND_DEV_LANGS|langs.sort|alias_generator=to_camel|by_alias=True" -- src/system src/commons/i18n src/commons/utils/enum.py src/base/serializers/__init__.py
+Exit code: 0
+src/base/serializers/__init__.py:30:        alias_generator=to_camel,
+src/base/serializers/__init__.py:32:        validate_by_alias=True,
+src/commons/i18n/__init__.py:26:TRANSLATION_DIRECTORY = BASE_DIR / "locale"
+src/commons/i18n/__init__.py:32:    generic_lang_code: str
+src/commons/i18n/__init__.py:48:    for p in TRANSLATION_DIRECTORY.glob("*"):
+src/commons/i18n/__init__.py:54:                Locale(**language_info, generic_lang_code=language_code.split("-")[0])
+src/commons/i18n/choices.py:60:CHINESE_AND_DEV_LANGS: Final[list[str]] = [
+src/commons/utils/enum.py:26:class OrderedEnum(Enum):
+src/commons/utils/enum.py:51:    def __lt__(self, other: Any) -> bool:
+src/system/api.py:39:    by_alias=True,
+src/system/serializers.py:52:    if identifier in i18n_choices.CHINESE_AND_DEV_LANGS:
+src/system/services.py:49:        script_type = get_script_type(loc.generic_lang_code)
+src/system/services.py:63:    langs.sort(key=lambda x: (x.script_type, x.name.title()))
+
+## contract test definitions and error-path assertions
+git --no-optional-locks grep -n -E -e "async def test_list_languages|assert response.status_code|Content-Type|Allow" -- src/tests/system/test_languages_contract.py
+Exit code: 0
+src/tests/system/test_languages_contract.py:54:            "content_type": response.headers["Content-Type"],
+src/tests/system/test_languages_contract.py:55:            "allow": response.headers.get("Allow"),
+src/tests/system/test_languages_contract.py:64:async def test_list_languages_full_payload(async_client, configure_languages):
+src/tests/system/test_languages_contract.py:76:    assert response.status_code == 200
+src/tests/system/test_languages_contract.py:118:async def test_list_languages_empty(async_client, configure_languages):
+src/tests/system/test_languages_contract.py:122:    assert response.status_code == 200
+src/tests/system/test_languages_contract.py:128:async def test_list_languages_default_matches_full_code(async_client, configure_languages):
+src/tests/system/test_languages_contract.py:135:    assert response.status_code == 200
+src/tests/system/test_languages_contract.py:153:async def test_list_languages_other_script_groups(async_client, configure_languages):
+src/tests/system/test_languages_contract.py:165:    assert response.status_code == 200
+src/tests/system/test_languages_contract.py:190:async def test_list_languages_rejects_post(async_client):
+src/tests/system/test_languages_contract.py:193:    assert response.status_code == 405
+src/tests/system/test_languages_contract.py:194:    assert response.headers["Allow"] == "GET"

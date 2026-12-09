@@ -1,0 +1,106 @@
+{
+  "components": {
+    "schemas": {
+      "BaseDataSchema_list_LanguageSerializer__": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/LanguageSerializer"
+            },
+            "title": "Data",
+            "type": "array"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "BaseDataSchema[list[LanguageSerializer]]",
+        "type": "object"
+      },
+      "LanguageSerializer": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "englishName": {
+            "title": "Englishname",
+            "type": "string"
+          },
+          "isDefault": {
+            "title": "Isdefault",
+            "type": "boolean"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "scriptType": {
+            "$ref": "#/components/schemas/ScriptType"
+          },
+          "textDirection": {
+            "$ref": "#/components/schemas/TextDirection"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "englishName",
+          "scriptType",
+          "textDirection",
+          "isDefault"
+        ],
+        "title": "LanguageSerializer",
+        "type": "object"
+      },
+      "ScriptType": {
+        "enum": [
+          "latin",
+          "cyrillic",
+          "greek",
+          "hebrew",
+          "arabic",
+          "chinese_and_devs",
+          "other"
+        ],
+        "title": "ScriptType",
+        "type": "string"
+      },
+      "TextDirection": {
+        "enum": [
+          "rtl",
+          "ltr"
+        ],
+        "title": "TextDirection",
+        "type": "string"
+      }
+    }
+  },
+  "kind": "language-openapi-loopback",
+  "openapi": "3.1.0",
+  "path": "/api/v1/system/languages",
+  "path_item": {
+    "get": {
+      "operationId": "system_api_list_languages",
+      "parameters": [],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BaseDataSchema_list_LanguageSerializer__"
+              }
+            }
+          },
+          "description": "OK"
+        }
+      },
+      "summary": "List system available languages",
+      "tags": [
+        "system"
+      ]
+    }
+  },
+  "root_security": null,
+  "spec_path": "/api/v1/openapi.json"
+}

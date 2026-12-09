@@ -1,0 +1,73 @@
+{
+  "original_fixture_comparator_exit": 0,
+  "cases": [
+    {
+      "name": "fixture/list-languages.json",
+      "canonical_json_equal": true,
+      "byte_equal": true,
+      "before_sha256": "6b1c0dfd7d24366d34c55eb6549aa04e99f8d6247c630f4f81466d9219d2af41",
+      "after_sha256": "6b1c0dfd7d24366d34c55eb6549aa04e99f8d6247c630f4f81466d9219d2af41"
+    },
+    {
+      "name": "fixture/no-languages.json",
+      "canonical_json_equal": true,
+      "byte_equal": true,
+      "before_sha256": "6a6cf650eaec6523578796cd2158ea70ec12c7670bdcf5b2c5c3a1120b91132a",
+      "after_sha256": "6a6cf650eaec6523578796cd2158ea70ec12c7670bdcf5b2c5c3a1120b91132a"
+    },
+    {
+      "name": "fixture/other-scripts.json",
+      "canonical_json_equal": true,
+      "byte_equal": true,
+      "before_sha256": "5a58884e28939ab4c46aaaf02970319078a4a070f8350e584dd90ea14367a4dc",
+      "after_sha256": "5a58884e28939ab4c46aaaf02970319078a4a070f8350e584dd90ea14367a4dc"
+    },
+    {
+      "name": "fixture/unmatched-default.json",
+      "canonical_json_equal": true,
+      "byte_equal": true,
+      "before_sha256": "b0d1889099eae9e598e3d1cbb1d416e90f75789933e6ad5df43a58c8ee05df96",
+      "after_sha256": "b0d1889099eae9e598e3d1cbb1d416e90f75789933e6ad5df43a58c8ee05df96"
+    },
+    {
+      "name": "fixture/unsupported-method.json",
+      "canonical_json_equal": true,
+      "byte_equal": true,
+      "before_sha256": "d53772f908ee2ccb5fbdaa1d055215219006578f4eff2fcd92b311bf8b9a9f25",
+      "after_sha256": "d53772f908ee2ccb5fbdaa1d055215219006578f4eff2fcd92b311bf8b9a9f25"
+    },
+    {
+      "name": "real-http",
+      "canonical_json_equal": true,
+      "byte_equal": true,
+      "before_sha256": "955f252f22592510c3b322a732abd99155d87cdc40f38670b28b7b49ac22f06b",
+      "after_sha256": "955f252f22592510c3b322a732abd99155d87cdc40f38670b28b7b49ac22f06b",
+      "methods_and_statuses": [
+        [
+          "GET",
+          200,
+          null
+        ],
+        [
+          "POST",
+          405,
+          "GET"
+        ]
+      ]
+    },
+    {
+      "name": "openapi",
+      "canonical_json_equal": true,
+      "byte_equal": true,
+      "before_sha256": "c28ed6fb4e5c2d571710e6490ebf2d6f23a35c02ca350505b70dfd4773d5cac0",
+      "after_sha256": "c28ed6fb4e5c2d571710e6490ebf2d6f23a35c02ca350505b70dfd4773d5cac0",
+      "components": [
+        "BaseDataSchema_list_LanguageSerializer__",
+        "LanguageSerializer",
+        "ScriptType",
+        "TextDirection"
+      ]
+    }
+  ],
+  "verification_exit": 0
+}

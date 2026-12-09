@@ -1,0 +1,294 @@
+{
+  "selection": "src/pytest.ini:2 excludes unit and integration from default; they were selected separately, and no tests executed after those collection errors",
+  "interpretation": "Same cases and failure mechanics before and after. A negative Node return code -15 is consistent with SIGTERM; the sender/cause and any link to the two queue assertions are not established. Snippets extracted/summarized from before/after JUnit; no raw output was exported.",
+  "before": {
+    "full-default": {
+      "junit_sha256": "e9bd61c264b23e7620446ddf8644b6848eb03a4c57fec12887c477e6bcaa11d8",
+      "cases": {
+        "tests.import_export.test_services_taiga::test_do_import_taiga_stories": {
+          "category": "node-pipe",
+          "snippets": [
+            "BrokenPipeError: pipe closed during stdin write/flush",
+            "RuntimeError: Node.js process terminated unexpectedly with code -15. Error: b''"
+          ]
+        },
+        "tests.import_export.test_services_taiga::test_do_import_project_complete": {
+          "category": "task-queue-assertion",
+          "snippets": [
+            "assert tqmanager.succeeded_jobs and not tqmanager.failed_jobs",
+            "Assertion failed: succeeded_jobs was empty"
+          ]
+        },
+        "tests.import_export.test_services_taiga::test_do_import_taiga_stories_multibatches": {
+          "category": "node-pipe",
+          "snippets": [
+            "BrokenPipeError: pipe closed during stdin write/flush",
+            "RuntimeError: Node.js process terminated unexpectedly with code -15. Error: b''"
+          ]
+        },
+        "tests.stories.stories.test_service_blocknote::test_convert_blocks_data": {
+          "category": "node-pipe",
+          "snippets": [
+            "BrokenPipeError: pipe closed during stdin write/flush",
+            "RuntimeError: Node.js process terminated unexpectedly with code -15. Error: b''"
+          ]
+        },
+        "tests.import_export.test_services_taiga::test_do_import_project_complete_with_warnings": {
+          "category": "task-queue-assertion",
+          "snippets": [
+            "assert tqmanager.succeeded_jobs and not tqmanager.failed_jobs",
+            "Assertion failed: succeeded_jobs was empty"
+          ]
+        },
+        "tests.import_export.test_services_taiga::test_do_import_project_complete_with_interruptions": {
+          "category": "node-pipe",
+          "snippets": [
+            "BrokenPipeError: pipe closed during stdin write/flush",
+            "RuntimeError: Node.js process terminated unexpectedly with code -15. Error: b''"
+          ]
+        },
+        "tests.stories.stories.test_service_blocknote::test_convert_html_data": {
+          "category": "node-pipe",
+          "snippets": [
+            "BrokenPipeError: pipe closed during stdin write/flush",
+            "RuntimeError: Node.js process terminated unexpectedly with code -15. Error: b''"
+          ]
+        },
+        "tests.stories.stories.test_service_blocknote::test_convert_markdown_data": {
+          "category": "node-pipe",
+          "snippets": [
+            "BrokenPipeError: pipe closed during stdin write/flush",
+            "RuntimeError: Node.js process terminated unexpectedly with code -15. Error: b''"
+          ]
+        }
+      }
+    },
+    "explicit-unit": {
+      "junit_sha256": "2672a8d3aefc8374da079a69dfbdcadd25e0f2f93cca2c3db397fa57e01ef358",
+      "cases": {
+        "tests.unit.taiga.base.api.test_responses": {
+          "category": "collection-error",
+          "snippets": [
+            "ImportError: cannot import name 'responses' from 'base.api'"
+          ]
+        },
+        "tests.unit.taiga.base.logging.test_middlewares": {
+          "category": "collection-error",
+          "snippets": [
+            "ModuleNotFoundError: No module named 'fastapi'"
+          ]
+        },
+        "tests.unit.taiga.base.validators.fields.test_file": {
+          "category": "collection-error",
+          "snippets": [
+            "ImportError: cannot import name 'MaxFileSizeExcededError' from 'commons.validators.fields'"
+          ]
+        },
+        "tests.unit.taiga.emails.test_services": {
+          "category": "collection-error",
+          "snippets": [
+            "ModuleNotFoundError: No module named 'conf'"
+          ]
+        },
+        "tests.unit.taiga.emails.test_tasks": {
+          "category": "collection-error",
+          "snippets": [
+            "ModuleNotFoundError: No module named 'conf'"
+          ]
+        },
+        "tests.unit.taiga.events.actions.test_base": {
+          "category": "collection-error",
+          "snippets": [
+            "ImportError: cannot import name 'parse_action_from_text' from 'events.actions'"
+          ]
+        },
+        "tests.unit.taiga.events.pubsub.backends.test_memory": {
+          "category": "collection-error",
+          "snippets": [
+            "ModuleNotFoundError: No module named 'events.pubsub'"
+          ]
+        },
+        "tests.unit.taiga.events.test_manager": {
+          "category": "collection-error",
+          "snippets": [
+            "ModuleNotFoundError: No module named 'fastapi'"
+          ]
+        },
+        "tests.unit.taiga.events.test_subscriber": {
+          "category": "collection-error",
+          "snippets": [
+            "ModuleNotFoundError: No module named 'fastapi'"
+          ]
+        },
+        "tests.unit.taiga.exceptions.test_middlewares": {
+          "category": "collection-error",
+          "snippets": [
+            "ModuleNotFoundError: No module named 'fastapi'"
+          ]
+        }
+      }
+    },
+    "explicit-integration": {
+      "junit_sha256": "05c27e0ab528cc1f57f82a842eeb1e6c1741dfd4a3e0abcc2bcef921fe9cfb91",
+      "cases": {
+        "tests.integration.taiga.events.pubsub.backends.test_redis": {
+          "category": "collection-error",
+          "snippets": [
+            "ModuleNotFoundError: No module named 'events.pubsub'"
+          ]
+        },
+        "tests.integration.taiga.events.test_manager": {
+          "category": "collection-error",
+          "snippets": [
+            "ModuleNotFoundError: No module named 'fastapi'"
+          ]
+        }
+      }
+    }
+  },
+  "after": {
+    "full-default": {
+      "junit_sha256": "43fdc01ae314bfb58696a110a6be4a2c8d666f3f84460dd9dc39cf44383e91c5",
+      "cases": {
+        "tests.import_export.test_services_taiga::test_do_import_taiga_stories": {
+          "category": "node-pipe",
+          "snippets": [
+            "BrokenPipeError: pipe closed during stdin write/flush",
+            "RuntimeError: Node.js process terminated unexpectedly with code -15. Error: b''"
+          ]
+        },
+        "tests.import_export.test_services_taiga::test_do_import_project_complete": {
+          "category": "task-queue-assertion",
+          "snippets": [
+            "assert tqmanager.succeeded_jobs and not tqmanager.failed_jobs",
+            "Assertion failed: succeeded_jobs was empty"
+          ]
+        },
+        "tests.import_export.test_services_taiga::test_do_import_taiga_stories_multibatches": {
+          "category": "node-pipe",
+          "snippets": [
+            "BrokenPipeError: pipe closed during stdin write/flush",
+            "RuntimeError: Node.js process terminated unexpectedly with code -15. Error: b''"
+          ]
+        },
+        "tests.stories.stories.test_service_blocknote::test_convert_blocks_data": {
+          "category": "node-pipe",
+          "snippets": [
+            "BrokenPipeError: pipe closed during stdin write/flush",
+            "RuntimeError: Node.js process terminated unexpectedly with code -15. Error: b''"
+          ]
+        },
+        "tests.import_export.test_services_taiga::test_do_import_project_complete_with_warnings": {
+          "category": "task-queue-assertion",
+          "snippets": [
+            "assert tqmanager.succeeded_jobs and not tqmanager.failed_jobs",
+            "Assertion failed: succeeded_jobs was empty"
+          ]
+        },
+        "tests.import_export.test_services_taiga::test_do_import_project_complete_with_interruptions": {
+          "category": "node-pipe",
+          "snippets": [
+            "BrokenPipeError: pipe closed during stdin write/flush",
+            "RuntimeError: Node.js process terminated unexpectedly with code -15. Error: b''"
+          ]
+        },
+        "tests.stories.stories.test_service_blocknote::test_convert_html_data": {
+          "category": "node-pipe",
+          "snippets": [
+            "BrokenPipeError: pipe closed during stdin write/flush",
+            "RuntimeError: Node.js process terminated unexpectedly with code -15. Error: b''"
+          ]
+        },
+        "tests.stories.stories.test_service_blocknote::test_convert_markdown_data": {
+          "category": "node-pipe",
+          "snippets": [
+            "BrokenPipeError: pipe closed during stdin write/flush",
+            "RuntimeError: Node.js process terminated unexpectedly with code -15. Error: b''"
+          ]
+        }
+      }
+    },
+    "explicit-unit": {
+      "junit_sha256": "3d4d994b9205ff62dd0b8182133d7fc14e837038efed75db0b9f31952d2248e1",
+      "cases": {
+        "tests.unit.taiga.base.api.test_responses": {
+          "category": "collection-error",
+          "snippets": [
+            "ImportError: cannot import name 'responses' from 'base.api'"
+          ]
+        },
+        "tests.unit.taiga.base.logging.test_middlewares": {
+          "category": "collection-error",
+          "snippets": [
+            "ModuleNotFoundError: No module named 'fastapi'"
+          ]
+        },
+        "tests.unit.taiga.base.validators.fields.test_file": {
+          "category": "collection-error",
+          "snippets": [
+            "ImportError: cannot import name 'MaxFileSizeExcededError' from 'commons.validators.fields'"
+          ]
+        },
+        "tests.unit.taiga.emails.test_services": {
+          "category": "collection-error",
+          "snippets": [
+            "ModuleNotFoundError: No module named 'conf'"
+          ]
+        },
+        "tests.unit.taiga.emails.test_tasks": {
+          "category": "collection-error",
+          "snippets": [
+            "ModuleNotFoundError: No module named 'conf'"
+          ]
+        },
+        "tests.unit.taiga.events.actions.test_base": {
+          "category": "collection-error",
+          "snippets": [
+            "ImportError: cannot import name 'parse_action_from_text' from 'events.actions'"
+          ]
+        },
+        "tests.unit.taiga.events.pubsub.backends.test_memory": {
+          "category": "collection-error",
+          "snippets": [
+            "ModuleNotFoundError: No module named 'events.pubsub'"
+          ]
+        },
+        "tests.unit.taiga.events.test_manager": {
+          "category": "collection-error",
+          "snippets": [
+            "ModuleNotFoundError: No module named 'fastapi'"
+          ]
+        },
+        "tests.unit.taiga.events.test_subscriber": {
+          "category": "collection-error",
+          "snippets": [
+            "ModuleNotFoundError: No module named 'fastapi'"
+          ]
+        },
+        "tests.unit.taiga.exceptions.test_middlewares": {
+          "category": "collection-error",
+          "snippets": [
+            "ModuleNotFoundError: No module named 'fastapi'"
+          ]
+        }
+      }
+    },
+    "explicit-integration": {
+      "junit_sha256": "98d4b96ea751344faca889a41dc658ab29fa6aaefe10b24b576632db3300de35",
+      "cases": {
+        "tests.integration.taiga.events.pubsub.backends.test_redis": {
+          "category": "collection-error",
+          "snippets": [
+            "ModuleNotFoundError: No module named 'events.pubsub'"
+          ]
+        },
+        "tests.integration.taiga.events.test_manager": {
+          "category": "collection-error",
+          "snippets": [
+            "ModuleNotFoundError: No module named 'fastapi'"
+          ]
+        }
+      }
+    }
+  }
+}

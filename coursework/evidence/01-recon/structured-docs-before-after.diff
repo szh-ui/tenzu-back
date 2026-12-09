@@ -1,0 +1,1976 @@
+--- a/docs/agent/api/architecture.yaml
++++ b/docs/agent/api/architecture.yaml
+@@ -1,215 +1,217 @@
+-schema: https://raw.githubusercontent.com/PriNova/pi-agent-codebase-workflows/main/schemas/architecture.schema.json
+-id: arch-tenzu-system-languages-v1
+-name: Tenzu System Languages Architecture
+-version: 1.0.0
+-workspace: tenzu-coursework-e311cd54
+-status: draft
+-created: "2024-12-02T15:05:00Z"
+-updated: "2024-12-02T15:05:00Z"
++schema_version: '1.0'
++artifact: architecture
++artifact_id: repo:architecture
++legacy_artifact_id: arch-tenzu-system-languages-v1
+ scope:
+-  include:
+-    - src/system/api.py
+-    - src/system/services.py
+-    - src/system/serializers.py
+-    - src/commons/i18n/__init__.py
+-    - src/commons/i18n/choices.py
+-    - src/base/serializers/__init__.py
+-  exclude: []
+-intent:
+-  summary: >-
+-    Provide a public, unauthenticated API endpoint that returns a sorted, categorized list of all available system languages,
+-    with metadata including script type, text direction, and default status.
+-  quality_attributes:
+-    - maintainability: high (logic is centralized in services.py)
+-    - testability: high (pure function with deterministic input/output, no side effects)
+-    - reliability: medium (depends on filesystem locale scan; no fallback if TRANSLATION_DIRECTORY missing)
+-    - security: high (no auth, no user input, no DB access)
+-    - observability: low (no logging or metrics instrumentation in current code)
+-trust_boundaries:
+-  - boundary: public-api
+-    description: Unauthenticated HTTP endpoint; no credentials or tokens required.
+-    sensitive_data: none
+-    retention: N/A
+-    compliance_notes: GDPR-compliant as no PII is exposed.
+-  - boundary: i18n-data
+-    description: Locale data sourced from filesystem (`locale/` directory); trusted internal source.
+-    sensitive_data: none (only language names and codes)
+-    retention: static, version-controlled
+-    compliance_notes: No special requirements.
+-architecture_rationale:
+-  - id: ar-001
+-    title: Separation of concerns between routing, service logic, and serialization
+-    description: >-
+-      The API layer (`api.py`) delegates to the service layer (`services.py`) for business logic,
+-      and the serializer (`serializers.py`) handles output shape and field naming. This enables
+-      independent testing and future refactoring (e.g., moving script classification to service).
+-    evidence:
+-      - path: src/system/api.py
+-        lines: [33]
+-        content: "return system_services.get_available_languages_info()"
+-      - path: src/system/services.py
+-        lines: [33-65]
+-        content: "def get_available_languages_info() -> list[LanguageSerializer]:"
+-      - path: src/system/serializers.py
+-        lines: [59-67]
+-        content: "class LanguageSerializer(BaseSchema):"
+-  - id: ar-002
+-    title: Caching strategy for performance and consistency
+-    description: >-
+-      `get_available_languages_info()` uses `@functools.lru_cache` and `get_locales()` uses `@functools.cache`,
+-      ensuring expensive filesystem scans are performed only once per process lifetime.
+-    evidence:
+-      - path: src/system/services.py
+-        lines: [33]
+-        content: "@functools.lru_cache"
+-      - path: src/commons/i18n/__init__.py
+-        lines: [40]
+-        content: "@functools.cache"
+-  - id: ar-003
+-    title: Script-type classification decoupled from locale data structure
+-    description: >-
+-      Script type is derived from `generic_lang_code` (e.g., 'en' from 'en-us') via a lookup table,
+-      not from locale files. This makes classification robust to missing translations or malformed locale entries.
+-    evidence:
+-      - path: src/system/services.py
+-        lines: [45]
+-        content: "script_type = get_script_type(loc.generic_lang_code)"
+-      - path: src/system/serializers.py
+-        lines: [40-55]
+-        content: "def get_script_type(identifier: str) -> ScriptType:"
+-reliability_expectations:
+-  - id: re-001
+-    title: Idempotent and deterministic response
+-    description: >-
+-      Given identical `settings.LANGUAGE_CODE` and identical `locale/` contents,
+-      the response is byte-for-byte identical across calls.
+-    evidence:
+-      - path: src/system/services.py
+-        lines: [33-65]
+-        content: "@functools.lru_cache\ndef get_available_languages_info()"
+-  - id: re-002
+-    title: Graceful handling of empty locale list
+-    description: >-
+-      Returns empty list `[]` when `i18n.get_locales()` returns `[]`; no exception raised.
+-    evidence:
+-      - path: src/system/services.py
+-        lines: [41-65]
+-        content: "for loc in i18n.get_locales(): ... langs.sort(...)"
+-observability_expectations:
+-  - id: oe-001
+-    title: Absence of structured logging or metrics
+-    description: >-
+-      No calls to `logging.*` or metrics libraries (e.g., `statsd`, `prometheus_client`) exist in the scope.
+-      Observability must be added externally (e.g., via Django middleware or reverse proxy).
+-    evidence:
+-      - path: src/system/services.py
+-        lines: []
+-        content: "(no logging or metrics imports or calls found)"
+-      - path: src/system/api.py
+-        lines: []
+-        content: "(no logging or metrics imports or calls found)"
+-security_expectations:
+-  - id: se-001
+-    title: No authentication or authorization checks
+-    description: >-
+-      Endpoint is explicitly `auth=None`. No permission classes or token validation is applied.
+-    evidence:
+-      - path: src/system/api.py
+-        lines: [33]
+-        content: "auth=None"
+-  - id: se-002
+-    title: No injection vectors
+-    description: >-
+-      All output fields are derived from static locale data or deterministic computation;
+-      no user-supplied strings are interpolated into responses.
+-    evidence:
+-      - path: src/system/services.py
+-        lines: [45-59]
+-        content: "langs.append(LanguageSerializer(...))"
+-      - path: src/system/serializers.py
+-        lines: [59-67]
+-        content: "class LanguageSerializer(BaseSchema):"
+-risks:
+-  - id: r-001
+-    title: Locale filesystem dependency introduces cold-start latency and fragility
+-    description: >-
+-      First call to `get_locales()` performs synchronous filesystem glob; failure halts the entire endpoint.
+-      No retry, timeout, or fallback mechanism exists.
+-    confidence: high
+-    evidence:
+-      - path: src/commons/i18n/__init__.py
+-        lines: [40-57]
+-        content: "for p in TRANSLATION_DIRECTORY.glob(\"*\"):\n    if p.is_dir(): ..."
+-    recommended_action: >-
+-      Introduce lazy initialization with error boundary (e.g., `try/except OSError`) and cache empty result.
+-  - id: r-002
+-    title: Script-type classification table is incomplete and unmaintained
+-    description: >-
+-      `i18n_choices.py` contains hardcoded lists; new scripts (e.g., Devanagari, Thai, Korean Hangul) are missing.
+-      No automated test validates coverage of all ISO 639-1 codes.
+-    confidence: high
+-    evidence:
+-      - path: src/commons/i18n/choices.py
+-        lines: [12-53]
+-        content: "LATIN_LANGS", "CYRILLIC_LANGS", etc.
+-    recommended_action: >-
+-      Replace static lists with Unicode script property detection (e.g., `unicodedata.script()`)
+-      or integrate a maintained library like `langcodes`.
+-  - id: r-003
+-    title: Sorting relies on `.title()` which is locale-agnostic and may misorder non-Latin scripts
+-    description: >-
+-      `x.name.title()` applies ASCII-only titlecase; fails for Turkish, Greek, or Arabic where case rules differ.
+-      Sorting order is undefined for non-Latin scripts.
+-    confidence: medium
+-    evidence:
+-      - path: src/system/services.py
+-        lines: [65]
+-        content: "langs.sort(key=lambda x: (x.script_type, x.name.title()))"
+-    recommended_action: >-
+-      Use `locale.strxfrm` with appropriate locale or ICU collation for stable, script-aware sorting.
+-  - id: r-004
+-    title: No contract test for unsupported HTTP methods beyond GET
+-    description: >-
+-      Test `test_list_languages_rejects_post` covers POST, but HEAD, OPTIONS, PUT, PATCH, DELETE are untested.
+-      Method allowance header (`Allow: GET`) is not validated for all cases.
+-    confidence: medium
+-    evidence:
+-      - path: src/tests/system/test_languages_contract.py
+-        lines: [120-130]
+-        content: "async def test_list_languages_rejects_post"
+-    recommended_action: >-
+-      Extend test to assert `Allow: GET` for all disallowed methods and validate 405 status consistently.
+-test_coverage:
+-  - id: tc-001
+-    title: Full contract coverage for happy-path and edge cases
+-    description: >-
+-      Five test cases cover: full payload (4 items), empty list, unmatched default, multi-script grouping,
+-      and rejected POST. All assert exact JSON shape, types, and status.
+-    confidence: high
+-    evidence:
+-      - path: src/tests/system/test_languages_contract.py
+-        lines: [70-130]
+-        content: "async def test_list_languages_*"
+-  - id: tc-002
+-    title: Missing coverage for filesystem I/O failure modes
+-    description: >-
+-      No test mocks `TRANSLATION_DIRECTORY.glob()` to simulate `OSError`, `PermissionError`, or empty dir.
+-    confidence: high
+-    evidence:
+-      - path: src/tests/system/test_languages_contract.py
+-        lines: []
+-        content: "(no filesystem exception tests found)"
+-    recommended_action: >-
+-      Add test with `monkeypatch.setattr(pathlib.Path, 'glob', Mock(side_effect=OSError))`.
+-operability_coverage:
+-  - id: oc-001
+-    title: No health check or readiness probe endpoint
+-    description: >-
+-      No dedicated `/health` or `/readyz` endpoint exists. Liveness depends on Django/Ninja startup.
+-    confidence: high
+-    evidence:
+-      - path: src/configurations/urls.py
+-        lines: []
+-        content: "(no health/readyz route found)"
+-    recommended_action: >-
+-      Add minimal `/health` returning 200 OK in `src/system/api.py`.
++  id: scope:repo
++  kind: repo
++  source: .
++  docs_path: docs/agent/api
++status: partial
++evidence_mode: mixed
++last_validated: null
++owners:
++  primary: coursework/REFACTOR-SCOPE.md
++  source_of_truth: true
++depends_on:
++  artifacts:
++  - repo:repo-inventory
++  scopes: []
++  contracts: []
++evidence:
++- id: ev:mount
++  kind: source
++  path: src/configurations/urls.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 50
++  - 50
++  content: '    path(f"api/{settings.API_VERSION}/", api.urls),'
++- id: ev:register
++  kind: source
++  path: src/configurations/api.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 157
++  - 157
++  content: api.add_router("", tags=["system"], router=system_router)
++- id: ev:route
++  kind: source
++  path: src/system/api.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 33
++  - 40
++  content: "@system_router.get(\n    \"/system/languages\",\n    url_name=\"system.languages.list\",\n    summary=\"\
++    List system available languages\",\n    response=BaseDataSchema[list[LanguageSerializer]],\n    auth=None,\n\
++    \    by_alias=True,\n)"
++- id: ev:route-call
++  kind: source
++  path: src/system/api.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 42
++  - 42
++  content: '    return system_services.get_available_languages_info()'
++- id: ev:cache
++  kind: source
++  path: src/system/services.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 32
++  - 33
++  content: '@functools.lru_cache
++
++    def get_available_languages_info() -> list[LanguageSerializer]:'
++- id: ev:locale-cache
++  kind: source
++  path: src/commons/i18n/__init__.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 39
++  - 40
++  content: '@functools.cache
++
++    def get_locales() -> list[Locale]:'
++- id: ev:locale-source
++  kind: source
++  path: src/commons/i18n/__init__.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 48
++  - 55
++  content: "    for p in TRANSLATION_DIRECTORY.glob(\"*\"):\n        if p.is_dir():\n            language_code\
++    \ = translation.to_language(p.parts[-1])\n            language_info = translation.get_language_info(language_code)\n\
++    \            language_info[\"code\"] = language_code\n            locales.append(\n                Locale(**language_info,\
++    \ generic_lang_code=language_code.split(\"-\")[0])\n            )"
++- id: ev:service-import
++  kind: source
++  path: src/system/services.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 25
++  - 29
++  content: "from system.serializers import (\n    LanguageSerializer,\n    TextDirection,\n    get_script_type,\n\
++    )"
++- id: ev:admin
++  kind: source
++  path: src/users/admin.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 131
++  - 132
++  content: "                    (lang.code, lang.english_name)\n                    for lang in get_available_languages_info()"
++- id: ev:health
++  kind: source
++  path: src/configurations/api.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 150
++  - 151
++  content: "def healthcheck(request):\n    return HTTP_200_OK"
++- id: ev:no-local-counters
++  kind: command
++  path: coursework/evidence/01-recon/source-evidence-checks.txt
++  symbol: null
++  command: git --no-optional-locks grep -n -E -e \b(logging|logger|structlog|statsd|prometheus_client|metrics|metric|telemetry|opentelemetry)\b
++    -- src/system/api.py src/system/services.py
++  observation: '只在两个模块检索显式日志与指标标识；框架、中间件及动态调用未检查。 Exit code: 1.'
++  confidence: medium
++  log_section: direct local logging and metrics names
++unknowns:
++- 未验证真实响应或启动延迟。
++architecture:
++  style: Django 模块化单体。使用 Django Ninja 组装公开 API。
++  style_rationale: 路由配置聚合领域路由。语言接口将分类、默认语种和排序交给服务，现有服务依赖输出模型。
++  alternatives_considered:
++  - 保留既有服务返回类型
++  - 提取窄范围的语言结果类型，API 保持现有 schema
++  boundaries:
++  - 公开 HTTP GET
++  - 服务与序列化
++  - 本地语言目录
++  - Django Admin 调用
++  reliability_expectations:
++    availability_target: null
++    degradation_strategy: 保留当前语言扫描行为。缓存命中与填充行为按现状。
++  observability_expectations:
++    logs: 限定源码检索未见直接日志调用。上层日志未纳入结论。
++    metrics: null
++    traces: null
++    alerts: null
++  security_assumptions:
++  - 该 GET 路由声明 auth=None。响应来源为受控语言元数据和配置。
++components:
++- id: component:system-languages-api
++  path: src/system/api.py
++  evidence_refs:
++  - ev:route
++  - ev:route-call
++- id: component:system-languages-service
++  path: src/system/services.py
++  evidence_refs:
++  - ev:service-import
++  - ev:cache
++- id: component:system-languages-schema
++  path: src/system/serializers.py
++  evidence_refs:
++  - ev:service-import
++- id: component:i18n
++  path: src/commons/i18n/__init__.py
++  evidence_refs:
++  - ev:locale-source
++- id: component:user-admin
++  path: src/users/admin.py
++  evidence_refs:
++  - ev:admin
++dependency_direction:
++  observed: route -> service -> i18n; route 和 service 都依赖 serializer; 用户管理页面也调用 service。
++  proposed: 服务只依赖语言数据与自己的结果类型。路由使用已有输出 schema。
++execution_flows:
++- id: flow:system-languages-get
++  contract_ref: contract:system-languages-get
++  steps:
++  - Django URL 挂载
++  - Ninja 路由
++  - 读缓存或构造语言数据
++  - 按别名序列化 data
++  evidence_refs:
++  - ev:mount
++  - ev:route
++  - ev:cache
++side_effect_boundaries:
++- kind: filesystem
++  path: src/commons/i18n/__init__.py
++  description: 首次读取本地语言目录。故障行为和框架层影响待确认。
++  evidence_refs:
++  - ev:locale-source
+--- a/docs/agent/api/contracts.yaml
++++ b/docs/agent/api/contracts.yaml
+@@ -1,145 +1,250 @@
+-schema: https://raw.githubusercontent.com/PriNova/pi-agent-codebase-workflows/main/schemas/contracts.schema.json
+-id: contract-tenzu-system-languages-v1
+-name: Tenzu System Languages HTTP Contract
+-version: 1.0.0
+-workspace: tenzu-coursework-e311cd54
+-status: draft
+-created: "2024-12-02T15:05:00Z"
+-updated: "2024-12-02T15:05:00Z"
++schema_version: '1.0'
++artifact: contracts
++artifact_id: repo:contracts
++legacy_artifact_id: contract-tenzu-system-languages-v1
+ scope:
+-  include:
+-    - src/system/api.py
+-    - src/system/services.py
+-    - src/system/serializers.py
+-    - src/tests/system/test_languages_contract.py
+-  exclude: []
+-endpoints:
+-  - id: ep-001
+-    method: GET
+-    path: /api/v1/system/languages
+-    summary: List all available system languages with metadata
+-    description: >-
+-      Returns a sorted list of language metadata, categorized by script type and sorted alphabetically by localized name.
+-      No authentication required.
+-    status_codes:
+-      - code: 200
+-        description: Success; list returned in `data` field
+-        examples:
+-          - content: >-
+-              {
+-                "data": [
+-                  {
+-                    "code": "en-us",
+-                    "name": "beta",
+-                    "englishName": "American English",
+-                    "scriptType": "latin",
+-                    "textDirection": "ltr",
+-                    "isDefault": false
+-                  }
+-                ]
+-              }
+-    request:
+-      headers: []
+-      body: null
+-    response:
+-      headers:
+-        - name: Content-Type
+-          value: application/json
+-        - name: Allow
+-          value: GET
+-      body:
+-        type: object
+-        properties:
+-          data:
+-            type: array
+-            items:
+-              type: object
+-              properties:
+-                code:
+-                  type: string
+-                  description: Full IETF language tag (e.g., en-us, ar)
+-                name:
+-                  type: string
+-                  description: Localized language name
+-                englishName:
+-                  type: string
+-                  description: English name of the language
+-                scriptType:
+-                  type: string
+-                  enum: [latin, cyrillic, greek, hebrew, arabic, chinese_and_devs, other]
+-                  description: Script or writing system classification
+-                textDirection:
+-                  type: string
+-                  enum: [ltr, rtl]
+-                  description: Text direction for rendering
+-                isDefault:
+-                  type: boolean
+-                  description: True if this language matches Django's LANGUAGE_CODE setting
+-              required: [code, name, englishName, scriptType, textDirection, isDefault]
+-            minItems: 0
+-            maxItems: 1000
+-        required: [data]
+-    evidence:
+-      - path: src/system/api.py
+-        lines: [33]
+-        content: "@system_router.get(\"/system/languages\", ... response=BaseDataSchema[list[LanguageSerializer]])"
+-      - path: src/base/serializers/__init__.py
+-        lines: [28-36]
+-        content: "class BaseDataSchema(BaseSchema, Generic[RootModel]):\n    data: RootModel"
+-      - path: src/system/serializers.py
+-        lines: [59-67]
+-        content: "class LanguageSerializer(BaseSchema):\n    code: str\n    name: str\n    english_name: str\n    script_type: ScriptType\n    text_direction: TextDirection\n    is_default: bool"
+-      - path: src/tests/system/test_languages_contract.py
+-        lines: [70-130]
+-        content: "assert body == { \"data\": [...] }"
+-      - path: src/system/services.py
+-        lines: [33-65]
+-        content: "def get_available_languages_info() -> list[LanguageSerializer]:"
+-    dependencies:
+-      - id: dep-001
+-        type: service
+-        name: get_available_languages_info
+-        source: src/system/services.py
+-        target: src/system/api.py
+-      - id: dep-002
+-        type: serializer
+-        name: LanguageSerializer
+-        source: src/system/serializers.py
+-        target: src/system/api.py
+-      - id: dep-003
+-        type: i18n
+-        name: get_locales
+-        source: src/commons/i18n/__init__.py
+-        target: src/system/services.py
+-      - id: dep-004
+-        type: i18n
+-        name: get_script_type
+-        source: src/system/serializers.py
+-        target: src/system/services.py
+-  - id: ep-002
+-    method: POST
+-    path: /api/v1/system/languages
+-    summary: Reject unsupported method
+-    description: >-
+-      Always returns 405 Method Not Allowed with `Allow: GET` header.
+-    status_codes:
+-      - code: 405
+-        description: Method not allowed
+-        examples:
+-          - content: Method not allowed
+-    request:
+-      headers: []
+-      body: null
+-    response:
+-      headers:
+-        - name: Allow
+-          value: GET
+-      body: null
+-    evidence:
+-      - path: src/system/api.py
+-        lines: [33]
+-        content: "auth=None"
+-      - path: src/tests/system/test_languages_contract.py
+-        lines: [120-130]
+-        content: "assert response.status_code == 405\nassert response.headers[\"Allow\"] == \"GET\""
+-    dependencies: []
++  id: scope:repo
++  kind: repo
++  source: .
++  docs_path: docs/agent/api
++status: partial
++evidence_mode: mixed
++last_validated: null
++owners:
++  primary: coursework/REFACTOR-SCOPE.md
++  source_of_truth: true
++depends_on:
++  artifacts:
++  - repo:architecture
++  scopes: []
++  contracts: []
++evidence:
++- id: ev:mount
++  kind: source
++  path: src/configurations/urls.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 50
++  - 50
++  content: '    path(f"api/{settings.API_VERSION}/", api.urls),'
++- id: ev:version
++  kind: source
++  path: src/configurations/conf/__init__.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 86
++  - 86
++  content: '    API_VERSION: str = "v1"'
++- id: ev:route
++  kind: source
++  path: src/system/api.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 33
++  - 40
++  content: "@system_router.get(\n    \"/system/languages\",\n    url_name=\"system.languages.list\",\n    summary=\"\
++    List system available languages\",\n    response=BaseDataSchema[list[LanguageSerializer]],\n    auth=None,\n\
++    \    by_alias=True,\n)"
++- id: ev:schema-fields
++  kind: source
++  path: src/system/serializers.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 57
++  - 63
++  content: "class LanguageSerializer(BaseSchema):\n    code: str\n    name: str\n    english_name: str\n   \
++    \ script_type: ScriptType\n    text_direction: TextDirection\n    is_default: bool"
++- id: ev:alias
++  kind: source
++  path: src/base/serializers/__init__.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 29
++  - 34
++  content: "    model_config = ConfigDict(\n        alias_generator=to_camel,\n        validate_by_name=True,\n\
++    \        validate_by_alias=True,\n        from_attributes=True,\n    )"
++- id: ev:envelope
++  kind: source
++  path: src/base/serializers/__init__.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 40
++  - 49
++  content: "class BaseDataSchema(BaseSchema, Generic[RootModel]):\n    \"\"\"\n    Utility class to nest given\
++    \ object into a {data: } structure\n    \"\"\"\n\n    data: RootModel\n\n    @staticmethod\n    def resolve_data(obj,\
++    \ context):\n        return obj"
++- id: ev:test-full
++  kind: source
++  path: src/tests/system/test_languages_contract.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 64
++  - 64
++  content: 'async def test_list_languages_full_payload(async_client, configure_languages):'
++- id: ev:test-empty
++  kind: source
++  path: src/tests/system/test_languages_contract.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 124
++  - 124
++  content: '    assert body == {"data": []}'
++- id: ev:test-post
++  kind: source
++  path: src/tests/system/test_languages_contract.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 193
++  - 195
++  content: "    assert response.status_code == 405\n    assert response.headers[\"Allow\"] == \"GET\"\n    assert\
++    \ response.content == b\"Method not allowed\""
++- id: ev:admin
++  kind: source
++  path: src/users/admin.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 131
++  - 132
++  content: "                    (lang.code, lang.english_name)\n                    for lang in get_available_languages_info()"
++- id: ev:test-admin
++  kind: source
++  path: src/tests/system/test_languages_contract.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 199
++  - 199
++  content: 'def test_language_service_preserves_admin_choice_attributes(configure_languages):'
++unknowns:
++- 实际 GET 和 POST 的运行输出、Content-Type 与响应头尚待收集。
++contracts:
++- id: contract:system-languages-get
++  legacy_id: ep-001
++  kind: http
++  summary: 公开 GET 返回排序后的系统语言列表。
++  method: GET
++  path: /api/v1/system/languages
++  owner: src/system/api.py
++  consumers:
++  - 公开 API 客户端
++  request:
++    parameters: []
++    auth_required: false
++  response:
++    status: 200
++    content_type: application/json
++    body:
++      type: object
++      required:
++      - data
++      additionalProperties: false
++      properties:
++        data:
++          type: array
++          items:
++            type: object
++            properties:
++              code:
++                type: string
++              name:
++                type: string
++              englishName:
++                type: string
++              scriptType:
++                type: string
++                enum:
++                - latin
++                - cyrillic
++                - greek
++                - hebrew
++                - arabic
++                - chinese_and_devs
++                - other
++              textDirection:
++                type: string
++                enum:
++                - ltr
++                - rtl
++              isDefault:
++                type: boolean
++            required:
++            - code
++            - name
++            - englishName
++            - scriptType
++            - textDirection
++            - isDefault
++            additionalProperties: false
++  compatibility: 保持响应键、值、类型、数组顺序及空集合行为。
++  failure_semantics: null
++  evidence_refs:
++  - ev:mount
++  - ev:version
++  - ev:route
++  - ev:schema-fields
++  - ev:alias
++  - ev:envelope
++  - ev:test-full
++  - ev:test-empty
++- id: contract:system-languages-post
++  legacy_id: ep-002
++  kind: http
++  summary: POST 方法拒绝的预期。
++  method: POST
++  path: /api/v1/system/languages
++  owner: src/system/api.py
++  consumers:
++  - 公开 API 客户端
++  expected_http:
++    status: 405
++    headers:
++      Allow: GET
++    body:
++      type: string
++      value: Method not allowed
++  failure_semantics: 依据 Django Ninja 1.7.1 的 PathView._not_allowed 与本地测试断言；实际须由基线确认。
++  evidence_refs:
++  - ev:route
++  - ev:test-post
++- id: contract:system-languages-admin-choice
++  kind: internal
++  summary: 语言服务结果保留 code 和 english_name 属性给 Django Admin 选项。
++  owner: src/system/services.py
++  consumers:
++  - src/users/admin.py
++  compatibility: 保留字段值与顺序；当前仓库未见消费者要求 isinstance(LanguageSerializer)。外部使用未知。
++  evidence_refs:
++  - ev:admin
++  - ev:test-admin
+--- a/docs/agent/api/invariants.yaml
++++ b/docs/agent/api/invariants.yaml
+@@ -1,100 +1,316 @@
+-schema: https://raw.githubusercontent.com/PriNova/pi-agent-codebase-workflows/main/schemas/invariants.schema.json
+-id: inv-tenzu-system-languages-v1
+-name: Tenzu System Languages Data Invariants
+-version: 1.0.0
+-workspace: tenzu-coursework-e311cd54
+-status: draft
+-created: "2024-12-02T15:05:00Z"
+-updated: "2024-12-02T15:05:00Z"
++schema_version: '1.0'
++artifact: invariants
++artifact_id: repo:invariants
++legacy_artifact_id: inv-tenzu-system-languages-v1
+ scope:
+-  include:
+-    - src/system/services.py
+-    - src/system/serializers.py
+-    - src/commons/i18n/__init__.py
+-    - src/commons/i18n/choices.py
+-  exclude: []
++  id: scope:repo
++  kind: repo
++  source: .
++  docs_path: docs/agent/api
++status: partial
++evidence_mode: mixed
++last_validated: null
++owners:
++  primary: coursework/REFACTOR-SCOPE.md
++  source_of_truth: true
++depends_on:
++  artifacts:
++  - repo:contracts
++  scopes: []
++  contracts: []
++evidence:
++- id: ev:sort
++  kind: source
++  path: src/system/services.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 63
++  - 64
++  content: "    langs.sort(key=lambda x: (x.script_type, x.name.title()))\n    return langs"
++- id: ev:script-enum
++  kind: source
++  path: src/system/serializers.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 31
++  - 38
++  content: "class ScriptType(OrderedEnum):\n    LATIN = \"latin\"\n    CYRILLIC = \"cyrillic\"\n    GREEK =\
++    \ \"greek\"\n    HEBREW = \"hebrew\"\n    ARABIC = \"arabic\"\n    CHINESE_AND_DEVS = \"chinese_and_devs\"\
++    \n    OTHER = \"other\""
++- id: ev:unicode-order
++  kind: source
++  path: src/commons/utils/enum.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 51
++  - 55
++  content: "    def __lt__(self, other: Any) -> bool:\n        if self.__class__ is other.__class__:\n     \
++    \       ml = self.__class__.__members_list__()\n            return ml.index(self) < ml.index(other)\n  \
++    \      return NotImplemented"
++- id: ev:find-script
++  kind: source
++  path: src/system/services.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 49
++  - 50
++  content: "        script_type = get_script_type(loc.generic_lang_code)\n        is_default = loc.code == settings.LANGUAGE_CODE"
++- id: ev:locale-source
++  kind: source
++  path: src/commons/i18n/__init__.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 48
++  - 55
++  content: "    for p in TRANSLATION_DIRECTORY.glob(\"*\"):\n        if p.is_dir():\n            language_code\
++    \ = translation.to_language(p.parts[-1])\n            language_info = translation.get_language_info(language_code)\n\
++    \            language_info[\"code\"] = language_code\n            locales.append(\n                Locale(**language_info,\
++    \ generic_lang_code=language_code.split(\"-\")[0])\n            )"
++- id: ev:classify
++  kind: source
++  path: src/system/serializers.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 41
++  - 54
++  content: "def get_script_type(identifier: str) -> ScriptType:\n    if identifier in i18n_choices.LATIN_LANGS:\n\
++    \        return ScriptType.LATIN\n    if identifier in i18n_choices.CYRILLIC_LANGS:\n        return ScriptType.CYRILLIC\n\
++    \    if identifier in i18n_choices.GREEK_LANGS:\n        return ScriptType.GREEK\n    if identifier in i18n_choices.HEBREW_LANGS:\n\
++    \        return ScriptType.HEBREW\n    if identifier in i18n_choices.ARABIC_LANGS:\n        return ScriptType.ARABIC\n\
++    \    if identifier in i18n_choices.CHINESE_AND_DEV_LANGS:\n        return ScriptType.CHINESE_AND_DEVS\n\
++    \    return ScriptType.OTHER"
++- id: ev:direction-enum
++  kind: source
++  path: src/system/serializers.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 26
++  - 28
++  content: "class TextDirection(Enum):\n    RTL = \"rtl\"\n    LTR = \"ltr\""
++- id: ev:make-response
++  kind: source
++  path: src/system/services.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 53
++  - 60
++  content: "            LanguageSerializer(\n                code=loc.code,\n                name=loc.name_local,\n\
++    \                english_name=loc.name,\n                text_direction=TextDirection.RTL if loc.bidi else\
++    \ TextDirection.LTR,\n                is_default=is_default,\n                script_type=script_type,\n\
++    \            )"
++- id: ev:alias
++  kind: source
++  path: src/base/serializers/__init__.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 29
++  - 34
++  content: "    model_config = ConfigDict(\n        alias_generator=to_camel,\n        validate_by_name=True,\n\
++    \        validate_by_alias=True,\n        from_attributes=True,\n    )"
++- id: ev:route
++  kind: source
++  path: src/system/api.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 33
++  - 40
++  content: "@system_router.get(\n    \"/system/languages\",\n    url_name=\"system.languages.list\",\n    summary=\"\
++    List system available languages\",\n    response=BaseDataSchema[list[LanguageSerializer]],\n    auth=None,\n\
++    \    by_alias=True,\n)"
++- id: ev:envelope
++  kind: source
++  path: src/base/serializers/__init__.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 40
++  - 49
++  content: "class BaseDataSchema(BaseSchema, Generic[RootModel]):\n    \"\"\"\n    Utility class to nest given\
++    \ object into a {data: } structure\n    \"\"\"\n\n    data: RootModel\n\n    @staticmethod\n    def resolve_data(obj,\
++    \ context):\n        return obj"
++- id: ev:empty
++  kind: source
++  path: src/system/services.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 47
++  - 48
++  content: "    langs: list[LanguageSerializer] = []\n    for loc in i18n.get_locales():"
++- id: ev:schema-fields
++  kind: source
++  path: src/system/serializers.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 57
++  - 63
++  content: "class LanguageSerializer(BaseSchema):\n    code: str\n    name: str\n    english_name: str\n   \
++    \ script_type: ScriptType\n    text_direction: TextDirection\n    is_default: bool"
++- id: ev:test-empty
++  kind: source
++  path: src/tests/system/test_languages_contract.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 124
++  - 124
++  content: '    assert body == {"data": []}'
++- id: ev:test-full
++  kind: source
++  path: src/tests/system/test_languages_contract.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 64
++  - 64
++  content: 'async def test_list_languages_full_payload(async_client, configure_languages):'
++- id: ev:test-variant
++  kind: source
++  path: src/tests/system/test_languages_contract.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 128
++  - 128
++  content: 'async def test_list_languages_default_matches_full_code(async_client, configure_languages):'
++- id: ev:test-groups
++  kind: source
++  path: src/tests/system/test_languages_contract.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 153
++  - 153
++  content: 'async def test_list_languages_other_script_groups(async_client, configure_languages):'
++- id: ev:test-admin
++  kind: source
++  path: src/tests/system/test_languages_contract.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 199
++  - 199
++  content: 'def test_language_service_preserves_admin_choice_attributes(configure_languages):'
++unknowns: []
+ invariants:
+-  - id: inv-001
+-    title: Language list is always sorted by (script_type, name.title())
+-    description: >-
+-      Items are grouped first by `ScriptType` enum order (latin < cyrillic < greek < hebrew < arabic < chinese_and_devs < other),
+-      then sorted by localized name in ASCII titlecase.
+-    confidence: high
+-    evidence:
+-      - path: src/system/services.py
+-        lines: [65]
+-        content: "langs.sort(key=lambda x: (x.script_type, x.name.title()))"
+-  - id: inv-002
+-    title: `isDefault` is true iff `loc.code == settings.LANGUAGE_CODE`
+-    description: >-
+-      Default status is computed solely by string equality of full locale code and Django's LANGUAGE_CODE setting.
+-      No fallback or partial matching (e.g., 'en' vs 'en-us') is performed.
+-    confidence: high
+-    evidence:
+-      - path: src/system/services.py
+-        lines: [46]
+-        content: "is_default = loc.code == settings.LANGUAGE_CODE"
+-  - id: inv-003
+-    title: `script_type` is derived from `generic_lang_code`, not full `loc.code`
+-    description: >-
+-      Classification uses only the first part before `-` (e.g., 'en' from 'en-us'), ensuring consistency across variants.
+-    confidence: high
+-    evidence:
+-      - path: src/system/services.py
+-        lines: [45]
+-        content: "script_type = get_script_type(loc.generic_lang_code)"
+-      - path: src/commons/i18n/__init__.py
+-        lines: [55]
+-        content: "Locale(**language_info, generic_lang_code=language_code.split(\"-\")[0])"
+-  - id: inv-004
+-    title: `text_direction` is `rtl` iff `loc.bidi` is True
+-    description: >-
+-      Text direction is a direct boolean mapping: `TextDirection.RTL if loc.bidi else TextDirection.LTR`.
+-    confidence: high
+-    evidence:
+-      - path: src/system/services.py
+-        lines: [47]
+-        content: "text_direction=TextDirection.RTL if loc.bidi else TextDirection.LTR"
+-  - id: inv-005
+-    title: Output field names are camelCase due to `BaseSchema` alias generator
+-    description: >-
+-      `LanguageSerializer` inherits `BaseSchema` which sets `alias_generator=to_camel`,
+-      so `english_name` becomes `englishName`, `text_direction` → `textDirection`, etc.
+-    confidence: high
+-    evidence:
+-      - path: src/base/serializers/__init__.py
+-        lines: [19-25]
+-        content: "model_config = ConfigDict(\n        alias_generator=to_camel,\n        ...\n    )"
+-      - path: src/system/serializers.py
+-        lines: [59]
+-        content: "class LanguageSerializer(BaseSchema):"
+-  - id: inv-006
+-    title: Response always has exactly one top-level key: `data`
+-    description: >-
+-      `BaseDataSchema` enforces wrapping all responses in `{"data": ...}`; no other keys are permitted.
+-    confidence: high
+-    evidence:
+-      - path: src/base/serializers/__init__.py
+-        lines: [28-36]
+-        content: "class BaseDataSchema(BaseSchema, Generic[RootModel]):\n    data: RootModel"
+-      - path: src/system/api.py
+-        lines: [33]
+-        content: "response=BaseDataSchema[list[LanguageSerializer]]"
+-  - id: inv-007
+-    title: Empty locale list produces empty `data` array, not null or missing
+-    description: >-
+-      When `i18n.get_locales()` returns `[]`, the loop body is skipped and `langs = []` is returned as-is.
+-    confidence: high
+-    evidence:
+-      - path: src/system/services.py
+-        lines: [41-65]
+-        content: "langs: list[LanguageSerializer] = []\nfor loc in i18n.get_locales(): ..."
+-  - id: inv-008
+-    title: All six fields are always present and non-null
+-    description: >-
+-      `LanguageSerializer` defines all six fields as required; no `Optional` or `None` defaults exist.
+-    confidence: high
+-    evidence:
+-      - path: src/system/serializers.py
+-        lines: [59-67]
+-        content: "class LanguageSerializer(BaseSchema):\n    code: str\n    name: str\n    english_name: str\n    script_type: ScriptType\n    text_direction: TextDirection\n    is_default: bool"
++- id: invariant:system-languages-001
++  legacy_id: inv-001
++  statement: 先按 ScriptType 声明顺序，再按本地名称的 Python Unicode str.title() 值；并列键保留输入顺序。
++  contract_ref: contract:system-languages-get
++  status: current
++  evidence_refs:
++  - ev:sort
++  - ev:script-enum
++  - ev:unicode-order
++  - ev:test-full
++  - ev:test-groups
++  - ev:test-admin
++- id: invariant:system-languages-002
++  legacy_id: inv-002
++  statement: isDefault 等于完整 loc.code 与 settings.LANGUAGE_CODE 直接比较的结果。
++  contract_ref: contract:system-languages-get
++  status: current
++  evidence_refs:
++  - ev:find-script
++  - ev:test-variant
++- id: invariant:system-languages-003
++  legacy_id: inv-003
++  statement: 按 generic_lang_code 分类；语言条目由完整 code 按首个连字符分段；未识别分类为 other。
++  contract_ref: contract:system-languages-get
++  status: current
++  evidence_refs:
++  - ev:find-script
++  - ev:locale-source
++  - ev:classify
++  - ev:test-full
++- id: invariant:system-languages-004
++  legacy_id: inv-004
++  statement: loc.bidi 为真值时输出 rtl，否则 ltr。
++  contract_ref: contract:system-languages-get
++  status: current
++  evidence_refs:
++  - ev:direction-enum
++  - ev:make-response
++  - ev:test-full
++- id: invariant:system-languages-005
++  legacy_id: inv-005
++  statement: 由 BaseSchema 的 to_camel 和路由 by_alias 输出 JSON 别名。
++  contract_ref: contract:system-languages-get
++  status: current
++  evidence_refs:
++  - ev:alias
++  - ev:route
++  - ev:test-full
++- id: invariant:system-languages-006
++  legacy_id: inv-006
++  statement: 成功响应以 data 包装列表。
++  contract_ref: contract:system-languages-get
++  status: current
++  evidence_refs:
++  - ev:envelope
++  - ev:route
++  - ev:test-full
++- id: invariant:system-languages-007
++  legacy_id: inv-007
++  statement: '空语言输入得到 200 与 data: []。'
++  contract_ref: contract:system-languages-get
++  status: current
++  evidence_refs:
++  - ev:empty
++  - ev:sort
++  - ev:test-empty
++- id: invariant:system-languages-008
++  legacy_id: inv-008
++  statement: 六个字段为必填且不可为 null。普通字符串允许空字符串，源码无最小长度限制。
++  contract_ref: contract:system-languages-get
++  status: current
++  evidence_refs:
++  - ev:schema-fields
++  - ev:test-full
+--- a/docs/agent/api/dependency-rules.yaml
++++ b/docs/agent/api/dependency-rules.yaml
+@@ -1,87 +1,186 @@
+-schema: https://raw.githubusercontent.com/PriNova/pi-agent-codebase-workflows/main/schemas/dependency-rules.schema.json
+-id: dep-tenzu-system-languages-v1
+-name: Tenzu System Languages Dependency Rules
+-version: 1.0.0
+-workspace: tenzu-coursework-e311cd54
+-status: draft
+-created: "2024-12-02T15:05:00Z"
+-updated: "2024-12-02T15:05:00Z"
++schema_version: '1.0'
++artifact: dependency_rules
++artifact_id: repo:dependency-rules
++legacy_artifact_id: dep-tenzu-system-languages-v1
+ scope:
+-  include:
+-    - src/system/api.py
+-    - src/system/services.py
+-    - src/system/serializers.py
+-    - src/commons/i18n/__init__.py
+-    - src/commons/i18n/choices.py
+-    - src/base/serializers/__init__.py
+-  exclude: []
++  id: scope:repo
++  kind: repo
++  source: .
++  docs_path: docs/agent/api
++status: partial
++evidence_mode: mixed
++last_validated: null
++owners:
++  primary: coursework/REFACTOR-SCOPE.md
++  source_of_truth: true
++depends_on:
++  artifacts:
++  - repo:architecture
++  - repo:contracts
++  scopes: []
++  contracts: []
++evidence:
++- id: ev:route-call
++  kind: source
++  path: src/system/api.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 42
++  - 42
++  content: '    return system_services.get_available_languages_info()'
++- id: ev:service-import
++  kind: source
++  path: src/system/services.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 25
++  - 29
++  content: "from system.serializers import (\n    LanguageSerializer,\n    TextDirection,\n    get_script_type,\n\
++    )"
++- id: ev:make-response
++  kind: source
++  path: src/system/services.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 53
++  - 60
++  content: "            LanguageSerializer(\n                code=loc.code,\n                name=loc.name_local,\n\
++    \                english_name=loc.name,\n                text_direction=TextDirection.RTL if loc.bidi else\
++    \ TextDirection.LTR,\n                is_default=is_default,\n                script_type=script_type,\n\
++    \            )"
++- id: ev:auth-example
++  kind: source
++  path: src/auth/services/__init__.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 56
++  - 56
++  content: '    return AuthConfigSerializer.model_validate(get_socialaccount_config_data(request))'
++- id: ev:user-example
++  kind: source
++  path: src/users/services/__init__.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 476
++  - 476
++  content: '    return UserDeleteInfoSerializer('
++- id: ev:admin
++  kind: source
++  path: src/users/admin.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 131
++  - 132
++  content: "                    (lang.code, lang.english_name)\n                    for lang in get_available_languages_info()"
++- id: ev:no-serializer-reverse
++  kind: command
++  path: coursework/evidence/01-recon/source-evidence-checks.txt
++  symbol: null
++  command: git --no-optional-locks grep -n -E -e (^[[:space:]]*(from[[:space:]]+system[.]services|from[[:space:]]+system[[:space:]]+import[[:space:]]+services|import[[:space:]]+system[.]services))
++    -- src/system/serializers.py
++  observation: '仅核查 system/serializers.py 的直接导入。 Exit code: 1.'
++  confidence: medium
++  log_section: direct serializers-to-services imports
++- id: ev:no-i18n-reverse
++  kind: command
++  path: coursework/evidence/01-recon/source-evidence-checks.txt
++  symbol: null
++  command: git --no-optional-locks grep -n -E -e ^[[:space:]]*(from|import)[[:space:]]+system([.[:space:]]|$)
++    -- src/commons/i18n
++  observation: '仅核查 commons/i18n 直接导入。 Exit code: 1.'
++  confidence: medium
++  log_section: direct shared i18n-to-system imports
++- id: ev:no-base-domain
++  kind: command
++  path: coursework/evidence/01-recon/source-evidence-checks.txt
++  symbol: null
++  command: git --no-optional-locks grep -n -E -e LanguageSerializer|ScriptType|TextDirection|from[[:space:]]+system|import[[:space:]]+system
++    -- src/base/serializers/__init__.py
++  observation: '仅核查基类模块的语言接口标识或 system 导入。 Exit code: 1.'
++  confidence: medium
++  log_section: language-specific symbols in the generic base schema
++- id: ev:consumers
++  kind: command
++  path: coursework/evidence/01-recon/source-evidence-checks.txt
++  symbol: null
++  command: git --no-optional-locks grep -n -E -e get_available_languages_info|get_script_type|LanguageSerializer
++    -- src
++  observation: '只枚举仓库 src 下可见静态引用，外部消费者待确认。 Exit code: 0.'
++  confidence: medium
++  log_section: service consumers in tracked and newly added files
++unknowns:
++- dr-002 待用户确认，未发现项目范围的同名强制规则。
++layers:
++- system.api
++- system.services
++- system.serializers
++- commons.i18n
++- base.serializers
+ rules:
+-  - id: dr-001
+-    title: API layer must not contain business logic
+-    description: >-
+-      `src/system/api.py` must only route requests and delegate to services.
+-      No script-type classification, sorting, or locale processing may occur here.
+-    confidence: high
+-    status: enforced
+-    evidence:
+-      - path: src/system/api.py
+-        lines: [33]
+-        content: "return system_services.get_available_languages_info()"
+-    violation_examples: []
+-  - id: dr-002
+-    title: Service layer must not import from serializers
+-    description: >-
+-      `src/system/services.py` must not import `LanguageSerializer` or any serializer class.
+-      Serialization is a presentation concern; services must return domain objects.
+-    confidence: medium
+-    status: violated
+-    evidence:
+-      - path: src/system/services.py
+-        lines: [16]
+-        content: "from system.serializers import (\n    LanguageSerializer,\n    TextDirection,\n    get_script_type,\n)"
+-    violation_examples:
+-      - path: src/system/services.py
+-        lines: [54]
+-        content: "LanguageSerializer(... )"
+-    recommended_fix: >-
+-      Refactor `get_available_languages_info()` to return plain `dict` or a dataclass,
+-      and move `LanguageSerializer` instantiation to the API layer.
+-  - id: dr-003
+-    title: Serializer layer must not import from services
+-    description: >-
+-      `src/system/serializers.py` must not import `get_available_languages_info` or any service function.
+-      Serialization must be pure and stateless.
+-    confidence: high
+-    status: enforced
+-    evidence:
+-      - path: src/system/serializers.py
+-        lines: []
+-        content: "(no imports from system.services found)"
+-    violation_examples: []
+-  - id: dr-004
+-    title: i18n utilities must not depend on system services or serializers
+-    description: >-
+-      `src/commons/i18n/` modules must remain generic and reusable across domains.
+-      No imports from `system.*` are permitted.
+-    confidence: high
+-    status: enforced
+-    evidence:
+-      - path: src/commons/i18n/__init__.py
+-        lines: []
+-        content: "(no imports from system.* found)"
+-      - path: src/commons/i18n/choices.py
+-        lines: []
+-        content: "(no imports from system.* found)"
+-    violation_examples: []
+-  - id: dr-005
+-    title: Base serializers must not depend on domain-specific logic
+-    description: >-
+-      `src/base/serializers/__init__.py` provides generic infrastructure only.
+-      No references to `LanguageSerializer`, `ScriptType`, or `TextDirection` are allowed.
+-    confidence: high
+-    status: enforced
+-    evidence:
+-      - path: src/base/serializers/__init__.py
+-        lines: []
+-        content: "(no references to system.* types found)"
+-    violation_examples: []
++- id: dr-001
++  status: observed
++  description: 路由负责 HTTP 入口和把结果交给 schema，分类、默认设置和排序留在服务。
++  evidence_refs:
++  - ev:route-call
++  - ev:service-import
++- id: dr-002
++  status: proposed
++  description: 在语言列表路径解除 system.services 对 system.serializers 的直接依赖。保留 Admin 所用字段属性。项目其他领域有服务构造 schema 的既有用法。
++  related_refs:
++  - contract:system-languages-get
++  - contract:system-languages-admin-choice
++  evidence_refs:
++  - ev:service-import
++  - ev:make-response
++  - ev:auth-example
++  - ev:user-example
++  - ev:admin
++- id: dr-003
++  status: observed
++  description: 在 system/serializers.py 未检出对 system.services 的直接导入。
++  evidence_refs:
++  - ev:no-serializer-reverse
++- id: dr-004
++  status: observed
++  description: 在 commons/i18n 未检出 system 的直接导入。
++  evidence_refs:
++  - ev:no-i18n-reverse
++- id: dr-005
++  status: observed
++  description: 通用 BaseSchema 未检出语言接口专属依赖。
++  evidence_refs:
++  - ev:no-base-domain
++allowed_dependencies:
++- from: system.api
++  to: system.services
++- from: system.api
++  to: system.serializers
++- from: system.services
++  to: commons.i18n
++violations: []
++coupling_hotspots:
++- rule_ref: dr-002
++  status: observed
++  description: 服务导入分类函数、枚举和输出 schema，并在循环中构造 LanguageSerializer。对仓库惯例而言是现有设计，对拟议局部边界而言是待处理耦合。
++  evidence_refs:
++  - ev:service-import
++  - ev:make-response
++  - ev:consumers
+--- a/docs/agent/api/repo-inventory.yaml
++++ b/docs/agent/api/repo-inventory.yaml
+@@ -1,124 +1,139 @@
+-schema: https://raw.githubusercontent.com/PriNova/pi-agent-codebase-workflows/main/schemas/repo-inventory.schema.json
+-id: inv-tenzu-repo-v1
+-name: Tenzu Repository Inventory
+-version: 1.0.0
+-workspace: tenzu-coursework-e311cd54
+-status: draft
+-created: "2024-12-02T15:05:00Z"
+-updated: "2024-12-02T15:05:00Z"
++schema_version: '1.0'
++artifact: repo_inventory
++artifact_id: repo:repo-inventory
++legacy_artifact_id: inv-tenzu-repo-v1
+ scope:
+-  include: []
+-  exclude: []
+-inventory:
+-  - id: itm-001
+-    name: system/api.py
+-    type: module
+-    path: src/system/api.py
+-    description: >-
+-      Django Ninja router defining `/system/languages` endpoint.
+-      Delegates to service layer; no business logic.
+-    size_bytes: 876
+-    language: python
+-    dependencies:
+-      - system.services
+-      - system.serializers
+-      - base.serializers
+-    evidence:
+-      - path: src/system/api.py
+-        lines: [1-70]
+-        content: "from ninja import Router\nfrom base.serializers import BaseDataSchema\nfrom system import services as system_services\nfrom system.serializers import LanguageSerializer"
+-  - id: itm-002
+-    name: system/services.py
+-    type: module
+-    path: src/system/services.py
+-    description: >-
+-      Core business logic for language metadata: fetching locales, classifying script type,
+-      computing default status, and sorting.
+-    size_bytes: 1234
+-    language: python
+-    dependencies:
+-      - commons.i18n
+-      - system.serializers
+-      - django.conf
+-    evidence:
+-      - path: src/system/services.py
+-        lines: [1-70]
+-        content: "from django.conf import settings\nfrom commons import i18n\nfrom system.serializers import (\n    LanguageSerializer,\n    TextDirection,\n    get_script_type,\n)"
+-  - id: itm-003
+-    name: system/serializers.py
+-    type: module
+-    path: src/system/serializers.py
+-    description: >-
+-      Defines `LanguageSerializer`, `ScriptType`, `TextDirection`, and `get_script_type()`.
+-      Contains static classification logic.
+-    size_bytes: 1420
+-    language: python
+-    dependencies:
+-      - base.serializers
+-      - commons.i18n.choices
+-      - enum
+-    evidence:
+-      - path: src/system/serializers.py
+-        lines: [1-70]
+-        content: "from enum import Enum\nfrom base.serializers import BaseSchema\nfrom commons.i18n import choices as i18n_choices\nfrom commons.utils.enum import OrderedEnum"
+-  - id: itm-004
+-    name: commons/i18n/__init__.py
+-    type: module
+-    path: src/commons/i18n/__init__.py
+-    description: >-
+-      Locale discovery and caching. Reads `locale/` directory and builds `Locale` dataclass instances.
+-    size_bytes: 923
+-    language: python
+-    dependencies:
+-      - django.utils.translation
+-      - configurations.utils
+-      - dataclasses
+-    evidence:
+-      - path: src/commons/i18n/__init__.py
+-        lines: [1-70]
+-        content: "from dataclasses import dataclass\nfrom django.utils import translation\nfrom configurations.utils import BASE_DIR"
+-  - id: itm-005
+-    name: commons/i18n/choices.py
+-    type: module
+-    path: src/commons/i18n/choices.py
+-    description: >-
+-      Static lists of language codes grouped by script type. Used by `get_script_type()`.
+-    size_bytes: 651
+-    language: python
+-    dependencies: []
+-    evidence:
+-      - path: src/commons/i18n/choices.py
+-        lines: [1-70]
+-        content: "from typing import Final\n\nLATIN_LANGS: Final[list[str]] = [...]\nCYRILLIC_LANGS: Final[list[str]] = [...]"
+-  - id: itm-006
+-    name: base/serializers/__init__.py
+-    type: module
+-    path: src/base/serializers/__init__.py
+-    description: >-
+-      Generic serialization infrastructure: `BaseSchema`, `BaseDataSchema`, alias generator.
+-    size_bytes: 1012
+-    language: python
+-    dependencies:
+-      - ninja
+-      - pydantic
+-    evidence:
+-      - path: src/base/serializers/__init__.py
+-        lines: [1-70]
+-        content: "from ninja import Schema\nfrom pydantic import ConfigDict\nfrom pydantic.alias_generators import to_camel"
+-  - id: itm-007
+-    name: test_languages_contract.py
+-    type: test
+-    path: src/tests/system/test_languages_contract.py
+-    description: >-
+-      Contract tests for `/api/v1/system/languages`: full payload, empty list, unmatched default,
+-      multi-script grouping, and rejected POST.
+-    size_bytes: 2847
+-    language: python
+-    dependencies:
+-      - commons.i18n
+-      - system.services
+-      - pytest
+-    evidence:
+-      - path: src/tests/system/test_languages_contract.py
+-        lines: [1-70]
+-        content: "import json\nimport os\nfrom pathlib import Path\n\nimport pytest\n\nfrom commons import i18n\nfrom system.services import get_available_languages_info"
++  id: scope:repo
++  kind: repo
++  source: .
++  docs_path: docs/agent/api
++status: partial
++evidence_mode: mixed
++last_validated: null
++owners:
++  primary: coursework/REFACTOR-SCOPE.md
++  source_of_truth: true
++depends_on:
++  artifacts: []
++  scopes: []
++  contracts: []
++evidence:
++- id: ev:mount
++  kind: source
++  path: src/configurations/urls.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 50
++  - 50
++  content: '    path(f"api/{settings.API_VERSION}/", api.urls),'
++- id: ev:register
++  kind: source
++  path: src/configurations/api.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 157
++  - 157
++  content: api.add_router("", tags=["system"], router=system_router)
++- id: ev:admin
++  kind: source
++  path: src/users/admin.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 131
++  - 132
++  content: "                    (lang.code, lang.english_name)\n                    for lang in get_available_languages_info()"
++- id: ev:container
++  kind: source
++  path: buildrun/docker/tenzu/Dockerfile
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 2
++  - 2
++  content: FROM python:3.14-slim-trixie AS base-image
++- id: ev:lock
++  kind: source
++  path: buildrun/docker/tenzu/Dockerfile
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 75
++  - 75
++  content: '    uv pip sync --system /tenzu/devel.txt && rm /tenzu/devel.txt && \'
++- id: ev:postgres
++  kind: source
++  path: .gitlab-ci.yml
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 131
++  - 131
++  content: '    - name: postgres:17'
++- id: ev:pytest
++  kind: source
++  path: src/pytest.ini
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 2
++  - 2
++  content: addopts = -vvv --reuse-db --create-db --ignore=tests/integration --ignore=tests/unit --ds=tests.settings_test
++    -n logical
++unknowns:
++- 基线测试未运行。Pi 的实际安装版本由用户本机确认。
++project:
++  name: Tenzu backend
++  baseline_commit: 97e8d271e4787b156a30fd674a5b1052c57a1d7e
++  branch: coursework/contract-driven-refactor
++directories:
++- path: src/system
++- path: src/commons/i18n
++- path: src/tests/system
++- path: coursework
++- path: docs/agent/api
++entry_points:
++- path: src/system/api.py
++  symbol: list_languages
++  evidence_refs:
++  - ev:register
++- path: src/users/admin.py
++  symbol: get_form
++  evidence_refs:
++  - ev:admin
++commands:
++- id: command:language-http-baseline
++  command: powershell -NoProfile -File coursework/run-language-baseline.ps1
++  cwd: .
++  status: blocked
++- id: command:language-compare
++  command: python coursework/compare-language-api.py BASELINE_HTTP CANDIDATE_HTTP
++  cwd: .
++  status: synthetic_check_only
++external_boundaries:
++- kind: filesystem
++  path: src/locale
++- kind: database
++  description: 隔离 Compose 容器内 PostgreSQL 17，基线运行时使用。
++  evidence_refs:
++  - ev:postgres
++configs:
++- path: buildrun/docker/tenzu/requirements/devel.txt
++- path: src/pytest.ini
++- path: coursework/compose.test.yaml
+--- /dev/null
++++ b/docs/agent/api/testing-strategy.yaml
+@@ -0,0 +1,186 @@
++schema_version: '1.0'
++artifact: testing_strategy
++artifact_id: repo:testing-strategy
++legacy_artifact_id: null
++scope:
++  id: scope:repo
++  kind: repo
++  source: .
++  docs_path: docs/agent/api
++status: partial
++evidence_mode: mixed
++last_validated: null
++owners:
++  primary: coursework/REFACTOR-SCOPE.md
++  source_of_truth: true
++depends_on:
++  artifacts:
++  - repo:contracts
++  - repo:invariants
++  - repo:dependency-rules
++  scopes: []
++  contracts: []
++evidence:
++- id: ev:test-full
++  kind: source
++  path: src/tests/system/test_languages_contract.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 64
++  - 64
++  content: 'async def test_list_languages_full_payload(async_client, configure_languages):'
++- id: ev:test-empty
++  kind: source
++  path: src/tests/system/test_languages_contract.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 124
++  - 124
++  content: '    assert body == {"data": []}'
++- id: ev:test-variant
++  kind: source
++  path: src/tests/system/test_languages_contract.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 128
++  - 128
++  content: 'async def test_list_languages_default_matches_full_code(async_client, configure_languages):'
++- id: ev:test-groups
++  kind: source
++  path: src/tests/system/test_languages_contract.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 153
++  - 153
++  content: 'async def test_list_languages_other_script_groups(async_client, configure_languages):'
++- id: ev:test-post
++  kind: source
++  path: src/tests/system/test_languages_contract.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 193
++  - 195
++  content: "    assert response.status_code == 405\n    assert response.headers[\"Allow\"] == \"GET\"\n    assert\
++    \ response.content == b\"Method not allowed\""
++- id: ev:test-admin
++  kind: source
++  path: src/tests/system/test_languages_contract.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 199
++  - 199
++  content: 'def test_language_service_preserves_admin_choice_attributes(configure_languages):'
++- id: ev:no-io-test
++  kind: command
++  path: coursework/evidence/01-recon/source-evidence-checks.txt
++  symbol: null
++  command: git --no-optional-locks grep -n -E -e OSError|PermissionError|TRANSLATION_DIRECTORY|side_effect.*glob
++    -- src/tests/system
++  observation: '仅核查 tests/system 中显式文件系统异常检索词，未推断全库覆盖。 Exit code: 1.'
++  confidence: medium
++  log_section: filesystem error simulation in system tests
++- id: ev:locale-source
++  kind: source
++  path: src/commons/i18n/__init__.py
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 48
++  - 55
++  content: "    for p in TRANSLATION_DIRECTORY.glob(\"*\"):\n        if p.is_dir():\n            language_code\
++    \ = translation.to_language(p.parts[-1])\n            language_info = translation.get_language_info(language_code)\n\
++    \            language_info[\"code\"] = language_code\n            locales.append(\n                Locale(**language_info,\
++    \ generic_lang_code=language_code.split(\"-\")[0])\n            )"
++- id: ev:pytest
++  kind: source
++  path: src/pytest.ini
++  symbol: null
++  command: null
++  observation: Source excerpt at the recorded lines.
++  confidence: high
++  lines:
++  - 2
++  - 2
++  content: addopts = -vvv --reuse-db --create-db --ignore=tests/integration --ignore=tests/unit --ds=tests.settings_test
++    -n logical
++unknowns:
++- Work 会话缺少 Docker CLI 和 Django，HTTP 运行基线待建立。
++test_structure:
++- path: src/tests/system/test_languages_contract.py
++  scenarios:
++  - 完整列表与七类文字体系
++  - 空列表
++  - 默认语言不匹配
++  - POST 拒绝
++  - 服务结果支持 Admin 属性及并列键顺序
++  evidence_refs:
++  - ev:test-full
++  - ev:test-empty
++  - ev:test-variant
++  - ev:test-groups
++  - ev:test-post
++  - ev:test-admin
++quality_attribute_coverage:
++- attribute: HTTP 兼容性
++  related_refs:
++  - contract:system-languages-get
++  - contract:system-languages-post
++  - invariant:system-languages-001
++  - invariant:system-languages-002
++  - invariant:system-languages-003
++  - invariant:system-languages-004
++  - invariant:system-languages-005
++  - invariant:system-languages-006
++  - invariant:system-languages-007
++  - invariant:system-languages-008
++  status: planned
++coverage_gaps:
++- title: 文件系统异常
++  status: outside_scope
++  rationale: 目录扫描用于取得输入，本次职责拆分保持扫描及异常传播路径。更改回退会改变空列表与错误含义。
++  evidence_refs:
++  - ev:no-io-test
++  - ev:locale-source
++risk_to_test_priorities:
++- priority: high
++  related_refs:
++  - contract:system-languages-get
++  - contract:system-languages-post
++  - dr-002
++  - contract:system-languages-admin-choice
++known_blockers:
++- Work 会话看不到 docker.exe；Django 未安装。
++test_plans:
++- id: testplan:system-languages-baseline
++  objective: 运行原有系统测试、契约测试并保存五个 HTTP 响应；重构后逐场景对照。
++  layer: http
++  related_refs:
++  - contract:system-languages-get
++  - contract:system-languages-post
++  - contract:system-languages-admin-choice
++  - dr-002
++  evidence_refs:
++  - ev:test-full
++  - ev:test-post
++  - ev:test-admin
++  - ev:pytest

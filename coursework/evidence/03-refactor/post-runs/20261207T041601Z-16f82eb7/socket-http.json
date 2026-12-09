@@ -1,0 +1,56 @@
+{
+  "cases": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/system/languages"
+      },
+      "response": {
+        "allow": null,
+        "body": {
+          "data": [
+            {
+              "code": "en-us",
+              "englishName": "English",
+              "isDefault": true,
+              "name": "English",
+              "scriptType": "latin",
+              "textDirection": "ltr"
+            },
+            {
+              "code": "es-es",
+              "englishName": "Spanish",
+              "isDefault": false,
+              "name": "espa\u00f1ol",
+              "scriptType": "latin",
+              "textDirection": "ltr"
+            },
+            {
+              "code": "fr-fr",
+              "englishName": "French",
+              "isDefault": false,
+              "name": "fran\u00e7ais",
+              "scriptType": "latin",
+              "textDirection": "ltr"
+            }
+          ]
+        },
+        "content_type": "application/json; charset=utf-8",
+        "status": 200
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/system/languages"
+      },
+      "response": {
+        "allow": "GET",
+        "body": "Method not allowed",
+        "content_type": "text/html; charset=utf-8",
+        "status": 405
+      }
+    }
+  ],
+  "kind": "socket-http-smoke"
+}

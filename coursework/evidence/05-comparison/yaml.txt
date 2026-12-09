@@ -1,0 +1,18 @@
+
+contract_id: contract:system-languages-get
+response:
+  top_level_keys_exact: [data]
+  item_keys_exact: [code, name, englishName, scriptType, textDirection, isDefault]
+  preserve_input_order: true
+  empty_input: {data: []}
+  field_types:
+    code: str
+    name: str
+    englishName: str
+    scriptType: str
+    textDirection: str
+    isDefault: bool
+invariant_id: invariant:system-languages-005
+internal_diagnostics:
+  preserve_in_input: [source]
+  never_serialize: [source]

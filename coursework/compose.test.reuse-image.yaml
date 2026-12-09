@@ -1,0 +1,4 @@
+# Keep the exact pre-refactor test image; original baseline configuration is untouched.
+services:
+  test:
+    image: tenzu-cw-baseline-20261207t031852z-aa5145ff-test:latest

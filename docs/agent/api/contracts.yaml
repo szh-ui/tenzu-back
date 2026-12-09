@@ -154,8 +154,15 @@ evidence:
   command: pwsh -NoProfile -File coursework/run-language-post-refactor.ps1
   observation: 2 项原有测试和 6 项契约与 Admin 检查通过；5 份客户端快照、独立回环 HTTP 和 OpenAPI 前后字节一致。
   confidence: high
+- id: ev:verified-language-loopback-headers
+  kind: network_response
+  path: coursework/evidence/03-refactor/post-runs/20261207T041601Z-16f82eb7/socket-http.json
+  symbol: null
+  command: python ../coursework/check-language-http.py
+  observation: 回环 GET 200（application/json; charset=utf-8），POST 405（text/html; charset=utf-8，Allow 为 GET）；前后捕获相同。
+  confidence: high
 unknowns:
-- 实际 GET 和 POST 的运行输出、Content-Type 与响应头尚待收集。
+- 仅对捕获的 Content-Type 与 Allow 逐项核对；未穷举所有传输头或公网部署。
 contracts:
 - id: contract:system-languages-get
   legacy_id: ep-001
@@ -229,7 +236,7 @@ contracts:
 - id: contract:system-languages-post
   legacy_id: ep-002
   kind: http
-  summary: POST 方法拒绝的预期。
+  summary: POST 方法拒绝，已由重构前后回环实测确认。
   method: POST
   path: /api/v1/system/languages
   owner: src/system/api.py
@@ -242,7 +249,7 @@ contracts:
     body:
       type: string
       value: Method not allowed
-  failure_semantics: 依据 Django Ninja 1.7.1 的 PathView._not_allowed 与本地测试断言；实际须由基线确认。
+  failure_semantics: 依据 Django Ninja 1.7.1 的 PathView._not_allowed 与现有断言；重构前后回环实测均为 405、Allow GET 和固定正文。
   evidence_refs:
   - ev:route
   - ev:test-post

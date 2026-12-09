@@ -1,0 +1,62 @@
+{
+  "origin": "Independent offline machine audit; not a Pi model verdict.",
+  "schema_draft": "2020-12",
+  "schema_package": "pi-agent-codebase-workflows 0.6.1",
+  "canonical_files": [
+    {
+      "file": "docs/agent/api/architecture.yaml",
+      "sha256": "35085c35bb484560c0d21f4a500165d9bfec7a9b414d6a1ec65d791c575aa9e7",
+      "schema_pass": true,
+      "errors": []
+    },
+    {
+      "file": "docs/agent/api/contracts.yaml",
+      "sha256": "2d7cbfbd32e371e42cec3fe06d70dfe741ef7b1780d74f9fe059f4a81bfb8978",
+      "schema_pass": true,
+      "errors": []
+    },
+    {
+      "file": "docs/agent/api/dependency-rules.yaml",
+      "sha256": "040af9ce1891659ccdb66a0dffa0bdf0bf1f140f6ebf057192025bf1bdc41e51",
+      "schema_pass": true,
+      "errors": []
+    },
+    {
+      "file": "docs/agent/api/invariants.yaml",
+      "sha256": "4c6b9b68372eb6bc4663a01eefe2eaf189ad76250d0628ff80dc17ac1e48d079",
+      "schema_pass": true,
+      "errors": []
+    },
+    {
+      "file": "docs/agent/api/project-intent.yaml",
+      "sha256": "8acee032715fcb8559833783521c1abf38e7ac4c31c5e5dc5f02bbfb030477ea",
+      "schema_pass": true,
+      "errors": []
+    },
+    {
+      "file": "docs/agent/api/repo-inventory.yaml",
+      "sha256": "79a50af95253e11abe870de28ac483f55d1935b3e3ab822032138d624d226829",
+      "schema_pass": true,
+      "errors": []
+    },
+    {
+      "file": "docs/agent/api/testing-strategy.yaml",
+      "sha256": "c15f5512809558c60b947a61697a22ed55f9f547e5a6c17269cd1f68004820ab",
+      "schema_pass": true,
+      "errors": []
+    },
+    {
+      "file": "docs/agent/api/validation-baseline.yaml",
+      "sha256": "ca074c4095bb26ae0997f06887928e717455b7da7a376e2aa52010a244c54b9c",
+      "schema_pass": true,
+      "errors": []
+    }
+  ],
+  "reference_checks": {
+    "local_evidence_references": 92,
+    "typed_cross_artifact_references": 30,
+    "repo_relative_evidence_paths": 84
+  },
+  "reference_diagnostics": [],
+  "limits": "Schema, selected ID references and path existence only. Semantic/source assessment is documented independently."
+}

@@ -1,0 +1,69 @@
+{
+  "scope": "final delivery source and YAML; offline replay of preserved evidence",
+  "schema_package": "pi-agent-codebase-workflows 0.6.1",
+  "artifacts": {
+    "architecture.yaml": {
+      "schema": "pass",
+      "sha256": "35085c35bb484560c0d21f4a500165d9bfec7a9b414d6a1ec65d791c575aa9e7",
+      "evidence_entries": 13
+    },
+    "contracts.yaml": {
+      "schema": "pass",
+      "sha256": "1d4f5d3f5c57bfd6ca5e69353a9aadbf01641fbfb9359adc22ba6500a2cd9ed8",
+      "evidence_entries": 13
+    },
+    "dependency-rules.yaml": {
+      "schema": "pass",
+      "sha256": "040af9ce1891659ccdb66a0dffa0bdf0bf1f140f6ebf057192025bf1bdc41e51",
+      "evidence_entries": 11
+    },
+    "invariants.yaml": {
+      "schema": "pass",
+      "sha256": "4c6b9b68372eb6bc4663a01eefe2eaf189ad76250d0628ff80dc17ac1e48d079",
+      "evidence_entries": 19
+    },
+    "project-intent.yaml": {
+      "schema": "pass",
+      "sha256": "fa6c8a93702a96c23cdd33190eda55579b4517c231e05ab0b771c70557e484e0",
+      "evidence_entries": 6
+    },
+    "repo-inventory.yaml": {
+      "schema": "pass",
+      "sha256": "79a50af95253e11abe870de28ac483f55d1935b3e3ab822032138d624d226829",
+      "evidence_entries": 9
+    },
+    "testing-strategy.yaml": {
+      "schema": "pass",
+      "sha256": "c15f5512809558c60b947a61697a22ed55f9f547e5a6c17269cd1f68004820ab",
+      "evidence_entries": 12
+    },
+    "validation-baseline.yaml": {
+      "schema": "pass",
+      "sha256": "bb4c7e9be8c756dc7816b180d79e8ce1c11ede0034f18d863579fb7a1007bf72",
+      "evidence_entries": 6
+    }
+  },
+  "local_evidence_paths_checked": 27,
+  "evidence_references_checked": 92,
+  "missing_evidence_paths": [],
+  "unchanged_invariant_ids": [
+    "invariant:system-languages-001",
+    "invariant:system-languages-002",
+    "invariant:system-languages-003",
+    "invariant:system-languages-004",
+    "invariant:system-languages-005",
+    "invariant:system-languages-006",
+    "invariant:system-languages-007",
+    "invariant:system-languages-008"
+  ],
+  "exact_tested_source_sha256": {
+    "src/system/language_info.py": "a37ccd95417b7a151d15abdd191382fe2b39848c99cee2f458045a2e35b236ec",
+    "src/system/api.py": "2e53cc94a22de5ad2a1c7a573e12710026da490578b0e56f3f432396ba829073",
+    "src/system/services.py": "ada38e0627c57dae8a7362e5fabd1c279607639414178f59548a16cfa77064e2",
+    "src/system/serializers.py": "ebf10cafad841ebb24f3c41a59ba873bcf3c28c243e9df0d9438a649841edc54"
+  },
+  "contract_test_file_unchanged_since_baseline": true,
+  "archived_client_http_cases_equal": 5,
+  "archived_real_http_and_openapi_bytes_equal": true,
+  "isolated_reflection_examples_replayed": true
+}

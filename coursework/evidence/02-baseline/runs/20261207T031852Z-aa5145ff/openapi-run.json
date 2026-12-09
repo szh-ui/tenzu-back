@@ -1,0 +1,9 @@
+{
+  "utc": "2026-12-07T04:12:34.8022972Z",
+  "command": "docker --context desktop-linux compose -f coursework/compose.test.ecr.yaml -p tenzu-cw-baseline-20261207t031852z-aa5145ff run --pull never --rm --no-deps -T -e PYTHONDONTWRITEBYTECODE=1 test python ../coursework/check-language-openapi.py",
+  "source_commit": "566b4d99ebb58a51aaaf7615443d98b1bb3fe139",
+  "dev_image": "sha256:d6af96b573d067ef8107c25fecdb995848ce5cc957205a184fa54f2b05144d9c",
+  "helper_sha256": "ed262c56e65ec4ed537ac6e1edbe4c731f1f8b1dd8b26887fdaca1fba1eb22ca",
+  "capture_sha256": "c28ed6fb4e5c2d571710e6490ebf2d6f23a35c02ca350505b70dfd4773d5cac0",
+  "exit": 0
+}

@@ -1,0 +1,12 @@
+{
+  "original_artifact": "source-file-provenance.json",
+  "original_sha256": "8c25137ef949d4512fb250b1645186fa3c90afbc4b65eaa0b3590c5ae9cefe4e",
+  "original_changes_uncommitted": true,
+  "phase": "after application, before implementation commit; true describes the capture, not current Git status",
+  "time_source": "targeted-run.txt first line gives the associated tested capture/run start; not claimed as a provenance file creation time",
+  "targeted_run_started_utc": "2026-12-07T04:16:01.1594383Z",
+  "then_base_head": "566b4d99ebb58a51aaaf7615443d98b1bb3fe139",
+  "later_commit": "dccd67ff990e1695f732df253d536267b91b5191",
+  "later_committer_timestamp": "2026-12-07T12:31:32+08:00",
+  "today_note": "implementation committed locally; documentation finalization not staged or committed; no remote actions"
+}
