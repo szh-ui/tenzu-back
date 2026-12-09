@@ -1,0 +1,21 @@
+{
+  "command": "/validate-structured-docs docs/agent/api",
+  "installed_template_expanded": true,
+  "model": "qwen-plus",
+  "provider": "dashscope",
+  "raw_event_sha256": "f9d57d7b847263ff9ea6581e53e5d5a29a4098c42b885097996dc17ba5c5cf0c",
+  "actual_input_sha256": {
+    "docs/agent/api/architecture.yaml": "35085c35bb484560c0d21f4a500165d9bfec7a9b414d6a1ec65d791c575aa9e7",
+    "docs/agent/api/contracts.yaml": "1d4f5d3f5c57bfd6ca5e69353a9aadbf01641fbfb9359adc22ba6500a2cd9ed8",
+    "docs/agent/api/dependency-rules.yaml": "040af9ce1891659ccdb66a0dffa0bdf0bf1f140f6ebf057192025bf1bdc41e51",
+    "docs/agent/api/invariants.yaml": "4c6b9b68372eb6bc4663a01eefe2eaf189ad76250d0628ff80dc17ac1e48d079",
+    "docs/agent/api/project-intent.yaml": "fa6c8a93702a96c23cdd33190eda55579b4517c231e05ab0b771c70557e484e0",
+    "docs/agent/api/repo-inventory.yaml": "79a50af95253e11abe870de28ac483f55d1935b3e3ab822032138d624d226829",
+    "docs/agent/api/testing-strategy.yaml": "c15f5512809558c60b947a61697a22ed55f9f547e5a6c17269cd1f68004820ab",
+    "docs/agent/api/validation-baseline.yaml": "bb4c7e9be8c756dc7816b180d79e8ce1c11ede0034f18d863579fb7a1007bf72",
+    "coursework/evidence/04-delivery/final-verification.json": "25e80aa0a0ba681641aec5db03630fc7337ccb1889cad6365bc774587f763d72"
+  },
+  "assistant_stop": "stop",
+  "tool_calls": 0,
+  "reviewer_disposition": "model assessment contains unsupported tool claims and a false schema finding; the independent schema checks are the machine evidence"
+}

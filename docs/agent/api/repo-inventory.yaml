@@ -1,0 +1,164 @@
+schema_version: '1.0'
+artifact: repo_inventory
+artifact_id: repo:repo-inventory
+legacy_artifact_id: inv-tenzu-repo-v1
+scope:
+  id: scope:repo
+  kind: repo
+  source: .
+  docs_path: docs/agent/api
+status: partial
+evidence_mode: mixed
+last_validated: '2026-12-07'
+owners:
+  primary: coursework/REFACTOR-SCOPE.md
+  source_of_truth: true
+depends_on:
+  artifacts: []
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:mount
+  kind: source
+  path: src/configurations/urls.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 50
+  - 50
+  content: '    path(f"api/{settings.API_VERSION}/", api.urls),'
+- id: ev:register
+  kind: source
+  path: src/configurations/api.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 157
+  - 157
+  content: api.add_router("", tags=["system"], router=system_router)
+- id: ev:admin
+  kind: source
+  path: src/users/admin.py
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 131
+  - 132
+  content: "                    (lang.code, lang.english_name)\n                    for lang in get_available_languages_info()"
+- id: ev:container
+  kind: source
+  path: buildrun/docker/tenzu/Dockerfile
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 2
+  - 2
+  content: FROM python:3.14-slim-trixie AS base-image
+- id: ev:lock
+  kind: source
+  path: buildrun/docker/tenzu/Dockerfile
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 75
+  - 75
+  content: '    uv pip sync --system /tenzu/devel.txt && rm /tenzu/devel.txt && \'
+- id: ev:postgres
+  kind: source
+  path: .gitlab-ci.yml
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 131
+  - 131
+  content: '    - name: postgres:17'
+- id: ev:pytest
+  kind: source
+  path: src/pytest.ini
+  symbol: null
+  command: null
+  observation: Source excerpt at the recorded lines.
+  confidence: high
+  lines:
+  - 2
+  - 2
+  content: addopts = -vvv --reuse-db --create-db --ignore=tests/integration --ignore=tests/unit --ds=tests.settings_test -n
+    logical
+- id: ev:verified-language-baseline
+  kind: verified_summary
+  path: coursework/evidence/02-baseline/VERIFIED-BASELINE.md
+  symbol: null
+  command: pwsh -NoProfile -File coursework/run-language-baseline-ecr.ps1
+  observation: Windows Docker 隔离基线完成。原有测试 2 项、新增契约与 Admin 检查 6 项均通过； 已保存 5 份 Django 测试客户端快照，并独立记录真实回环 HTTP GET 200、POST 405。
+    初始 Docker Hub 认证连接超时；成功运行使用摘要一致的官方 ECR 镜像。
+  confidence: high
+- id: ev:verified-language-post-change
+  kind: verified_differential
+  path: coursework/evidence/03-refactor/post-runs/20261207T041601Z-16f82eb7/baseline-differential.json
+  symbol: null
+  command: pwsh -NoProfile -File coursework/run-language-post-refactor.ps1
+  observation: 2 项原有测试和 6 项契约与 Admin 检查通过；5 份客户端快照、独立回环 HTTP 和 OpenAPI 前后字节一致。
+  confidence: high
+unknowns:
+- 已完成定向和默认套件前后对照；未验证生产运行或仓库外使用。
+project:
+  name: Tenzu backend
+  baseline_commit: 97e8d271e4787b156a30fd674a5b1052c57a1d7e
+  branch: coursework/contract-driven-refactor
+directories:
+- path: src/system
+- path: src/commons/i18n
+- path: src/tests/system
+- path: coursework
+- path: docs/agent/api
+entry_points:
+- path: src/system/api.py
+  symbol: list_languages
+  evidence_refs:
+  - ev:register
+- path: src/users/admin.py
+  symbol: get_form
+  evidence_refs:
+  - ev:admin
+commands:
+- id: command:language-http-baseline
+  command: pwsh -NoProfile -File coursework/run-language-baseline-ecr.ps1
+  cwd: .
+  status: passed
+  evidence_refs:
+  - ev:verified-language-baseline
+- id: command:language-compare
+  command: python coursework/compare-language-api.py BASELINE_HTTP CANDIDATE_HTTP
+  cwd: .
+  status: passed
+  evidence_refs:
+  - ev:verified-language-post-change
+- id: command:language-post-refactor
+  command: pwsh -NoProfile -File coursework/run-language-post-refactor.ps1
+  cwd: .
+  status: passed
+  evidence_refs:
+  - ev:verified-language-post-change
+external_boundaries:
+- kind: filesystem
+  path: src/locale
+- kind: database
+  description: 隔离 Compose 容器内 PostgreSQL 17，基线运行时使用。
+  evidence_refs:
+  - ev:postgres
+configs:
+- path: buildrun/docker/tenzu/requirements/devel.txt
+- path: src/pytest.ini
+- path: coursework/compose.test.yaml

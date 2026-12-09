@@ -1,0 +1,111 @@
+{
+  "scope": "Matched pre/post isolated environment. Default suite excludes explicit unit and integration directories by repository configuration.",
+  "before_source_commit": "566b4d99ebb58a51aaaf7615443d98b1bb3fe139",
+  "default_outcomes": "1561 passed and the same 8 failed before and after; no source-regression delta observed in this matched run. JUnit includes two rerun records in each run.",
+  "explicit_outcomes": "Unit/integration have the same 10/2 collection errors before and after; these are not executed tests.",
+  "results": {
+    "full-default": {
+      "before": {
+        "tests": 1569,
+        "errors": 0,
+        "failures": 8,
+        "skipped": 0,
+        "rerun_entries_in_xml": 2
+      },
+      "after": {
+        "tests": 1569,
+        "errors": 0,
+        "failures": 8,
+        "skipped": 0,
+        "rerun_entries_in_xml": 2
+      },
+      "all_case_outcomes_equal": true,
+      "failing_or_error_cases_before": [
+        "tests.import_export.test_services_taiga::test_do_import_project_complete",
+        "tests.import_export.test_services_taiga::test_do_import_project_complete_with_interruptions",
+        "tests.import_export.test_services_taiga::test_do_import_project_complete_with_warnings",
+        "tests.import_export.test_services_taiga::test_do_import_taiga_stories",
+        "tests.import_export.test_services_taiga::test_do_import_taiga_stories_multibatches",
+        "tests.stories.stories.test_service_blocknote::test_convert_blocks_data",
+        "tests.stories.stories.test_service_blocknote::test_convert_html_data",
+        "tests.stories.stories.test_service_blocknote::test_convert_markdown_data"
+      ],
+      "failing_or_error_cases_after": [
+        "tests.import_export.test_services_taiga::test_do_import_project_complete",
+        "tests.import_export.test_services_taiga::test_do_import_project_complete_with_interruptions",
+        "tests.import_export.test_services_taiga::test_do_import_project_complete_with_warnings",
+        "tests.import_export.test_services_taiga::test_do_import_taiga_stories",
+        "tests.import_export.test_services_taiga::test_do_import_taiga_stories_multibatches",
+        "tests.stories.stories.test_service_blocknote::test_convert_blocks_data",
+        "tests.stories.stories.test_service_blocknote::test_convert_html_data",
+        "tests.stories.stories.test_service_blocknote::test_convert_markdown_data"
+      ]
+    },
+    "explicit-unit": {
+      "before": {
+        "tests": 10,
+        "errors": 10,
+        "failures": 0,
+        "skipped": 0,
+        "rerun_entries_in_xml": 0
+      },
+      "after": {
+        "tests": 10,
+        "errors": 10,
+        "failures": 0,
+        "skipped": 0,
+        "rerun_entries_in_xml": 0
+      },
+      "all_case_outcomes_equal": true,
+      "failing_or_error_cases_before": [
+        "::tests.unit.taiga.base.api.test_responses",
+        "::tests.unit.taiga.base.logging.test_middlewares",
+        "::tests.unit.taiga.base.validators.fields.test_file",
+        "::tests.unit.taiga.emails.test_services",
+        "::tests.unit.taiga.emails.test_tasks",
+        "::tests.unit.taiga.events.actions.test_base",
+        "::tests.unit.taiga.events.pubsub.backends.test_memory",
+        "::tests.unit.taiga.events.test_manager",
+        "::tests.unit.taiga.events.test_subscriber",
+        "::tests.unit.taiga.exceptions.test_middlewares"
+      ],
+      "failing_or_error_cases_after": [
+        "::tests.unit.taiga.base.api.test_responses",
+        "::tests.unit.taiga.base.logging.test_middlewares",
+        "::tests.unit.taiga.base.validators.fields.test_file",
+        "::tests.unit.taiga.emails.test_services",
+        "::tests.unit.taiga.emails.test_tasks",
+        "::tests.unit.taiga.events.actions.test_base",
+        "::tests.unit.taiga.events.pubsub.backends.test_memory",
+        "::tests.unit.taiga.events.test_manager",
+        "::tests.unit.taiga.events.test_subscriber",
+        "::tests.unit.taiga.exceptions.test_middlewares"
+      ]
+    },
+    "explicit-integration": {
+      "before": {
+        "tests": 2,
+        "errors": 2,
+        "failures": 0,
+        "skipped": 0,
+        "rerun_entries_in_xml": 0
+      },
+      "after": {
+        "tests": 2,
+        "errors": 2,
+        "failures": 0,
+        "skipped": 0,
+        "rerun_entries_in_xml": 0
+      },
+      "all_case_outcomes_equal": true,
+      "failing_or_error_cases_before": [
+        "::tests.integration.taiga.events.pubsub.backends.test_redis",
+        "::tests.integration.taiga.events.test_manager"
+      ],
+      "failing_or_error_cases_after": [
+        "::tests.integration.taiga.events.pubsub.backends.test_redis",
+        "::tests.integration.taiga.events.test_manager"
+      ]
+    }
+  }
+}

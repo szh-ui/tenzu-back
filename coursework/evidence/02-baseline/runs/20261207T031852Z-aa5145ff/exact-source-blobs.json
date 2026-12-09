@@ -1,0 +1,26 @@
+{
+  "source_commit": "566b4d99ebb58a51aaaf7615443d98b1bb3fe139",
+  "mounted_original_package_only": true,
+  "files": [
+    {
+      "path": "src/system/__init__.py",
+      "git_blob_id": "f166f8dde146d5015d4a7354c763d412ea4c7078",
+      "sha256": "edc46a905b9aee7db9b35726935fadfa8ebbe91a02365331d949419f065633ab"
+    },
+    {
+      "path": "src/system/api.py",
+      "git_blob_id": "fa4aad054b61749cd94b966241175367a37a39b5",
+      "sha256": "eadbcb96aded126aea35e77d3b9ccc34dcbfb0dedef15ae70fc5161161ab44ef"
+    },
+    {
+      "path": "src/system/serializers.py",
+      "git_blob_id": "2586612f2afaa15182b269a196388c621d8297b0",
+      "sha256": "3b38033a032f5e6fb683d9b789be89c0c80d8ab7cab27f92d81631183c75aac7"
+    },
+    {
+      "path": "src/system/services.py",
+      "git_blob_id": "eb137ad80af9842c0b379177f49d145559e000d7",
+      "sha256": "5b368527d3411c3b84770740895259ce1c352a3b637d3056bed563df8603f531"
+    }
+  ]
+}

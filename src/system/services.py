@@ -22,15 +22,11 @@ import operator
 from django.conf import settings
 
 from commons import i18n
-from system.serializers import (
-    LanguageSerializer,
-    TextDirection,
-    get_script_type,
-)
+from system.language_info import LanguageInfo, TextDirection, get_script_type
 
 
 @functools.lru_cache
-def get_available_languages_info() -> list[LanguageSerializer]:
+def get_available_languages_info() -> list[LanguageInfo]:
     """
     List with the info for all the available languages.
 
@@ -40,17 +36,17 @@ def get_available_languages_info() -> list[LanguageSerializer]:
       Chinese and derivatives, and others.
     - Second alphabetically for its language name.
 
-    :return a list of `LanguageSerializer` objects
-    :rtype list[system.serializers.LanguageSerializer]
+    :return a list of `LanguageInfo` objects
+    :rtype list[system.language_info.LanguageInfo]
     """
 
-    langs: list[LanguageSerializer] = []
+    langs: list[LanguageInfo] = []
     for loc in i18n.get_locales():
         script_type = get_script_type(loc.generic_lang_code)
         is_default = loc.code == settings.LANGUAGE_CODE
 
         langs.append(
-            LanguageSerializer(
+            LanguageInfo(
                 code=loc.code,
                 name=loc.name_local,
                 english_name=loc.name,

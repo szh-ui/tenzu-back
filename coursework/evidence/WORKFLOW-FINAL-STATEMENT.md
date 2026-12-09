@@ -1,0 +1,5 @@
+# Workflow execution evidence and limitations
+
+The actual Pi /refactor-implement src/system transport ran 04:13:04.372 to 04:13:23.890 UTC and exited 0: 214 events, ten successful reads, no other tool calls. It returned a prose promise rather than an applicable patch and performed no writes. The separately reviewed four-file patch was authored/applied by the execution agent after the student chose the architecture. The event summaries record actual Recon and validation commands and incomplete candidate outputs. The successful Pi validator read all eight actual artifacts on that run; earlier positive summaries were rejected where events showed missing or failed reads. The final two editorial YAML corrections were rechecked against installed machine schemas, not a new Pi run.
+
+No /risk-fix execution was recorded or is claimed. Its installed workflow targets a registered risk or a failing risk-derived test; no in-scope failure requiring a fix was demonstrated by the passing targeted tests and matched before/after behavior. The reported default and collection failures are not represented as fixed or passed.

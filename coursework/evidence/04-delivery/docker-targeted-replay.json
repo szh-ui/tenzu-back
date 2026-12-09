@@ -1,0 +1,72 @@
+{
+  "captured_at_shanghai": "2026-12-09T18:40:27.155699+08:00",
+  "validation_scope": "targeted replay using new isolated Compose projects and generated process-local fixture values",
+  "test_image_id": "sha256:d6af96b573d067ef8107c25fecdb995848ce5cc957205a184fa54f2b05144d9c",
+  "postgres_image_id": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+  "test_counts": {
+    "before": {
+      "upstream": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "e64d048284445d9ecbb62aedf605fcfa72e9a3553e1f1863178f3cef31f6bc38"
+      },
+      "contract": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "d11184b157a2dfb536b357f0f96770d798ae79a1085137d1e89efa84e17be376"
+      }
+    },
+    "after": {
+      "upstream": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "0e64c6f243eaa87bc4e07e31e2bd9e97ae154fc41fa627b6a298b1145d18df44"
+      },
+      "contract": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "cda2ebbcb44e243d7f530ed3dce8cfd6d99312ca20e938d6bf0d6082853b279d"
+      }
+    }
+  },
+  "before_after_comparison": {
+    "http/list-languages.json": {
+      "byte_equal": true,
+      "sha256": "6b1c0dfd7d24366d34c55eb6549aa04e99f8d6247c630f4f81466d9219d2af41"
+    },
+    "http/no-languages.json": {
+      "byte_equal": true,
+      "sha256": "6a6cf650eaec6523578796cd2158ea70ec12c7670bdcf5b2c5c3a1120b91132a"
+    },
+    "http/other-scripts.json": {
+      "byte_equal": true,
+      "sha256": "5a58884e28939ab4c46aaaf02970319078a4a070f8350e584dd90ea14367a4dc"
+    },
+    "http/unmatched-default.json": {
+      "byte_equal": true,
+      "sha256": "b0d1889099eae9e598e3d1cbb1d416e90f75789933e6ad5df43a58c8ee05df96"
+    },
+    "http/unsupported-method.json": {
+      "byte_equal": true,
+      "sha256": "d53772f908ee2ccb5fbdaa1d055215219006578f4eff2fcd92b311bf8b9a9f25"
+    },
+    "socket-http.json": {
+      "byte_equal": true,
+      "sha256": "40a2b3f86d27881be85e9f83fe8204251a2ac6248e9efdf99df247322e2f64dd"
+    },
+    "openapi.json": {
+      "byte_equal": true,
+      "sha256": "8da07b2bd6568bf728433e549d229fe4db03037f17bc981f2eb2e8f32ba9bf4b"
+    }
+  },
+  "default_full_suite_replayed_here": false,
+  "replay_note": "snapshot directory was precreated for a successful run; test assertions were unchanged"
+}

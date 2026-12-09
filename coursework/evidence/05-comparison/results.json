@@ -1,0 +1,66 @@
+{
+  "markdown": {
+    "weak_pass": true,
+    "full_pass": false,
+    "weak_assertions": {
+      "data_exists": true,
+      "item_count": true,
+      "code_and_name": true
+    },
+    "full_assertions": {
+      "exact_payload": false,
+      "exact_field_set_and_bool_type": false,
+      "empty_payload": true,
+      "diagnostic_source_private": false
+    },
+    "unexpected_item_fields": [
+      "source"
+    ],
+    "missing_item_fields": []
+  },
+  "yaml": {
+    "weak_pass": true,
+    "full_pass": true,
+    "weak_assertions": {
+      "data_exists": true,
+      "item_count": true,
+      "code_and_name": true
+    },
+    "full_assertions": {
+      "exact_payload": true,
+      "exact_field_set_and_bool_type": true,
+      "empty_payload": true,
+      "diagnostic_source_private": true
+    },
+    "unexpected_item_fields": [],
+    "missing_item_fields": []
+  },
+  "counterexample": {
+    "weak_pass": true,
+    "full_pass": false,
+    "weak_assertions": {
+      "data_exists": true,
+      "item_count": true,
+      "code_and_name": true
+    },
+    "full_assertions": {
+      "exact_payload": false,
+      "exact_field_set_and_bool_type": false,
+      "empty_payload": true,
+      "diagnostic_source_private": false
+    },
+    "unexpected_item_fields": [
+      "english_name",
+      "is_default",
+      "script_type",
+      "source",
+      "text_direction"
+    ],
+    "missing_item_fields": [
+      "englishName",
+      "isDefault",
+      "scriptType",
+      "textDirection"
+    ]
+  }
+}

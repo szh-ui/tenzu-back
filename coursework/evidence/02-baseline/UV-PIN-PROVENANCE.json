@@ -1,0 +1,9 @@
+{
+  "historical_reference": "ghcr.io/astral-sh/uv:latest",
+  "pinned_reference": "ghcr.io/astral-sh/uv@sha256:b22461f453ec935bce4a4c3f81f6a0b108868936a28d19ba268187a561bb27af",
+  "source": "BuildKit resolver of successful historic ECR build; original raw build.txt retained locally",
+  "recorded_baseline_image_id": "sha256:d6af96b573d067ef8107c25fecdb995848ce5cc957205a184fa54f2b05144d9c",
+  "former_dockerfile_sha256": "adf44cc77e37d6f1012f0bb5d244dbdd64a7a08e662487e028e519a8f80d2b66",
+  "pinned_dockerfile_sha256": "009abf471e03abda63cc0f6fc145a01a6d5522fb71b214afc41341c029bb9ac7",
+  "rebuild_or_rerun_performed": false
+}

@@ -1,0 +1,33 @@
+services:
+  db:
+    image: public.ecr.aws/docker/library/postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
+    environment:
+      POSTGRES_DB: tenzu_coursework
+      POSTGRES_USER: tenzu_coursework
+      POSTGRES_PASSWORD: ${TENZU_COURSEWORK_DB_PASSWORD:?Initialize the course test environment}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tenzu_coursework -d tenzu_coursework"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  test:
+    build:
+      context: ..
+      dockerfile: coursework/Dockerfile.baseline-ecr
+      target: dev-image
+    depends_on:
+      db:
+        condition: service_healthy
+    working_dir: /repo/src
+    environment:
+      TENZU_DB__NAME: tenzu_coursework
+      TENZU_DB__USER: tenzu_coursework
+      TENZU_DB__PASSWORD: ${TENZU_COURSEWORK_DB_PASSWORD:?Initialize the course test environment}
+      TENZU_DB__HOST: db
+      TENZU_SECRET_KEY: ${TENZU_COURSEWORK_DJANGO_KEY:?Initialize the course test environment}
+      TENZU_TOKENS__SIGNING_KEY: ${TENZU_COURSEWORK_SIGNING_KEY:?Initialize the course test environment}
+      TENZU_STORAGE__AWS_STORAGE_BUCKET_NAME: ${TENZU_COURSEWORK_BUCKET:?Initialize the course test environment}
+      TENZU_EVENTS__REDIS_HOST: localhost
+    volumes:
+      - ..:/repo

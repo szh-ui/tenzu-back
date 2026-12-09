@@ -1,0 +1,640 @@
+{
+  "workflow_package": "pi-agent-codebase-workflows 0.6.1",
+  "cli": "Pi 1.7.0",
+  "runs": [
+    {
+      "command": "/recon-01-inventory",
+      "started_utc": "2026-12-07T03:56:43.7308976Z",
+      "finished_utc": "2026-12-07T03:57:21.6822145Z",
+      "provider": "dashscope",
+      "model": "qwen-plus",
+      "exit": 0,
+      "assistant_final_text_blocks": 1,
+      "native_session_id_sha256": "7a0c883952dbfe52ff5bb22d92f5d316acdc01377d6ea32f9bb31d24a7c402d8",
+      "native_events_sha256": "db45246f8456a81e8b212af24c0f4cfd5c4f9245064b3bdbc3000b50d70ec682",
+      "scope": "Sanitized event summary from actual bounded Pi session; no source text, system paths or credentials.",
+      "evidence_review": "Actual session final explicitly incomplete; no expected candidate YAML.",
+      "reads": [
+        {
+          "tool": "read",
+          "target": "coursework/evidence/01-recon/recon-live/20261207T035636Z-033980f6/approved-project-files.txt",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "coursework/evidence/02-baseline/VERIFIED-BASELINE.md",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "README.md",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "src/configurations/api.py",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "skills/_shared/references/artifact-api.md",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "skills/_shared/references/schemas/common.schema.json",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "skills/codebase-recon/SKILL.md",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "skills/_shared/references/schemas/repo-inventory.schema.json",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "skills/_shared/references/schemas/project-intent.schema.json",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "skills/_shared/references/schemas/validation-baseline.schema.json",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "docs/agent/api/repo-inventory.yaml",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "docs/agent/api/validation-baseline.yaml",
+          "success": false
+        },
+        {
+          "tool": "read",
+          "target": "docs/agent/api/project-intent.yaml",
+          "success": false
+        }
+      ],
+      "other_tool_calls": 0
+    },
+    {
+      "command": "/recon-02-architecture",
+      "started_utc": "2026-12-07T03:57:41.2304901Z",
+      "finished_utc": "2026-12-07T03:58:40.6250268Z",
+      "provider": "dashscope",
+      "model": "qwen-plus",
+      "exit": 0,
+      "assistant_final_text_blocks": 1,
+      "native_session_id_sha256": "06a786691fec4e006a13b757a163fa9cc802a3565b2d1e27fcd74d8a2679f620",
+      "native_events_sha256": "e287c382a7a4a5a93374c2c0cd27dcf39f8d34d6a862fd1fdced849ef51f0acc",
+      "scope": "Sanitized event summary from actual bounded Pi session; no source text, system paths or credentials.",
+      "evidence_review": "Actual draft returned, but captured YAML fails parse. Other assumptions not established; existing artifact retained.",
+      "reads": [
+        {
+          "tool": "read",
+          "target": "skills/_shared/references/artifact-api.md",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "skills/_shared/references/schemas/common.schema.json",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "skills/_shared/references/schemas/architecture.schema.json",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "skills/codebase-recon/SKILL.md",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "docs/agent/api/architecture.yaml",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "coursework/evidence/01-recon/recon-live/20261207T035636Z-033980f6/approved-project-files.txt",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "src/system/services.py",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "docs/agent/api/repo-inventory.yaml",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "src/system/api.py",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "src/users/admin.py",
+          "success": true
+        }
+      ],
+      "other_tool_calls": 0
+    },
+    {
+      "command": "/recon-03-data-invariants",
+      "started_utc": "2026-12-07T03:58:41.1282681Z",
+      "finished_utc": "2026-12-07T03:59:51.8026806Z",
+      "provider": "dashscope",
+      "model": "qwen-plus",
+      "exit": 0,
+      "assistant_final_text_blocks": 1,
+      "native_session_id_sha256": "bd2e250b1cdf30338b571ae969bf8debf4886a022384b8ff856acb31b879bba3",
+      "native_events_sha256": "9ee21177470fd81b39226e58e05808dc268d1b90074293bc05e2774f1540d26d",
+      "scope": "Sanitized event summary from actual bounded Pi session; no source text, system paths or credentials.",
+      "evidence_review": "Data model draft passes schema parsing but contains unsupported semantics. Invariants draft fails parse and changes IDs; not adopted.",
+      "reads": [
+        {
+          "tool": "read",
+          "target": "skills/_shared/references/schemas/common.schema.json",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "skills/_shared/references/artifact-api.md",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "skills/_shared/references/schemas/invariants.schema.json",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "skills/codebase-recon/SKILL.md",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "skills/_shared/references/schemas/data-model.schema.json",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "coursework/evidence/01-recon/recon-live/20261207T035636Z-033980f6/approved-project-files.txt",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "docs/agent/api/invariants.yaml",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "src/system/serializers.py",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "src/system/services.py",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "src/users/admin.py",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "docs/agent/api/contracts.yaml",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "src/commons/i18n/choices.py",
+          "success": false
+        },
+        {
+          "tool": "read",
+          "target": "src/base/db/models/mixins.py",
+          "success": false
+        },
+        {
+          "tool": "read",
+          "target": "src/base/occ/models.py",
+          "success": false
+        },
+        {
+          "tool": "read",
+          "target": "src/commons/i18n/__init__.py",
+          "success": true
+        }
+      ],
+      "other_tool_calls": 0
+    },
+    {
+      "command": "/recon-04-dependency-rules",
+      "started_utc": "2026-12-07T03:59:52.3917061Z",
+      "finished_utc": "2026-12-07T04:01:33.0627674Z",
+      "provider": "dashscope",
+      "model": "qwen-plus",
+      "exit": 0,
+      "assistant_final_text_blocks": 1,
+      "native_session_id_sha256": "30fec690cce779692f114f1ec217e20be255ab127c33679515676b28e983d61d",
+      "native_events_sha256": "caf5c0b17be13ae55e23aff5d7321a2830df81a35f69a6422e14deaad827c2d4",
+      "scope": "Sanitized event summary from actual bounded Pi session; no source text, system paths or credentials.",
+      "evidence_review": "Both captured draft blocks failed parse. Existing rule IDs retained and only independently refreshed.",
+      "reads": [
+        {
+          "tool": "read",
+          "target": "skills/codebase-recon/SKILL.md",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "skills/_shared/references/schemas/common.schema.json",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "skills/_shared/references/artifact-api.md",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "skills/_shared/references/schemas/dependency-rules.schema.json",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "coursework/evidence/01-recon/recon-live/20261207T035636Z-033980f6/approved-project-files.txt",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "docs/agent/api/dependency-rules.yaml",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "docs/agent/api/architecture.yaml",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "src/system/services.py",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "src/system/serializers.py",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "src/system/api.py",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "src/users/admin.py",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "skills/_shared/references/schemas/design-issues.schema.json",
+          "success": true
+        }
+      ],
+      "other_tool_calls": 0
+    },
+    {
+      "command": "/recon-10-risk-tests",
+      "started_utc": "2026-12-07T04:01:33.5979651Z",
+      "finished_utc": "2026-12-07T04:02:42.6767031Z",
+      "provider": "dashscope",
+      "model": "qwen-plus",
+      "exit": 0,
+      "assistant_final_text_blocks": 1,
+      "native_session_id_sha256": "00a3ed0f1a2aeea545faa83fa9c4c6a8e865b895e96c78c350790141f737006b",
+      "native_events_sha256": "ce141e524f78e4544a476f4889e779cb34bd812a2636efd859d41e820808ea30",
+      "scope": "Sanitized event summary from actual bounded Pi session; no source text, system paths or credentials.",
+      "evidence_review": "Read confirmed baseline evidence. Captured draft fails parse and contains stale status; not adopted.",
+      "reads": [
+        {
+          "tool": "read",
+          "target": "skills/codebase-recon/SKILL.md",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "skills/_shared/references/artifact-api.md",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "skills/_shared/references/schemas/common.schema.json",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "skills/_shared/references/schemas/testing-strategy.schema.json",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "docs/agent/api/testing-strategy.yaml",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "docs/agent/api/contracts.yaml",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "coursework/evidence/02-baseline/VERIFIED-BASELINE.md",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "src/tests/system/test_languages_contract.py",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "coursework/check-language-http.py",
+          "success": true
+        }
+      ],
+      "other_tool_calls": 0
+    },
+    {
+      "command": "/validate-structured-docs",
+      "started_utc": "2026-12-07T04:02:43.2113497Z",
+      "finished_utc": "2026-12-07T04:03:26.1460279Z",
+      "provider": "dashscope",
+      "model": "qwen-plus",
+      "exit": 0,
+      "assistant_final_text_blocks": 1,
+      "native_session_id_sha256": "634abb4a20344bbcf9d22308761fc2ded38fda80080e52cab880e4c60ca3af04",
+      "native_events_sha256": "3ae685ad52003b4c5815bda679f85adcab94b87bf872f4c95eef80100b08b0ea",
+      "scope": "Sanitized event summary from actual bounded Pi session; no source text, system paths or credentials.",
+      "evidence_review": "Phase-2 assessment did not read the actual YAML instance files, despite its headline pass. Not a complete instance validation.",
+      "reads": [
+        {
+          "tool": "read",
+          "target": "skills/structured-doc-validate/SKILL.md",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "skills/_shared/references/schemas/common.schema.json",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "skills/_shared/references/artifact-api.md",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "skills/_shared/references/schemas/scopes.schema.json",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "skills/_shared/references/schemas/repo-inventory.schema.json",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "skills/_shared/references/schemas/architecture.schema.json",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "skills/_shared/references/schemas/invariants.schema.json",
+          "success": true
+        }
+      ],
+      "other_tool_calls": 0
+    },
+    {
+      "command": "/refactor-design src/system",
+      "started_utc": "2026-12-07T04:05:48.6580872Z",
+      "finished_utc": "2026-12-07T04:06:21.8279183Z",
+      "provider": "dashscope",
+      "model": "qwen-plus",
+      "exit": 0,
+      "assistant_final_text_blocks": 1,
+      "native_session_id_sha256": "e1443cd1d70e647f4be08aadaa1649cccdea7f0ee9aa33e3902cd0570de0dd62",
+      "native_events_sha256": "3241ecf6475a558251673f3ea0a71c15db062d9059dda22886dcab041a1a7bfe",
+      "scope": "Sanitized event summary from actual bounded Pi session; no source text, system paths or credentials.",
+      "evidence_review": "Actual read-only proposal completed; independently fixed the missing enum/classifier neutral-module boundary in final plan.",
+      "reads": [
+        {
+          "tool": "read",
+          "target": "docs/agent/api/dependency-rules.yaml",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "coursework/REFACTOR-SCOPE.md",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "docs/agent/api/invariants.yaml",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "src/system/api.py",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "src/system/services.py",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "src/users/admin.py",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "src/base/serializers/__init__.py",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "src/system/serializers.py",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "docs/agent/api/contracts.yaml",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "coursework/evidence/02-baseline/VERIFIED-BASELINE.md",
+          "success": true
+        }
+      ],
+      "other_tool_calls": 0
+    },
+    {
+      "command": "/refactor-implement src/system",
+      "started_utc": "2026-12-07T04:13:04.3722844Z",
+      "finished_utc": "2026-12-07T04:13:23.8904242Z",
+      "provider": "dashscope",
+      "model": "qwen-plus",
+      "exit": 0,
+      "assistant_final_text_blocks": 1,
+      "native_session_id_sha256": "454eee32eab3dd1cb08e2090bf5035101098406ce8870bb8ede2e1dac1767993",
+      "native_events_sha256": "d9755719f0bc570bcb92f19d7a3b69dcf779d3487c6a19556aa08de9f3e583e0",
+      "scope": "Sanitized event summary from actual bounded Pi session; no source text, system paths or credentials.",
+      "evidence_review": "Actual bounded run, 10 verified reads. Final did not produce a diff, only a plan; independent owner-approved implementation and tests followed.",
+      "reads": [
+        {
+          "tool": "read",
+          "target": "coursework/evidence/02-baseline/VERIFIED-BASELINE.md",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "docs/agent/api/architecture.yaml",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "docs/agent/api/dependency-rules.yaml",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "docs/agent/api/contracts.yaml",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "src/system/services.py",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "src/system/api.py",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "src/system/serializers.py",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "src/users/admin.py",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "src/base/serializers/__init__.py",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "docs/agent/api/invariants.yaml",
+          "success": true
+        }
+      ],
+      "other_tool_calls": 0
+    },
+    {
+      "command": "/validate-structured-docs",
+      "started_utc": "2026-12-07T04:25:19.3808207Z",
+      "finished_utc": "2026-12-07T04:25:43.0258444Z",
+      "provider": "dashscope",
+      "model": "qwen-plus",
+      "exit": 0,
+      "assistant_final_text_blocks": 1,
+      "native_session_id_sha256": "3845315f3ebcb36a71b3e4e137f6a5d557a62725bfece573d516adc237e7376e",
+      "native_events_sha256": "fcb35ad2d7b8e4631513e5c331ec73d9b96b1d403e4b09eca597309a57416112",
+      "scope": "Sanitized event summary from actual bounded Pi session; no source text, system paths or credentials.",
+      "evidence_review": "Final Pi assessment returned pass after eight actual YAML inputs, shared references and machine report were successfully read. Machine assertions are separately scoped.",
+      "reads": [
+        {
+          "tool": "read",
+          "target": "skills/structured-doc-validate/SKILL.md",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "skills/_shared/references/schemas/common.schema.json",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "docs/agent/api/contracts.yaml",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "skills/_shared/references/artifact-api.md",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "docs/agent/api/invariants.yaml",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "docs/agent/api/architecture.yaml",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "docs/agent/api/dependency-rules.yaml",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "docs/agent/api/project-intent.yaml",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "docs/agent/api/testing-strategy.yaml",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "docs/agent/api/repo-inventory.yaml",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "coursework/evidence/03-refactor/post-runs/20261207T041601Z-16f82eb7/final-machine-validation.json",
+          "success": true
+        },
+        {
+          "tool": "read",
+          "target": "docs/agent/api/validation-baseline.yaml",
+          "success": true
+        }
+      ],
+      "other_tool_calls": 0
+    }
+  ]
+}
