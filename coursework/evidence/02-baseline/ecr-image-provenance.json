@@ -1,0 +1,47 @@
+{
+  "recorded_utc": "2026-12-07T03:18:40.7667857Z",
+  "publisher": "Docker Official Images",
+  "publisher_reference": "https://aws.amazon.com/blogs/containers/docker-official-images-now-available-on-amazon-elastic-container-registry-public/",
+  "method": "ECR manifest indexes and linux/amd64 manifest digests cross-checked against Docker Hub official publication. Build steps and test behavior unchanged. GHCR uv reference remains unchanged.",
+  "reproduce": "From the verified coursework branch and repository root: .\\coursework\\run-language-baseline-ecr.ps1",
+  "files_sha256": {
+    "buildrun/docker/tenzu/Dockerfile": "8c1d5bf1ab7b16a8ae48cb7125b9c3f5353017e039167bafc1a998fc1bdc716f",
+    "coursework/Dockerfile.baseline-ecr": "adf44cc77e37d6f1012f0bb5d244dbdd64a7a08e662487e028e519a8f80d2b66",
+    "coursework/compose.test.ecr.yaml": "ea7000e4077cb60a9ad98367eae11cd11e699ebfcbbd42f8768446d9a1169d71",
+    "coursework/compose.test.yaml": "a23b434dd6b0dfbac8f32cadf202f8c2c084e0760185c85266d1aeeceec8bda0",
+    "coursework/run-language-baseline-ecr.ps1": "5f911d06b5bfd4ac893c6e78ab8b1671327874e796256405d634234a570801b8",
+    "coursework/run-language-baseline.ps1": "cd09e781cd92fc39f27b5ebac4f8366369fb723c5a1c9711c8ac90d6d4cee644"
+  },
+  "images": [
+    {
+      "ecr_reference": "public.ecr.aws/docker/library/python@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604",
+      "name": "python",
+      "hub_reference": "docker.io/library/python:3.14-slim-trixie",
+      "tag": "3.14-slim-trixie",
+      "revision": "01dcc3d31fcd879f9af36e097bd96328a457f4bd",
+      "index": "f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604",
+      "amd64": "080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+      "upstream": "https://raw.githubusercontent.com/docker-library/repo-info/master/repos/python/remote/3.14-slim-trixie.md"
+    },
+    {
+      "ecr_reference": "public.ecr.aws/docker/library/node@sha256:aabbe39553d15ede8a97cc60c9e1a97034ff772afcf696ea42b94e7f5f2ec71b",
+      "name": "node",
+      "hub_reference": "docker.io/library/node:25-trixie-slim",
+      "tag": "25-trixie-slim",
+      "revision": "f10204b756360aa4c4913b444b591b69dd8fbd8b",
+      "index": "aabbe39553d15ede8a97cc60c9e1a97034ff772afcf696ea42b94e7f5f2ec71b",
+      "amd64": "37774e9c1e12d3c59cec46503db95babf8b775b06a74b31ed0ce95ab8a6d2e0d",
+      "upstream": "https://hub.docker.com/layers/library/node/25-trixie-slim/"
+    },
+    {
+      "ecr_reference": "public.ecr.aws/docker/library/postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+      "name": "postgres",
+      "hub_reference": "docker.io/library/postgres:17",
+      "tag": "17",
+      "revision": "ac9627dcf544a8454f212a12ddeebfcdc0803d3e",
+      "index": "97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+      "amd64": "e711be2c7ff64c9eb8883fc87571621be6caa2f943d825a49e5d20ac5b0221d7",
+      "upstream": "https://raw.githubusercontent.com/docker-library/repo-info/master/repos/postgres/remote/17.md"
+    }
+  ]
+}

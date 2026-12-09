@@ -1,0 +1,8 @@
+UTC: 2026-12-07T03:27:27.3063319Z
+Command: docker --context desktop-linux compose -f coursework/compose.test.ecr.yaml -p tenzu-cw-baseline-20261207t031852z-aa5145ff run --rm --no-deps -T -e PYTHONDONTWRITEBYTECODE=1 test python ../coursework/check-language-http.py
+Dev image id and platform: sha256:d6af96b573d067ef8107c25fecdb995848ce5cc957205a184fa54f2b05144d9c linux/amd64
+PostgreSQL image id and platform: sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9 linux/amd64
+Helper SHA-256: 47c7339b8dd8d48fa82a4f2e96245ffebcc4d119da61fae175628106b6c3022f
+Resolved uv index: sha256:b22461f453ec935bce4a4c3f81f6a0b108868936a28d19ba268187a561bb27af
+exit=0
+stderr: socket-http.stderr.txt
