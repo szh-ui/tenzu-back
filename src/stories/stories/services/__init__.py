@@ -278,49 +278,64 @@ async def _validate_and_process_values_to_update(
             description_updated_at=aware_utcnow(),
         )
 
-    workflow_id = output.pop("workflow_id", None)
-    if status_id := output.pop("status_id", None):
-        if workflow_id:
-            raise ex.InvalidStatusError(
-                "Can't set workflow_id and status_id at the same time."
-            )
-        try:
-            status = await workflows_repositories.get_workflow_status(
-                status_id=status_id, filters={"workflow_id": story.workflow_id}
-            )
-        except WorkflowStatus.DoesNotExist as e:
-            raise ex.InvalidStatusError("The provided status is not valid.") from e
-
-        if status.id != story.status_id:
-            output.update(
-                status=status, order=await _calculate_next_order(status_id=status.id)
-            )
-
-    elif workflow_id:
-        try:
-            workflow = await workflows_repositories.get_workflow(
-                filters={"project_id": story.project_id, "id": workflow_id},
-                prefetch_related=["statuses"],
-            )
-        except Workflow.DoesNotExist as e:
-            raise ex.InvalidWorkflowError("The provided workflow is not valid.") from e
-
-        if workflow.id != story.workflow_id:
-            statuses = list(workflow.statuses.all())  # no query because of prefetch
-            if not statuses:
-                raise ex.WorkflowHasNotStatusesError(
-                    "The provided workflow hasn't any statuses."
-                )
-            else:
-                first_status = statuses[0]
-
-            output.update(
-                workflow=workflow,
-                status=first_status,
-                order=await _calculate_next_order(status_id=first_status.id),
-            )
-
+    transition = await _resolve_transition(
+        story=story,
+        workflow_id=output.pop("workflow_id", None),
+        status_id=output.pop("status_id", None),
+    )
+    output.update(transition)
     return output
+
+
+async def _resolve_transition(
+    *, story: Story, workflow_id: UUID | None, status_id: UUID | None
+) -> dict[str, Any]:
+    """Resolve a move without writing. Only changed targets contribute updates."""
+    if workflow_id and status_id:
+        raise ex.InvalidStatusError(
+            "Can't set workflow_id and status_id at the same time."
+        )
+    if workflow_id:
+        return await _resolve_workflow_move(story=story, workflow_id=workflow_id)
+    if not status_id:
+        return {}
+
+    try:
+        status = await workflows_repositories.get_workflow_status(
+            status_id=status_id, filters={"workflow_id": story.workflow_id}
+        )
+    except WorkflowStatus.DoesNotExist as e:
+        raise ex.InvalidStatusError("The provided status is not valid.") from e
+
+    if status.id == story.status_id:
+        return {}
+    return {"status": status, "order": await _calculate_next_order(status_id=status.id)}
+
+
+async def _resolve_workflow_move(
+    *, story: Story, workflow_id: UUID
+) -> dict[str, Any]:
+    try:
+        workflow = await workflows_repositories.get_workflow(
+            filters={"project_id": story.project_id, "id": workflow_id},
+            prefetch_related=["statuses"],
+        )
+    except Workflow.DoesNotExist as e:
+        raise ex.InvalidWorkflowError("The provided workflow is not valid.") from e
+
+    if workflow.id == story.workflow_id:
+        return {}
+    statuses = list(workflow.statuses.all())  # use the prefetched ordering
+    if not statuses:
+        raise ex.WorkflowHasNotStatusesError(
+            "The provided workflow hasn't any statuses."
+        )
+    first_status = statuses[0]
+    return {
+        "workflow": workflow,
+        "status": first_status,
+        "order": await _calculate_next_order(status_id=first_status.id),
+    }
 
 
 ##########################################################
