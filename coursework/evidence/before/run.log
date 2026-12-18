@@ -1,0 +1,7 @@
+System check identified no issues (0 silenced).
+Migration steps applied
+144
+  Applying workspaces_invitations.0001_initial... OK
+compilemessages completed (exit 0)
+====================== 108 passed, 96 warnings in 18.32s =======================
+================ 1583 passed, 1247 warnings in 76.59s (0:01:16) ================

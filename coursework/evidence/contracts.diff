@@ -1,0 +1,11 @@
+--- a/docs/agent/api/contracts.yaml
++++ b/docs/agent/api/contracts.yaml
+@@ -66,6 +66,8 @@
+     change_workflow: 200
+     valid_both: 422
+     same_status: 400
++    same_workflow: 400
++    stale_description: 400
+     foreign_status: 400
+     foreign_workflow: 400
+     stale_title: 400

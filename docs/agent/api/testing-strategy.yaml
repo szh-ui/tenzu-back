@@ -1,0 +1,66 @@
+schema_version: '1.0'
+artifact: testing_strategy
+artifact_id: repo:testing-strategy
+scope:
+  id: scope:repo
+  kind: repo
+  source: .
+  docs_path: docs/agent/api
+status: partial
+evidence_mode: mixed
+last_validated: '2026-12-18'
+owners:
+  primary: coursework/REFACTOR-SCOPE.md
+  source_of_truth: true
+depends_on:
+  artifacts: []
+  scopes: []
+  contracts: []
+unknowns: []
+evidence:
+- id: ev:locale
+  kind: source
+  path: src/system/services.py
+  symbol: null
+  command: null
+  observation: Default comparison and cached sort
+  confidence: high
+- id: ev:story
+  kind: source
+  path: src/stories/stories/services/__init__.py
+  symbol: null
+  command: null
+  observation: Target validation, update, event and notification
+  confidence: high
+- id: ev:occ
+  kind: source
+  path: src/base/occ/repositories.py
+  symbol: null
+  command: null
+  observation: Conditional version predicate
+  confidence: high
+architecture:
+  baseline: expected_violation
+  candidate: pass
+mutation_policy: count only assertion failures as detected; report errors separately
+test_structure:
+- tests/system
+- tests/stories/stories
+- default_suite
+- loopback_http
+- openapi
+quality_attribute_coverage:
+- independent_full_payload
+- yaml_types
+- PostgreSQL_readback
+- mocked_event_counts
+- AST_imports
+coverage_gaps:
+- concurrent reorders
+- external delivery
+risk_to_test_priorities:
+- R2/R3 isolation
+- R4 stale version
+- R1 direction
+known_blockers:
+- Stock 3.12 lacks uuid7; use coursework/environment.sh

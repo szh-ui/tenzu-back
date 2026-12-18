@@ -1,0 +1,72 @@
+exit=1
+      3 E   AssertionError: Regex pattern did not match.
+      1 E   AssertionError: assert 26 == 19
+      1 E   AssertionError: assert not True
+      1 E   AttributeError: Mock object has no attribute 'assert_awaited_once_with'. Did you mean: 'assert_called_once_with'?
+      1 E   AttributeError: module 'auth.services' has no attribute 'authenticate'
+      2 E   AttributeError: module 'auth.services' has no attribute 'login'
+      1 E   AttributeError: module 'auth.services' has no attribute 'refresh'
+     11 E   AttributeError: module 'commons.utils.emails' has no attribute 'is_email'
+      1 E   AttributeError: module 'ninja_jwt.exceptions' has no attribute 'BadAuthTokenError'
+      1 E   AttributeError: module 'ninja_jwt.exceptions' has no attribute 'UnauthorizedUserError'
+      1 E   ImportError: cannot import name 'MaxFileSizeExcededError' from 'commons.validators.fields'
+      1 E   ImportError: cannot import name 'parse_action_from_text' from 'events.actions'
+      1 E   ImportError: cannot import name 'responses' from 'base.api'
+      2 E   ModuleNotFoundError: No module named 'conf'
+      2 E   ModuleNotFoundError: No module named 'events.pubsub'
+      5 E   ModuleNotFoundError: No module named 'fastapi'
+      5 E   ModuleNotFoundError: No module named 'tokens'
+      6 E   TypeError: create_project() missing 1 required positional argument: 'template'
+      1 E   django.core.exceptions.SynchronousOnlyOperation: You cannot call this from an async context - use a thread or sync_to_async.
+      1 E   pydantic_core._pydantic_core.ValidationError: 1 validation error for NestedModel3
+      1 E   pydantic_core._pydantic_core.ValidationError: 1 validation error for OptionalModel
+FAILED tests/integration/taiga/base/repositories/test_repositories.py::GetObjectNeighbors::test_get_neighbors_no_filter_both_neighbors
+FAILED tests/integration/taiga/base/repositories/test_repositories.py::GetObjectNeighbors::test_get_neighbors_no_filter_no_next_neighbor_ok
+FAILED tests/integration/taiga/base/repositories/test_repositories.py::GetObjectNeighbors::test_get_neighbors_no_filter_no_prev_neighbor
+FAILED tests/integration/taiga/base/repositories/test_repositories.py::GetObjectNeighbors::test_get_neighbors_with_model_queryset_broad_filters_all_match
+FAILED tests/integration/taiga/base/repositories/test_repositories.py::GetObjectNeighbors::test_get_neighbors_with_model_queryset_filters_no_one_matches
+FAILED tests/integration/taiga/base/repositories/test_repositories.py::GetObjectNeighbors::test_get_neighbors_with_model_queryset_narrow_filters
+FAILED tests/integration/taiga/commons/storage/test_repositories.py::test_create_storaged_object
+FAILED tests/integration/taiga/commons/storage/test_repositories.py::test_delete_storaged_object
+FAILED tests/unit/taiga/auth/test_services.py::test_login_success
+FAILED tests/unit/taiga/auth/test_services.py::test_login_error_invalid_username
+FAILED tests/unit/taiga/auth/test_services.py::test_login_error_invalid_password
+FAILED tests/unit/taiga/auth/test_services.py::test_refresh_success
+FAILED tests/unit/taiga/auth/test_services.py::test_refresh_error_invalid_token
+FAILED tests/unit/taiga/auth/test_services.py::test_authenticate_success
+FAILED tests/unit/taiga/auth/test_services.py::test_authenticate_error_bad_auth_token
+FAILED tests/unit/taiga/auth/test_services.py::test_authenticate_error_inactive_user
+FAILED tests/unit/taiga/auth/test_services.py::test_deny_refresh_token_success
+FAILED tests/unit/taiga/auth/test_services.py::test_deny_refresh_token_error_bad_refresh_token
+FAILED tests/unit/taiga/auth/test_services.py::test_deny_refresh_token_error_unauthorized_user
+FAILED tests/unit/taiga/base/api/test_pagination.py::test_validate_pagination_invalid_offset
+FAILED tests/unit/taiga/base/api/test_pagination.py::test_validate_pagination_invalid_limit
+FAILED tests/unit/taiga/base/api/test_pagination.py::test_validate_pagination_exceeded_limit
+FAILED tests/unit/taiga/base/test_mocks.py::testing_simple_types
+FAILED tests/unit/taiga/base/test_mocks.py::testing_optional_field
+FAILED tests/unit/taiga/base/test_mocks.py::testing_nested_cycling_properties
+FAILED tests/unit/taiga/base/utils/test_emails.py::test_is_email[test@email.com-True]
+FAILED tests/unit/taiga/base/utils/test_emails.py::test_is_email[test+something@email.com-True]
+FAILED tests/unit/taiga/base/utils/test_emails.py::test_is_email[test.123@email.com-True]
+FAILED tests/unit/taiga/base/utils/test_emails.py::test_is_email[test@emaIL.comm-True]
+FAILED tests/unit/taiga/base/utils/test_emails.py::test_is_email[test@subdomain.email.com-True]
+FAILED tests/unit/taiga/base/utils/test_emails.py::test_is_email[test1@com-False]
+FAILED tests/unit/taiga/base/utils/test_emails.py::test_is_email[test@-False]
+FAILED tests/unit/taiga/base/utils/test_emails.py::test_is_email[test-False]
+FAILED tests/unit/taiga/base/utils/test_emails.py::test_is_email[test@.com-False]
+FAILED tests/unit/taiga/base/utils/test_emails.py::test_is_email[test@email.-False]
+FAILED tests/unit/taiga/base/utils/test_emails.py::test_is_email[@email.-False]
+FAILED tests/unit/taiga/commons/storage/test_services.py::test_clean_deleted_storaged_objects
+ERROR tests/unit/taiga/base/api/test_responses.py
+ERROR tests/unit/taiga/base/logging/test_middlewares.py
+ERROR tests/unit/taiga/base/validators/fields/test_file.py
+ERROR tests/unit/taiga/emails/test_services.py
+ERROR tests/unit/taiga/emails/test_tasks.py
+ERROR tests/unit/taiga/events/actions/test_base.py
+ERROR tests/unit/taiga/events/pubsub/backends/test_memory.py
+ERROR tests/unit/taiga/events/test_manager.py
+ERROR tests/unit/taiga/events/test_subscriber.py
+ERROR tests/unit/taiga/exceptions/test_middlewares.py
+ERROR tests/integration/taiga/events/pubsub/backends/test_redis.py
+ERROR tests/integration/taiga/events/test_manager.py
+37 failed, 36 passed, 1 skipped, 3 warnings, 12 errors in 11.19s

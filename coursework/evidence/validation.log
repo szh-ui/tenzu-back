@@ -1,0 +1,10 @@
+Python 3.12.16
+6.1.2
+No broken requirements found.
+pytest 9.1.1
+v22.22.1
+psql (PostgreSQL) 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)
+已比较 5 个场景，存在差异的场景共 0 个。
+10 YAML files loaded, 14 rules, 11 mutations detected
+...                                                                      [100%]
+3 passed in 0.13s

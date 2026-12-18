@@ -1,0 +1,79 @@
+{
+  "workflow": "pi-agent-codebase-workflows 0.6.1",
+  "model": "dashscope/qwen-plus",
+  "mode": "prompt templates, no tools, excerpts only; proposals are not accepted changes",
+  "runs": [
+    {
+      "command": "/refactor-design",
+      "stage": "design-initial",
+      "scope": "production excerpts",
+      "excerpt": "**Design Issue & Dependency Rules**  \nThe language service (`get_available_languages_info`) depends on `i18n.get_locales()` and `settings.LANGUAGE_CODE`, but `i18n` is a *shared runtime module*, not a bounded-context service — it leaks global state and lacks versioned, testable contracts. Its use in `system/services.py` violates bounded context isolation: `system` should own language metadata *as an API artifact*, no […] es are updated\n     if set(protected_attrs).intersection(set(updates.keys())):\n         qs = model_class.objects.filter(id=id, version=current_version)\n+    elif protected_attrs:  # If protected_attrs provided but no intersection, still constrain version\n+        qs = model_class.objects.filter(id=id, version=current_version)\n     else:\n         qs = model_class.objects.filter(id=id)\n```"
+    },
+    {
+      "command": "/recon-01-inventory",
+      "stage": "recon-01-inventory",
+      "scope": "production excerpts",
+      "excerpt": "I'll analyze the Tenzu codebase to understand its architecture and produce the requested artifacts.\n\nFirst, let's examine the key files to understand the system:\n\n1. `src/system/services.py` shows language service functionality with i18n support\n2. `src/stories/stories/api/validators.py` contains story validation logic with status/workflow XOR constraint\n3. `src/base/occ/repositories.py` implements optimistic concurr […]  editing\n- Strict validation to maintain data integrity\n\nThe Chinese summary would be:\nTenzu是一个开源的敏捷项目管理平台，核心功能包括用户故事管理、多语言支持和并发控制。其架构采用Django框架，通过严格的验证规则（如状态ID与工作流ID互斥）、乐观并发控制（基于版本号）和国际化支持（按文字类型排序的语言列表）来确保数据一致性和用户体验。系统设计强调简洁性、可靠性和可维护性，适用于全球分布的软件开发团队。主要风险在于复杂的工作流状态转换逻辑和大规模语言集下的性能问题。\n\nThe implementation diff would involve updating the four YAML files above in the docs/agent/api directory."
+    },
+    {
+      "command": "/recon-02-architecture",
+      "stage": "recon-02-architecture",
+      "scope": "production excerpts",
+      "excerpt": "```yaml\ncomponents:\n  - id: system-services-language\n    name: Language Service\n    description: Provides localized language metadata, script type classification (Latin/Cyrillic/etc.), and RTL/LTR direction for UI rendering.\n    source: src/system/services.py\n    dependencies:\n      - i18n.get_locales()\n      - settings.LANGUAGE_CODE\n      - system.serializers.LanguageSerializer\n    boundaries:\n      - domain: locali […] urity:\n  expectations:\n    - B64UUID enforces UUID format and prevents injection in ID fields.\n    - StringConstraints enforce length and whitespace stripping on user inputs.\n    - No evidence of authz checks in provided files — marked as uncertain.\n\ndeployment_shape:\n  uncertain: \"No deployment manifests, container config, or scaling hints observed in provided files.\"\n\nstatus: draft\n```"
+    },
+    {
+      "command": "/recon-03-data-invariants",
+      "stage": "recon-03-data-invariants",
+      "scope": "production excerpts",
+      "excerpt": "```yaml\n# data-model.yaml\nentities:\n  - id: Language\n    name: Language\n    description: System-supported language with script type, direction, and localization metadata\n    lifecycle:\n      - created: \"on system initialization via i18n.get_locales()\"\n      - immutable: true\n      - scope: global\n    serialized_format:\n      - format: JSON\n      - schema: \"#/components/schemas/Language\"\n      - source: src/system/ser […]  scope: persistence-layer\n    status: enforced\n\n  - id: language-script-ordering\n    description: \"Available languages are sorted first by script_type (Latin→Cyrillic→...), then by localized name\"\n    enforced_by: src/system/services.py::get_available_languages_info\n    evidence: \"langs.sort(key=lambda x: (x.script_type, x.name.title()))\"\n    scope: read-only-api\n    status: enforced\n```"
+    },
+    {
+      "command": "/recon-04-dependency-rules",
+      "stage": "recon-04-dependency-rules",
+      "scope": "production excerpts",
+      "excerpt": "```yaml\n# dependency-rules.yaml\nrules:\n  - id: \"dep-sys-services-i18n\"\n    scope: \"src/system/services.py\"\n    kind: \"import\"\n    source: \"commons.i18n\"\n    target: \"django.conf.settings\"\n    direction: \"up\"\n    enforced: true\n    evidence: |\n      services.py imports i18n.get_locales() and settings.LANGUAGE_CODE — cross-layer coupling between system-level i18n config and Django settings (infra → app).\n    status: \"c […] \"\n    scope: \"src/stories/stories/services/__init__.py\"\n    category: \"layering\"\n    title: \"Story service assumes project_id is always available on story object\"\n    evidence: |\n      get_story_detail(project_id=story.project_id, ...) — no null/project-scope validation. If story.project_id is None or invalid, fails late. Project boundary is implicit, not enforced.\n    status: \"open\"\n```"
+    },
+    {
+      "command": "/recon-05-risk-register",
+      "stage": "recon-05-risk-register",
+      "scope": "production excerpts",
+      "excerpt": "```yaml\nrisk-register.yaml\n- failure_mode: \"Language service dependency on Django settings.LANGUAGE_CODE without fallback\"\n  affected_refs:\n    - \"src/system/services.py#get_available_languages_info\"\n  severity: \"high\"\n  confidence: \"high\"\n  recommended_action: \"Add fallback to 'en' if settings.LANGUAGE_CODE is unset or invalid; validate locale existence before serialization\"\n  evidence_refs:\n    - \"src/system/servic […] ium\"\n  recommended_action: \"Make neighbor resolution and notification emission resilient to None/empty neighbors; add logging for missing neighbors\"\n  evidence_refs:\n    - \"src/stories/stories/services/__init__.py:41: old_neighbors = await ...; then passed unguarded to get_story_detail\"\n    - \"No null/empty handling before passing to emit_event_when_story_is_updated or notify_when_*\"\n```"
+    },
+    {
+      "command": "/recon-08-consolidate",
+      "stage": "recon-08-consolidate",
+      "scope": "production excerpts",
+      "excerpt": "Based on analysis of the provided Tenzu source files, here's a compact candidate for the language service dependency and Story PATCH logic:\n\n**Language Service Dependency**:  \nThe `get_available_languages_info()` in `src/system/services.py` depends on `i18n.get_locales()` and `settings.LANGUAGE_CODE`. It computes script type (`Latin`, `Cyrillic`, etc.) via `get_script_type()`, sorts by script type then localized name […] and self.workflow_id:\n-            raise ValueError(\"It's not allowed to update both the status and workflow\")\n+            raise ValueError(\n+                \"Updating both status_id and workflow_id is not allowed\"\n+            )\n         return self\n```\n\nThis tightens error message clarity without altering behavior, aligning with Tenzu’s explicit error semantics and avoiding ambiguity."
+    },
+    {
+      "command": "/recon-10-risk-tests",
+      "stage": "recon-10-risk-tests",
+      "scope": "production excerpts",
+      "excerpt": "```yaml\ntest_structure:\n  unit:\n    - src/system/services.py: get_available_languages_info\n    - src/stories/stories/api/validators.py: CreateStoryValidator, UpdateStoryValidator, ReorderStoriesValidator\n    - src/base/occ/repositories.py: update\n    - src/stories/stories/services/__init__.py: update_story, _validate_and_process_values_to_update\n  integration:\n    - stories API PATCH /stories/{id} with status_id vs w […]  guard)\n  - B64UUID validator assumes valid UUIDv4 format; no fallback for malformed input in status_id/workflow_id\nknown_blockers:\n  - No test harness for async Django ORM calls (e.g., await workflows_repositories.get_workflow_status) — requires pytest-asyncio + DB fixture\n  - TextDirection enum usage not validated against actual bidi locale data (i18n.get_locales() output untested)\n```"
+    },
+    {
+      "command": "/refactor-design",
+      "stage": "refactor-design",
+      "scope": "production excerpts + 8 YAML",
+      "excerpt": "**设计问题与依赖规则分析（中文简明版）**\n\n核心问题：`system.services.get_available_languages_info()` 依赖 `commons.i18n.get_locales()` 和 `settings.LANGUAGE_CODE`，但违反 **dr-006**（`system.language_info` 禁止反向依赖 `system.services`）和 **dr-002**（`system.services` 禁止依赖 `system.serializers`）。当前实现中，`LanguageSerializer` 被直接构造并缓存，使序列化逻辑侵入服务层，破坏分层契约。\n\n`stories.services.update_story` 中的 `status_id`/`workflow_id` XOR 逻辑完整符合 **S1/S2/S3/S4** 不变量，且 `base.occ.r […]                 script_type=script_type,\n             )\n         )\n\n     langs.sort(key=lambda x: (x.script_type, x.name.title()))\n     return langs\n```\n\n**限制**：未提供 `system/language_info.py`，故 `LanguageInfo` 定义需另行补全（应为 `@dataclass`，字段同原 `LanguageSerializer`）；`dr-002` 违规边 `system.services → system.serializers` 消除，但 `system.services → system.language_info` 为允许依赖（见 `dependency-rules.yaml`）。"
+    },
+    {
+      "command": "/refactor-implement",
+      "stage": "refactor-implement",
+      "scope": "production excerpts + 8 YAML",
+      "excerpt": "**Compact Candidate (Chinese)**  \nTenzu 语言服务与故事状态迁移存在两个关键耦合点：`system.services.get_available_languages_info()` 依赖 `commons.i18n.get_locales()`（证据：`ev:locale`，`repo-inventory.yaml`），而故事 PATCH 逻辑强制 `status_id` 与 `workflow_id` 互斥（`S1`, `S2`, `S3` 锁定），且仅当更新 title/description 时才启用 OCC 版本校验（`S5` 锁定）。当前 `dr-002` 违规（`system.services → system.serializers`）暴露了序列化层侵入服务层的风险（`dependency-rules.yaml`, `risk:r1`）。证据缺口：无测试覆盖并发重排（`test […] \n+                code=loc.code,\n+                name=loc.name_local,\n+                english_name=loc.name,\n+                text_direction=TextDirection.RTL if loc.bidi else TextDirection.LTR,\n+                is_default=is_default,\n+                script_type=script_type,\n+            )\n+        )\n\n     langs.sort(key=lambda x: (x.script_type, x.name.title()))\n     return langs\n```"
+    },
+    {
+      "command": "/risk-fix",
+      "stage": "risk-fix",
+      "scope": "production excerpts + 8 YAML",
+      "excerpt": "The invariant violated is **`S5`** (status-only updates must *not* require version matching), but `src/base/occ/repositories.py` unconditionally increments `version` and applies `current_version` predicate for *all* updates — including those that only change non-protected fields like `status` (which is not in `protected_attrs` by default). This violates the contract: status-only transitions are allowed to succeed eve […]   # Nothing to update\n\n     # check the version if any of the protected attributes are updated\n-    if set(protected_attrs).intersection(set(updates.keys())):\n+    if current_version is not None and set(protected_attrs).intersection(set(updates.keys())):\n         qs = model_class.objects.filter(id=id, version=current_version)\n     else:\n         qs = model_class.objects.filter(id=id)\n```"
+    },
+    {
+      "command": "/validate-structured-docs",
+      "stage": "validate-structured-docs",
+      "scope": "production excerpts + 8 YAML",
+      "excerpt": "Based on the structured validation skill and artifacts provided, here's a compact candidate analysis in Chinese:\n\n**核心结论（证据驱动）**  \nTenzu 语言服务与故事状态迁移存在明确契约约束：`system.services.get_available_languages_info()`（`src/system/services.py`）严格依赖 `commons.i18n.get_locales()` 和 `system.language_info.get_script_type()`，且禁止反向依赖（`dependency-rules.yaml:dr-006`），证据链完整（`ev:locale`）。故事 PATCH 接口强制执行 status_id 与 workflow_id 的 XOR 约束（`inv […]        if self.status_id and self.workflow_id:\n-            raise ValueError(\"It's not allowed to update both the status and workflow\")\n+            raise ValueError(\"status_id and workflow_id are mutually exclusive\")\n         return self\n```\n*理由*：精炼错误信息以匹配 `contracts.yaml` 中 `valid_both: 422` 的契约描述，强化文档一致性，无行为变更。其余逻辑（XOR 执行、OCC 范围、通知边界）均严格遵循现有证据与锁定策略（`S5 locked`, `policy: locked`），故不调整。"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+schema_version: '1.0'
+artifact: design_issues
+artifact_id: repo:design-issues
+scope:
+  id: scope:repo
+  kind: repo
+  source: .
+  docs_path: docs/agent/api
+status: partial
+evidence_mode: mixed
+last_validated: '2026-12-18'
+owners:
+  primary: coursework/REFACTOR-SCOPE.md
+  source_of_truth: true
+depends_on:
+  artifacts: []
+  scopes: []
+  contracts: []
+unknowns: []
+evidence:
+- id: ev:locale
+  kind: source
+  path: src/system/services.py
+  symbol: null
+  command: null
+  observation: Default comparison and cached sort
+  confidence: high
+- id: ev:story
+  kind: source
+  path: src/stories/stories/services/__init__.py
+  symbol: null
+  command: null
+  observation: Target validation, update, event and notification
+  confidence: high
+- id: ev:occ
+  kind: source
+  path: src/base/occ/repositories.py
+  symbol: null
+  command: null
+  observation: Conditional version predicate
+  confidence: high
+residual:
+- mutable cached list
+- concurrent order allocation
+- notification delivery after successful write
+issues:
+- id: issue:d1
+  selected: neutral dataclass
+  rejected: dictionary
+  reason: Admin reads attributes
+- id: issue:d2
+  selected: extract transition resolver
+  rejected: hardcoded state graph
+  reason: workflows are project-specific
+- id: issue:d3
+  selected: preserve partial OCC
+  rejected: protect all fields
+  reason: that would change accepted requests

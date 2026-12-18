@@ -1,0 +1,32 @@
+{
+  "markdown": {
+    "model": "qwen-plus",
+    "provider": "dashscope",
+    "captured_at_shanghai": "2026-12-09T18:23:42.668000+08:00",
+    "complete_common_and_case_inputs_observed_in_user_event": true,
+    "tool_calls": 0,
+    "events": 33,
+    "raw_event_sha256": "f0c27e2bac544bca996af2a3e0bf4ae8dfde22ef993c553050d6b55f9e1d8642",
+    "candidate_sha256": "db28ed7efce209f34d1d93a81495bbb676ddef17bc8c901427bf0b6048f8384b"
+  },
+  "yaml": {
+    "model": "qwen-plus",
+    "provider": "dashscope",
+    "captured_at_shanghai": "2026-12-09T18:23:42.669000+08:00",
+    "complete_common_and_case_inputs_observed_in_user_event": true,
+    "tool_calls": 0,
+    "events": 34,
+    "raw_event_sha256": "d979f4a5a8f932ef7b647ccb406fc17d02bd647757b9139bb2973b7eb94241c1",
+    "candidate_sha256": "96953d83c99bbc73128a8bdd486888cfa23891f81eaba36cfd7acd6c2155c97b"
+  },
+  "counterexample": {
+    "model": "qwen-plus",
+    "provider": "dashscope",
+    "captured_at_shanghai": "2026-12-09T18:23:42.654000+08:00",
+    "complete_common_and_case_inputs_observed_in_user_event": true,
+    "tool_calls": 0,
+    "events": 36,
+    "raw_event_sha256": "3f196579f59b09bf87b63c08cf7fdfced2fc3ddfc8a7ec9c2a3e0f8b48353faa",
+    "candidate_sha256": "89aecb8a51ae3b6d79384c94f731d509b10f4405b74499a2dd8cc4e18797cb1f"
+  }
+}
