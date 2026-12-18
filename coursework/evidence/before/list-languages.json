@@ -1,0 +1,47 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/system/languages"
+  },
+  "response": {
+    "allow": null,
+    "body": {
+      "data": [
+        {
+          "code": "en-us",
+          "englishName": "American English",
+          "isDefault": false,
+          "name": "beta",
+          "scriptType": "latin",
+          "textDirection": "ltr"
+        },
+        {
+          "code": "en-gb",
+          "englishName": "British English",
+          "isDefault": true,
+          "name": "Zulu",
+          "scriptType": "latin",
+          "textDirection": "ltr"
+        },
+        {
+          "code": "ar",
+          "englishName": "Arabic",
+          "isDefault": false,
+          "name": "العربية",
+          "scriptType": "arabic",
+          "textDirection": "rtl"
+        },
+        {
+          "code": "xx",
+          "englishName": "Synthetic language",
+          "isDefault": false,
+          "name": "Local name",
+          "scriptType": "other",
+          "textDirection": "ltr"
+        }
+      ]
+    },
+    "content_type": "application/json; charset=utf-8",
+    "status": 200
+  }
+}

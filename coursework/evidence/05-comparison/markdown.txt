@@ -1,0 +1,4 @@
+
+## 兼容约定
+
+响应要保留原有的语言显示信息，使用 data 包装。字段按 API 的 camelCase 输出，如 code、name、englishName、scriptType、textDirection、isDefault。诊断字段可供定位数据来源。空输入对应空列表，保留现有排列。
