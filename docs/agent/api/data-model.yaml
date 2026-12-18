@@ -1,0 +1,78 @@
+schema_version: '1.0'
+artifact: data_model
+artifact_id: repo:data-model
+scope:
+  id: scope:repo
+  kind: repo
+  source: .
+  docs_path: docs/agent/api
+status: partial
+evidence_mode: mixed
+last_validated: '2026-12-18'
+owners:
+  primary: coursework/REFACTOR-SCOPE.md
+  source_of_truth: true
+depends_on:
+  artifacts: []
+  scopes: []
+  contracts: []
+unknowns: []
+evidence:
+- id: ev:locale
+  kind: source
+  path: src/system/services.py
+  symbol: null
+  command: null
+  observation: Default comparison and cached sort
+  confidence: high
+- id: ev:story
+  kind: source
+  path: src/stories/stories/services/__init__.py
+  symbol: null
+  command: null
+  observation: Target validation, update, event and notification
+  confidence: high
+- id: ev:occ
+  kind: source
+  path: src/base/occ/repositories.py
+  symbol: null
+  command: null
+  observation: Conditional version predicate
+  confidence: high
+entities:
+- id: entity:locale
+  key: code
+  persisted: false
+  source: src/commons/i18n/__init__.py
+- id: entity:story
+  key: id
+  identity:
+  - project_id
+  - ref
+  state:
+  - workflow_id
+  - status_id
+  - order
+  - version
+  source: src/stories/stories/models.py
+lifecycles:
+- when: different_status_in_current_workflow
+  writes:
+  - status
+  - order
+  - version
+- when: different_workflow_in_project
+  writes:
+  - workflow
+  - first_status
+  - order
+  - version
+- when: identical_status_only
+  writes: []
+  outcome: no_update
+- when: both_ids_present
+  writes: []
+  outcome: invalid_request
+serialized_formats:
+- camelCase JSON
+- base64 UUID

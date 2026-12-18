@@ -1,0 +1,73 @@
+schema_version: '1.0'
+artifact: dependency_rules
+artifact_id: repo:dependency-rules
+scope:
+  id: scope:repo
+  kind: repo
+  source: .
+  docs_path: docs/agent/api
+status: partial
+evidence_mode: mixed
+last_validated: '2026-12-18'
+owners:
+  primary: coursework/REFACTOR-SCOPE.md
+  source_of_truth: true
+depends_on:
+  artifacts: []
+  scopes: []
+  contracts: []
+unknowns: []
+evidence:
+- id: ev:locale
+  kind: source
+  path: src/system/services.py
+  symbol: null
+  command: null
+  observation: Default comparison and cached sort
+  confidence: high
+- id: ev:story
+  kind: source
+  path: src/stories/stories/services/__init__.py
+  symbol: null
+  command: null
+  observation: Target validation, update, event and notification
+  confidence: high
+- id: ev:occ
+  kind: source
+  path: src/base/occ/repositories.py
+  symbol: null
+  command: null
+  observation: Conditional version predicate
+  confidence: high
+rules:
+- id: dr-002
+  source: system.services
+  forbid:
+  - system.serializers
+  - system.api
+- id: dr-006
+  source: system.language_info
+  forbid:
+  - system.services
+  - system.serializers
+  - system.api
+  - ninja
+  - pydantic
+- id: dr-007
+  source: system.serializers
+  forbid:
+  - system.services
+  - system.api
+layers:
+- HTTP
+- service
+- value
+allowed_dependencies:
+- system.services -> system.language_info
+- system.serializers -> system.language_info
+violations:
+- rule: dr-002
+  phase: production
+  edge: system.services -> system.serializers
+coupling_hotspots:
+- users.admin
