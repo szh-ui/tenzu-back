@@ -66,6 +66,8 @@ story:
     change_workflow: 200
     valid_both: 422
     same_status: 400
+    same_workflow: 400
+    stale_description: 400
     foreign_status: 400
     foreign_workflow: 400
     stale_title: 400

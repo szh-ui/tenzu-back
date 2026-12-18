@@ -7,7 +7,16 @@ import uuid
 if sys.version_info[:2] == (3, 12):
     from uuid6 import uuid7
 
+    import mimetypes
+    import os
+    from urllib.parse import quote
+
     uuid.uuid7 = uuid7
+
+    def guess_file_type(path, *, strict=True):
+        return mimetypes.guess_type(quote(os.fsdecode(path)), strict=strict)
+
+    mimetypes.guess_file_type = guess_file_type
     original_compile = SourceFileLoader.source_to_code
 
     def compile_source(self, data, path, *, _optimize=-1):
