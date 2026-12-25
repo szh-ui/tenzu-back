@@ -1,3 +1,5 @@
+import json
+import os
 from pathlib import Path
 from unittest.mock import patch
 
@@ -63,6 +65,28 @@ async def test_transition_contract(client, project_template, case, expected):
         url = STORY["endpoint"].format(project=project.b64id, ref=story.ref)
         response = await client.patch(url, json=data)
         await story.arefresh_from_db()
+        if directory := os.getenv("TENZU_STORY_SNAPSHOTS"):
+            payload = response.data.get("data", {})
+            error = response.data.get("error", {})
+            observed = {
+                "http_status": response.status_code,
+                "response_keys": sorted(payload),
+                "error_code": error.get("code"),
+                "error_detail": error.get("detail"),
+                "version_delta": story.version - previous[2],
+                "changed_workflow": story.workflow_id != previous[1],
+                "changed_status": story.status_id != previous[0],
+                "title_preserved": story.title == previous[4],
+                "description_preserved": story.description == previous[5],
+                "event_calls": event.await_count,
+                "status_notices": status_notice.await_count,
+                "workflow_notices": flow_notice.await_count,
+            }
+            # Factory orders differ across test processes. Record the final order.
+            observed["final_order"] = story.order if expected == 200 else None
+            (Path(directory) / (case + ".json")).write_text(
+                json.dumps(observed, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+            )
         assert response.status_code == expected, response.data
         if expected != 200:
             if expected == 400:
