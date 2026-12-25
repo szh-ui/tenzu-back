@@ -1,5 +1,7 @@
 # 从 production 源码复跑
 
+> 此文保留第二版历史。第三版从 [REPRODUCE-v3.md](REPRODUCE-v3.md) 开始。Python 3.12 默认套件前后各 1,588 项，聚焦各 113 项。第三版双侧测试及证据见 [验收记录](evidence/v3/acceptance.md)。
+
 使用 Linux 或 WSL Ubuntu 的普通用户。下列步骤在全新目录执行。需要 Python 3.12（含头文件和 venv）、PostgreSQL 18、Node.js、npm、gettext、en_US.UTF-8、C 编译工具、pkg-config、libpq-dev、libldap2-dev、libsasl2-dev、libxmlsec1-dev。安装后用 locale -a 确认 en_US.utf8。课程包的源码目录已经包含候选实现。复测基线应使用 PR 中 test 提交的全新副本，候选使用 refactor 提交或 ZIP 源码，分别运行。建议路径不含空格。
 
 ## 建立本机隔离环境
