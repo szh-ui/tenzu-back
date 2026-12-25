@@ -1,0 +1,27 @@
+{
+  "changed_status": false,
+  "changed_workflow": false,
+  "description_preserved": true,
+  "error_code": "validation-error",
+  "error_detail": [
+    {
+      "ctx": {
+        "error": "It's not allowed to update both the status and workflow"
+      },
+      "loc": [
+        "body",
+        "form"
+      ],
+      "msg": "Value error, It's not allowed to update both the status and workflow",
+      "type": "value_error"
+    }
+  ],
+  "event_calls": 0,
+  "final_order": null,
+  "http_status": 422,
+  "response_keys": [],
+  "status_notices": 0,
+  "title_preserved": true,
+  "version_delta": 0,
+  "workflow_notices": 0
+}

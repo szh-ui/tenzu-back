@@ -1,0 +1,90 @@
+schema_version: '1.0'
+artifact: contracts
+artifact_id: repo:contracts
+scope:
+  id: scope:repo
+  kind: repo
+  source: .
+  docs_path: docs/agent/api
+status: partial
+evidence_mode: mixed
+last_validated: '2026-12-18'
+owners:
+  primary: coursework/REFACTOR-SCOPE.md
+  source_of_truth: true
+depends_on:
+  artifacts: []
+  scopes: []
+  contracts: []
+unknowns: []
+evidence:
+- id: ev:locale
+  kind: source
+  path: src/system/services.py
+  symbol: null
+  command: null
+  observation: Default comparison and cached sort
+  confidence: high
+- id: ev:story
+  kind: source
+  path: src/stories/stories/services/__init__.py
+  symbol: null
+  command: null
+  observation: Target validation, update, event and notification
+  confidence: high
+- id: ev:occ
+  kind: source
+  path: src/base/occ/repositories.py
+  symbol: null
+  command: null
+  observation: Conditional version predicate
+  confidence: high
+version: 2
+baseline: f7e8371ca8cf790b71df0008b80f41df86d17611
+languages:
+  id: contract:system-languages-get
+  path: /api/v1/system/languages
+  fields:
+    code: str
+    name: str
+    englishName: str
+    scriptType: str
+    textDirection: str
+    isDefault: bool
+  envelope: data
+  unsupported:
+    method: POST
+    status: 405
+    allow: GET
+  evidence: src/system/api.py
+story:
+  id: contract:story-transition
+  endpoint: /projects/{project}/stories/{ref}
+  evidence: src/stories/stories/api/validators.py
+  cases:
+    move: 200
+    change_workflow: 200
+    valid_both: 422
+    same_status: 400
+    same_workflow: 400
+    stale_description: 400
+    foreign_status: 400
+    foreign_workflow: 400
+    stale_title: 400
+    stale_status: 200
+    forbidden: 403
+contracts:
+- id: contract:system-languages-get
+  kind: http
+  summary: GET exact six keys and POST Allow
+  owner: system.api
+  consumers:
+  - API client
+  spec_key: languages
+- id: contract:story-transition
+  kind: http
+  summary: PATCH target resolution and conditional version
+  owner: stories.stories.api
+  consumers:
+  - API client
+  spec_key: story

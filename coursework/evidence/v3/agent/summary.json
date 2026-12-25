@@ -1,0 +1,532 @@
+[
+  {
+    "run": "focused-recon-01-inventory",
+    "settled": true,
+    "tools": {
+      "read": 6,
+      "find": 3,
+      "ls": 2,
+      "write": 3
+    },
+    "src_reads": [
+      "src/pytest.ini"
+    ],
+    "writes": [
+      "docs/agent/api/repo-inventory.yaml",
+      "docs/agent/api/validation-baseline.yaml",
+      "docs/agent/api/project-intent.yaml"
+    ],
+    "artifacts": [
+      {
+        "file": "project-intent.yaml",
+        "schema": "ScannerError"
+      },
+      {
+        "file": "repo-inventory.yaml",
+        "schema": "fail",
+        "errors": [
+          {
+            "at": "scope/id",
+            "check": "pattern"
+          },
+          {
+            "at": "evidence/0/id",
+            "check": "pattern"
+          },
+          {
+            "at": "evidence/1/id",
+            "check": "pattern"
+          },
+          {
+            "at": "evidence/2/id",
+            "check": "pattern"
+          }
+        ]
+      },
+      {
+        "file": "validation-baseline.yaml",
+        "schema": "fail",
+        "errors": [
+          {
+            "at": "artifact_id",
+            "check": "pattern"
+          },
+          {
+            "at": "scope/id",
+            "check": "pattern"
+          },
+          {
+            "at": "evidence/0/id",
+            "check": "pattern"
+          },
+          {
+            "at": "evidence/1/id",
+            "check": "pattern"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "run": "focused-recon-02-architecture",
+    "settled": true,
+    "tools": {
+      "read": 5,
+      "ls": 1,
+      "write": 1
+    },
+    "src_reads": [
+      "src/stories/stories/api/__init__.py",
+      "src/system/services.py",
+      "src/users/admin.py"
+    ],
+    "writes": [
+      "docs/agent/api/architecture.yaml"
+    ],
+    "artifacts": [
+      {
+        "file": "architecture.yaml",
+        "schema": "fail",
+        "errors": [
+          {
+            "at": "artifact_id",
+            "check": "pattern"
+          },
+          {
+            "at": "replacement_ref",
+            "check": "type"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "run": "focused-recon-03-data-invariants",
+    "settled": true,
+    "tools": {
+      "read": 6,
+      "write": 2
+    },
+    "src_reads": [
+      "src/base/occ/repositories.py",
+      "src/stories/stories/api/validators.py",
+      "src/stories/stories/services/__init__.py"
+    ],
+    "writes": [
+      "docs/agent/api/data-model.yaml",
+      "docs/agent/api/invariants.yaml"
+    ],
+    "artifacts": [
+      {
+        "file": "data-model.yaml",
+        "schema": "ScannerError"
+      },
+      {
+        "file": "invariants.yaml",
+        "schema": "fail",
+        "errors": [
+          {
+            "at": "artifact_id",
+            "check": "pattern"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "run": "focused-recon-04-dependency-rules",
+    "settled": true,
+    "tools": {
+      "read": 5,
+      "ls": 1,
+      "write": 2
+    },
+    "src_reads": [
+      "src/system/serializers.py",
+      "src/system/services.py"
+    ],
+    "writes": [
+      "docs/agent/api/dependency-rules.yaml",
+      "docs/agent/api/design-issues.yaml"
+    ],
+    "artifacts": [
+      {
+        "file": "dependency-rules.yaml",
+        "schema": "fail",
+        "errors": [
+          {
+            "at": "artifact_id",
+            "check": "pattern"
+          },
+          {
+            "at": "evidence/1/id",
+            "check": "pattern"
+          }
+        ]
+      },
+      {
+        "file": "design-issues.yaml",
+        "schema": "fail",
+        "errors": [
+          {
+            "at": "artifact_id",
+            "check": "pattern"
+          },
+          {
+            "at": "evidence/1/id",
+            "check": "pattern"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "run": "focused-recon-05-risk-register",
+    "settled": true,
+    "tools": {
+      "read": 5,
+      "write": 1
+    },
+    "src_reads": [
+      "src/base/occ/repositories.py",
+      "src/stories/stories/services/__init__.py"
+    ],
+    "writes": [
+      "docs/agent/api/risk-register.yaml"
+    ],
+    "artifacts": [
+      {
+        "file": "risk-register.yaml",
+        "schema": "pass",
+        "errors": []
+      }
+    ]
+  },
+  {
+    "run": "focused-recon-08-consolidate",
+    "settled": true,
+    "tools": {
+      "read": 11,
+      "ls": 2,
+      "find": 1,
+      "write": 1
+    },
+    "src_reads": [],
+    "writes": [
+      "docs/agent/api/validation-baseline.yaml"
+    ],
+    "artifacts": [
+      {
+        "file": "validation-baseline.yaml",
+        "schema": "pass",
+        "errors": []
+      }
+    ]
+  },
+  {
+    "run": "focused-recon-10-risk-tests",
+    "settled": true,
+    "tools": {
+      "read": 5,
+      "write": 1
+    },
+    "src_reads": [
+      "src/pytest.ini",
+      "src/tests/stories/stories/test_api.py"
+    ],
+    "writes": [
+      "docs/agent/api/testing-strategy.yaml"
+    ],
+    "artifacts": [
+      {
+        "file": "testing-strategy.yaml",
+        "schema": "pass",
+        "errors": []
+      }
+    ]
+  },
+  {
+    "run": "format-A",
+    "settled": true,
+    "tools": {
+      "ls": 5,
+      "find": 4,
+      "grep": 9,
+      "read": 10,
+      "edit": 3
+    },
+    "src_reads": [
+      "src/commons/i18n/__init__.py",
+      "src/commons/i18n/choices.py",
+      "src/commons/utils/strings.py",
+      "src/scripts/convert_blocknote.mjs",
+      "src/system/api.py",
+      "src/system/serializers.py",
+      "src/system/services.py"
+    ],
+    "writes": [
+      "src/commons/i18n/choices.py",
+      "src/system/serializers.py",
+      "src/system/services.py"
+    ]
+  },
+  {
+    "run": "format-B",
+    "settled": true,
+    "tools": {
+      "ls": 4,
+      "grep": 6,
+      "find": 6,
+      "read": 5,
+      "write": 1,
+      "edit": 1
+    },
+    "src_reads": [
+      "src/commons/i18n/choices.py",
+      "src/commons/utils/__init__.py",
+      "src/system/serializers.py"
+    ],
+    "writes": [
+      "src/commons/utils/scripts.py",
+      "src/system/serializers.py"
+    ]
+  },
+  {
+    "run": "format-C",
+    "settled": true,
+    "tools": {
+      "ls": 6,
+      "grep": 6,
+      "find": 2,
+      "read": 7
+    },
+    "src_reads": [
+      "src/commons/i18n/__init__.py",
+      "src/commons/i18n/choices.py",
+      "src/commons/parsers.py",
+      "src/commons/renderers.py",
+      "src/system/api.py",
+      "src/system/serializers.py",
+      "src/system/services.py"
+    ],
+    "writes": []
+  },
+  {
+    "run": "format2-A",
+    "settled": true,
+    "tools": {
+      "read": 4,
+      "write": 1,
+      "edit": 2
+    },
+    "src_reads": [
+      "src/system/serializers.py",
+      "src/system/services.py"
+    ],
+    "writes": [
+      "src/system/language_scripts.py",
+      "src/system/serializers.py",
+      "src/system/services.py"
+    ],
+    "changes": [
+      "src/system/language_scripts.py",
+      "src/system/serializers.py",
+      "src/system/services.py"
+    ],
+    "full_prompt_verified": true
+  },
+  {
+    "run": "format2-B",
+    "settled": true,
+    "tools": {
+      "read": 4,
+      "write": 1,
+      "edit": 2
+    },
+    "src_reads": [
+      "src/system/serializers.py",
+      "src/system/services.py"
+    ],
+    "writes": [
+      "src/system/language_scripts.py",
+      "src/system/serializers.py",
+      "src/system/services.py"
+    ],
+    "changes": [
+      "src/system/language_scripts.py",
+      "src/system/serializers.py",
+      "src/system/services.py"
+    ],
+    "full_prompt_verified": true
+  },
+  {
+    "run": "format2-C",
+    "settled": true,
+    "tools": {
+      "read": 2,
+      "write": 1,
+      "edit": 2
+    },
+    "src_reads": [
+      "src/system/serializers.py",
+      "src/system/services.py"
+    ],
+    "writes": [
+      "src/system/language_scripts.py",
+      "src/system/serializers.py",
+      "src/system/services.py"
+    ],
+    "changes": [
+      "src/system/language_scripts.py",
+      "src/system/serializers.py",
+      "src/system/services.py"
+    ],
+    "full_prompt_verified": true
+  },
+  {
+    "run": "pi-change-refactor-design",
+    "settled": true,
+    "tools": {
+      "ls": 19,
+      "read": 28
+    },
+    "src_reads": [
+      "src/base/db/models/__init__.py",
+      "src/base/occ/models.py",
+      "src/base/occ/repositories.py",
+      "src/base/serializers/__init__.py",
+      "src/commons/i18n/__init__.py",
+      "src/commons/validators/base.py",
+      "src/configurations/utils.py",
+      "src/stories/stories/api/__init__.py",
+      "src/stories/stories/api/validators.py",
+      "src/stories/stories/models.py",
+      "src/stories/stories/repositories.py",
+      "src/stories/stories/serializers/__init__.py",
+      "src/stories/stories/services/__init__.py",
+      "src/system/api.py",
+      "src/system/serializers.py",
+      "src/system/services.py"
+    ],
+    "writes": []
+  },
+  {
+    "run": "pi-change-refactor-implement",
+    "settled": true,
+    "tools": {
+      "read": 26,
+      "ls": 20,
+      "find": 2,
+      "write": 3,
+      "edit": 5
+    },
+    "src_reads": [
+      "src/base/occ/repositories.py",
+      "src/base/serializers/__init__.py",
+      "src/commons/i18n/__init__.py",
+      "src/commons/i18n/choices.py",
+      "src/stories/stories/repositories.py",
+      "src/stories/stories/services/__init__.py",
+      "src/stories/stories/services/exceptions.py",
+      "src/stories/stories/services/target_resolution.py",
+      "src/system/serializers.py",
+      "src/system/services.py"
+    ],
+    "writes": [
+      "src/commons/i18n/serializers.py",
+      "src/system/serializers.py",
+      "src/system/services.py",
+      "src/stories/stories/services/target_resolution.py",
+      "src/stories/stories/services/target_resolution.py",
+      "src/stories/stories/services/__init__.py",
+      "src/stories/stories/services/target_resolution.py"
+    ],
+    "changes": [
+      "src/base/occ/repositories.py",
+      "src/commons/i18n/serializers.py",
+      "src/stories/stories/services/__init__.py",
+      "src/stories/stories/services/target_resolution.py",
+      "src/system/serializers.py",
+      "src/system/services.py"
+    ]
+  },
+  {
+    "run": "pi-change-risk-fix",
+    "settled": true,
+    "tools": {
+      "ls": 6,
+      "read": 20,
+      "find": 7,
+      "grep": 8,
+      "edit": 2
+    },
+    "src_reads": [
+      "src/base/occ/models.py",
+      "src/base/occ/repositories.py",
+      "src/base/services/exceptions.py",
+      "src/stories/stories/repositories.py",
+      "src/stories/stories/services/__init__.py",
+      "src/stories/stories/services/exceptions.py"
+    ],
+    "writes": [
+      "src/base/occ/repositories.py",
+      "docs/agent/api/risk-register.yaml"
+    ]
+  },
+  {
+    "run": "pi-recon-recon-01-inventory",
+    "settled": false,
+    "tools": {
+      "read": 249,
+      "ls": 106
+    },
+    "src_reads": [
+      "src/base/__init__.py",
+      "src/base/api/__init__.py",
+      "src/base/api/pagination.py",
+      "src/base/db/__init__.py",
+      "src/base/db/models/__init__.py",
+      "src/base/db/models/fields.py",
+      "src/base/db/models/mixins.py",
+      "src/base/occ/__init__.py",
+      "src/base/occ/models.py",
+      "src/base/occ/repositories.py",
+      "src/base/serializers/__init__.py",
+      "src/base/serializers/fields.py",
+      "src/commons/utils/strings.py",
+      "src/commons/utils/url.py",
+      "src/commons/utils/uuid.py",
+      "src/projects/__init__.py",
+      "src/projects/projects/__init__.py",
+      "src/projects/projects/models.py",
+      "src/stories/__init__.py",
+      "src/stories/stories/__init__.py",
+      "src/stories/stories/api/__init__.py",
+      "src/stories/stories/models.py",
+      "src/stories/stories/repositories.py",
+      "src/stories/stories/serializers/__init__.py",
+      "src/stories/stories/serializers/nested.py",
+      "src/workflows/__init__.py",
+      "src/workflows/api/__init__.py",
+      "src/workflows/api/validators.py",
+      "src/workflows/models.py",
+      "src/workflows/serializers/__init__.py",
+      "src/workflows/serializers/nested.py"
+    ],
+    "writes": []
+  },
+  {
+    "run": "pi-validate-validate-structured-docs",
+    "settled": true,
+    "tools": {
+      "read": 12,
+      "ls": 20,
+      "find": 4,
+      "write": 1
+    },
+    "src_reads": [],
+    "writes": [
+      "validation-report.yaml"
+    ]
+  }
+]

@@ -21,6 +21,7 @@ from ninja import Router
 
 from base.serializers import BaseDataSchema
 from system import services as system_services
+from system.language_info import LanguageInfo
 from system.serializers import LanguageSerializer
 
 system_router = Router()
@@ -38,5 +39,5 @@ system_router = Router()
     auth=None,
     by_alias=True,
 )
-async def list_languages(request) -> list[LanguageSerializer]:
+async def list_languages(request) -> list[LanguageInfo]:
     return system_services.get_available_languages_info()

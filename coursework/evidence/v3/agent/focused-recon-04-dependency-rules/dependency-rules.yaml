@@ -1,0 +1,89 @@
+schema_version: "1.0"
+artifact: dependency_rules
+artifact_id: artifact:dependency-rules
+scope:
+  id: scope:system
+  kind: path
+  source: src/system
+  docs_path: docs/agent/api/dependency-rules.yaml
+status: partial
+evidence_mode: observed
+last_validated: null
+owners:
+  primary: null
+  source_of_truth: false
+depends_on:
+  artifacts: []
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:services-get_available_languages_info
+  kind: function
+  path: src/system/services.py
+  symbol: get_available_languages_info
+  command: null
+  observation: 'Imports LanguageSerializer, TextDirection, and get_script_type from system.serializers; uses i18n.get_locales and settings.LANGUAGE_CODE'
+  confidence: high
+- id: ev:serializers-LanguageSerializer
+  kind: class
+  path: src/system/serializers.py
+  symbol: LanguageSerializer
+  command: null
+  observation: 'Defines LanguageSerializer with fields code, name, english_name, script_type, text_direction, is_default; depends on BaseSchema, TextDirection, ScriptType, and i18n_choices'
+  confidence: high
+- id: ev:serializers-get_script_type
+  kind: function
+  path: src/system/serializers.py
+  symbol: get_script_type
+  command: null
+  observation: 'Implements script type classification using i18n_choices.*_LANGS constants; returns ScriptType enum'
+  confidence: high
+unknowns:
+- id: unknown:script-type-coverage
+  kind: coverage
+  observation: 'Coverage of all possible language identifiers in i18n_choices.*_LANGS not verified; may miss edge cases or new locales'
+  confidence: medium
+- id: unknown:language-code-validation
+  kind: validation
+  observation: 'No explicit validation of language code format or existence in Django locale catalog before serialization'
+  confidence: medium
+layers:
+- id: layer:system-services
+  name: System Services
+  description: Business logic for system-level features like language enumeration
+  path: src/system/services.py
+- id: layer:system-serializers
+  name: System Serializers
+  description: Data contracts and transformation logic for system domain objects
+  path: src/system/serializers.py
+rules:
+- id: rule:services-must-not-import-from-serializers
+  description: System services must not import from serializers to avoid circular dependencies and enforce separation of concerns
+  status: violated
+  evidence: [ev:services-get_available_languages_info]
+- id: rule:serializers-must-not-import-from-services
+  description: Serializers must not import from services to preserve data contract purity and testability
+  status: current
+  evidence: []
+allowed_dependencies:
+- from: layer:system-services
+  to: layer:system-serializers
+  reason: Services require serializable output types
+  status: current
+violations:
+- id: violation:services-imports-serializers
+  description: services.py imports LanguageSerializer, TextDirection, and get_script_type from serializers.py
+  severity: medium
+  location:
+    file: src/system/services.py
+    line: 6
+  evidence: [ev:services-get_available_languages_info]
+coupling_hotspots:
+- id: hotspot:language-integration
+  name: Language Metadata Integration
+  description: Bidirectional coupling between language enumeration logic and serialization contracts
+  location:
+    files:
+    - src/system/services.py
+    - src/system/serializers.py
+  severity: medium

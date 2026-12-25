@@ -1,0 +1,65 @@
+schema_version: "1.0"
+artifact: invariants
+artifact_id: artifact:invariants
+scope:
+  id: scope:repo
+  kind: repo
+  source: null
+  docs_path: docs/agent/api/invariants.yaml
+status: current
+evidence_mode: observed
+last_validated: null
+owners:
+  primary: null
+  source_of_truth: false
+depends_on:
+  artifacts: []
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:story-update-version-check
+  kind: logic
+  path: src/stories/stories/services/__init__.py
+  symbol: update_story
+  command: grep -n "if not await stories_repositories.update_story" src/stories/stories/services/__init__.py
+  observation: Story update fails with UpdatingStoryWithWrongVersionError if the provided version does not match the current DB version.
+  confidence: high
+- id: ev:story-status-workflow-exclusive-update
+  kind: validator
+  path: src/stories/stories/api/validators.py
+  symbol: UpdateStoryValidator.status_or_workflow
+  command: grep -n "def status_or_workflow" src/stories/stories/api/validators.py
+  observation: It is forbidden to update both status_id and workflow_id in the same request.
+  confidence: high
+- id: ev:story-reorder-deduplication
+  kind: validator
+  path: src/stories/stories/api/validators.py
+  symbol: ReorderStoriesValidator.return_unique_stories
+  command: grep -n "def return_unique_stories" src/stories/stories/api/validators.py
+  observation: Duplicate story references in reorder operations are deduplicated while preserving original order.
+  confidence: high
+- id: ev:db-update-protected-attrs-version-check
+  kind: logic
+  path: src/base/occ/repositories.py
+  symbol: update
+  command: grep -n "if set(protected_attrs).intersection" src/base/occ/repositories.py
+  observation: Database update enforces version check only when protected attributes (e.g., version) are modified.
+  confidence: high
+unknowns: []
+invariants:
+- id: invariant:story-version-optimistic-concurrency
+  description: Story updates require exact version match to prevent lost updates.
+  category: correctness
+  enforced_by: backend-validator, db-repository
+- id: invariant:story-status-and-workflow-exclusive
+  description: A story cannot be assigned to both a new status and a new workflow in one update.
+  category: correctness
+  enforced_by: api-validator
+- id: invariant:story-reorder-deduplication
+  description: Story reorder lists must contain unique references; duplicates are silently removed.
+  category: correctness
+  enforced_by: api-validator
+- id: invariant:db-protected-attrs-version-guard
+  description: Updates to protected database attributes (e.g., version) require matching current version to prevent race conditions.
+  category: correctness
+  enforced_by: db-repository

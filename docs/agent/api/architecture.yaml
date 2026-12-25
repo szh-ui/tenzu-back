@@ -1,0 +1,90 @@
+schema_version: '1.0'
+artifact: architecture
+artifact_id: repo:architecture
+scope:
+  id: scope:repo
+  kind: repo
+  source: .
+  docs_path: docs/agent/api
+status: partial
+evidence_mode: mixed
+last_validated: '2026-12-18'
+owners:
+  primary: coursework/REFACTOR-SCOPE.md
+  source_of_truth: true
+depends_on:
+  artifacts: []
+  scopes: []
+  contracts: []
+unknowns: []
+evidence:
+- id: ev:locale
+  kind: source
+  path: src/system/services.py
+  symbol: null
+  command: null
+  observation: Default comparison and cached sort
+  confidence: high
+- id: ev:story
+  kind: source
+  path: src/stories/stories/services/__init__.py
+  symbol: null
+  command: null
+  observation: Target validation, update, event and notification
+  confidence: high
+- id: ev:occ
+  kind: source
+  path: src/base/occ/repositories.py
+  symbol: null
+  command: null
+  observation: Conditional version predicate
+  confidence: high
+id: repo:architecture
+style: Django modular monolith
+architecture:
+  style: Django modular monolith
+  style_rationale: Django apps share ORM and request handlers
+  alternatives_considered:
+  - external state service rejected to avoid distributed writes
+  boundaries:
+  - Ninja
+  - service
+  - repository
+  reliability_expectations:
+    rejected_transition: unchanged row
+  observability_expectations:
+    updates: event after persistence
+  security_assumptions:
+  - project permission checked by API
+components:
+- id: component:system
+  path: src/system
+- id: component:story
+  path: src/stories/stories
+dependency_direction:
+  language: API -> service -> neutral type
+execution_flows:
+- id: flow:system-languages-get
+  chain:
+  - system.api
+  - system.services
+  - commons.i18n
+  shared: system.language_info
+  second_consumer: src/users/admin.py
+- id: flow:story-update
+  chain:
+  - stories.stories.api.validators
+  - stories.stories.api
+  - stories.stories.services
+  - stories.stories.repositories
+  - base.occ.repositories
+  after_write:
+  - detail
+  - updated_event
+  - workflow_or_status_notification
+  guard: permission before service, version predicate for protected attributes only
+side_effect_boundaries:
+- locale cache
+- PostgreSQL
+- events
+- notifications

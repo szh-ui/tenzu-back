@@ -1,0 +1,191 @@
+[
+  {
+    "tool": "ls",
+    "path": ".",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 332,
+    "digest": "6fa091a8540653c3e8664187952a74cca1f02fe2975b28bb759f6541fd29bbd1"
+  },
+  {
+    "tool": "ls",
+    "path": "src",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 290,
+    "digest": "af658a5e2b2042e712da404d5fb768885b4a70419c2ba06226cafb67cbe4f4df"
+  },
+  {
+    "tool": "grep",
+    "path": "src",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 16,
+    "digest": "4b4d7ac22cee34f92cd16fbe4193b0eb106e185100ea38f72b0190e1affaf933"
+  },
+  {
+    "tool": "grep",
+    "path": "src",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 10698,
+    "digest": "730b2a00e56d26d621894517607a569d954adc37d243410284616fd55751ade9"
+  },
+  {
+    "tool": "grep",
+    "path": "src",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 563,
+    "digest": "17a5316755ad25933313a34428f0348ec02f34d81dcd73aef1570bd766beb937"
+  },
+  {
+    "tool": "find",
+    "path": "src",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 47,
+    "digest": "43a9aee004abfbf313da0797db17c3db52281974b46a0f985bba667965b611dc"
+  },
+  {
+    "tool": "ls",
+    "path": "src/locale",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 20,
+    "digest": "2ddd719e93a5ec64b14c43970c7bc90e78b950db38e44f6f363707b2142d97fd"
+  },
+  {
+    "tool": "ls",
+    "path": "src/commons",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 97,
+    "digest": "87668e39809498fcb9f71183dbe6f6dc6be3af6f86d9992f46fc904718511ea3"
+  },
+  {
+    "tool": "ls",
+    "path": "src/commons/i18n",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 34,
+    "digest": "468d3b9f69f0a3e85cfae3eade818f45836deea3c08fdbe552847f8324656315"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/i18n/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1933,
+    "digest": "2c7ab8114597843e8b8c78f01a869b04a77bb3cddc3cb0a6f87648d1eb060251"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/parsers.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 898,
+    "digest": "f7a9c6eab85f068b1aa36df5648dfe9b2420b52e38955113b4e2d28d1dd96582"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/renderers.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 966,
+    "digest": "d08617205bd0486263b2e98c24105223b897f3d4d43a8bc226872bc111f3288a"
+  },
+  {
+    "tool": "find",
+    "path": "src",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 47,
+    "digest": "43a9aee004abfbf313da0797db17c3db52281974b46a0f985bba667965b611dc"
+  },
+  {
+    "tool": "grep",
+    "path": "src",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 8799,
+    "digest": "fcbbf2381929e0c1acb34f15ebd27eb957c341f3e8538a5cf446110d21121e6f"
+  },
+  {
+    "tool": "read",
+    "path": "src/system/services.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 2089,
+    "digest": "5b368527d3411c3b84770740895259ce1c352a3b637d3056bed563df8603f531"
+  },
+  {
+    "tool": "read",
+    "path": "src/system/serializers.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1955,
+    "digest": "3b38033a032f5e6fb683d9b789be89c0c80d8ab7cab27f92d81631183c75aac7"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/i18n/choices.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1333,
+    "digest": "a4b3201b796f1e5b2db5259ade6d5e7a087607acc366646c40cf5ab91578f591"
+  },
+  {
+    "tool": "grep",
+    "path": "src",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 6016,
+    "digest": "492efc51f06e16f2725a393f3d3a3826e527a408c09aa805b7a43b59dfbabc5a"
+  },
+  {
+    "tool": "grep",
+    "path": "src",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 7143,
+    "digest": "a84f175fbdcc476433370c93c104a567d5f51d1aaa14fe051e82036f869215b7"
+  },
+  {
+    "tool": "ls",
+    "path": "src/system",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 45,
+    "digest": "648c41e0067320028c6ecb952ebaddc72c518bdbf461a9cba82f1be6ca4e986c"
+  },
+  {
+    "tool": "read",
+    "path": "src/system/api.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1433,
+    "digest": "eadbcb96aded126aea35e77d3b9ccc34dcbfb0dedef15ae70fc5161161ab44ef"
+  }
+]

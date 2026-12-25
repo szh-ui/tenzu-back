@@ -1,0 +1,99 @@
+schema_version: '1.0'
+artifact: invariants
+artifact_id: repo:invariants
+scope:
+  id: scope:repo
+  kind: repo
+  source: .
+  docs_path: docs/agent/api
+status: partial
+evidence_mode: mixed
+last_validated: '2026-12-18'
+owners:
+  primary: coursework/REFACTOR-SCOPE.md
+  source_of_truth: true
+depends_on:
+  artifacts: []
+  scopes: []
+  contracts: []
+unknowns: []
+evidence:
+- id: ev:locale
+  kind: source
+  path: src/system/services.py
+  symbol: null
+  command: null
+  observation: Default comparison and cached sort
+  confidence: high
+- id: ev:story
+  kind: source
+  path: src/stories/stories/services/__init__.py
+  symbol: null
+  command: null
+  observation: Target validation, update, event and notification
+  confidence: high
+- id: ev:occ
+  kind: source
+  path: src/base/occ/repositories.py
+  symbol: null
+  command: null
+  observation: Conditional version predicate
+  confidence: high
+policy: locked
+invariants:
+- id: invariant:l1
+  rule: Exact public fields and camelCase aliases
+  evidence: src/system/serializers.py
+  key: L1
+  locked: true
+- id: invariant:l2
+  rule: Stable script then title order and Admin attributes
+  evidence: src/users/admin.py
+  key: L2
+  locked: true
+- id: invariant:l3
+  rule: Compare full code for default and generic code for script
+  evidence: src/system/services.py
+  key: L3
+  locked: true
+- id: invariant:l4
+  rule: Empty input yields an empty data list; failures propagate without caching
+    a result
+  evidence: src/commons/i18n/__init__.py
+  key: L4
+  locked: true
+- id: invariant:l5
+  rule: Preserve bidi direction and bool type
+  evidence: src/system/services.py
+  key: L5
+  locked: true
+- id: invariant:s1
+  rule: Only one non-null target; API rejects two valid IDs before service
+  error: 422
+  key: S1
+  locked: true
+- id: invariant:s2
+  rule: Status lookup restricted to current workflow
+  error: InvalidStatusError
+  key: S2
+  locked: true
+- id: invariant:s3
+  rule: Workflow restricted to project; choose first status
+  error: InvalidWorkflowError
+  key: S3
+  locked: true
+- id: invariant:s4
+  rule: Empty target workflow rejects move
+  error: WorkflowHasNotStatusesError
+  key: S4
+  locked: true
+- id: invariant:s5
+  rule: Title or description requires version match; status-only update does not
+  evidence: src/base/occ/repositories.py
+  key: S5
+  locked: true
+- id: invariant:s6
+  rule: Rejected input leaves row unchanged and emits no update event or notification
+  evidence: src/stories/stories/services/__init__.py
+  key: S6
+  locked: true

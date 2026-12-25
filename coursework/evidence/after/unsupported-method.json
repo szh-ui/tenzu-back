@@ -1,0 +1,12 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/system/languages"
+  },
+  "response": {
+    "allow": "GET",
+    "body": "Method not allowed",
+    "content_type": "text/html; charset=utf-8",
+    "status": 405
+  }
+}

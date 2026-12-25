@@ -1,0 +1,7 @@
+reference: dr-006 src/system/language_info.py
+dr-002: system.services -> system.serializers
+dr-002: system.services -> system.serializers.LanguageSerializer
+dr-002: system.services -> system.serializers.TextDirection
+dr-002: system.services -> system.serializers.get_script_type
+missing module: system.language_info
+18 frozen paths; 15 rule mappings; 6 findings

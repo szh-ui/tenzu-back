@@ -1,0 +1,49 @@
+schema_version: "1.0"
+artifact: data_model
+artifact_id: artifact:data-model
+scope:
+  id: scope:repo
+  kind: repo
+  source: null
+  docs_path: docs/agent/api/data-model.yaml
+status: current
+evidence_mode: observed
+last_validated: null
+owners:
+  primary: null
+  source_of_truth: false
+depends_on:
+  artifacts: []
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:story-validator-title-constraint
+  kind: validator
+  path: src/stories/stories/api/validators.py
+  symbol: Title
+  command: grep -n "Title = Annotated\[.*min_length=1, max_length=500\]" src/stories/stories/api/validators.py
+  observation: Story title is constrained to 1–500 characters, stripped of whitespace.
+  confidence: high
+- id: ev:story-validator-status-id-type
+  kind: validator
+  path: src/stories/stories/api/validators.py
+  symbol: CreateStoryValidator.status_id
+  command: grep -n "status_id: B64UUID" src/stories/stories/api/validators.py
+  observation: Story status_id is a Base64-encoded UUID (B64UUID), used for foreign key references.
+  confidence: high
+- id: ev:story-validator-update-version-requirement
+  kind: validator
+  path: src/stories/stories/api/validators.py
+  symbol: UpdateStoryValidator.version
+  command: grep -n "version: PositiveInt" src/stories/stories/api/validators.py
+  observation: Story updates require a positive integer version number for optimistic concurrency control.
+  confidence: high
+unknowns: []
+entities:
+- id: entity:story
+  data_classification: null
+  retention_class: null
+lifecycles: []
+serialized_formats: []
+retention_notes: []
+compliance_notes: []

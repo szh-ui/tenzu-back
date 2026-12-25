@@ -1,0 +1,137 @@
+[
+  {
+    "tool": "read",
+    "path": "skills/codebase-recon/SKILL.md",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 14545,
+    "digest": "cde9c94202263228ac9e51e1879eaf40a54657d0c2110ef64b68632179f4e22d"
+  },
+  {
+    "tool": "read",
+    "path": "skills/_shared/references/artifact-api.md",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 3416,
+    "digest": "eee58ea58dba3b91ef1c1ff46e6c8e6e0a825358ff264ec6c82c87d481c9ffbe"
+  },
+  {
+    "tool": "read",
+    "path": "skills/_shared/references/schemas/common.schema.json",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 3613,
+    "digest": "3318515c44463c91603fc7c2231519f2abe92ee40fb182b6219d8120a2362597"
+  },
+  {
+    "tool": "read",
+    "path": "skills/_shared/references/schemas/validation-baseline.schema.json",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1070,
+    "digest": "2d3b7eded06de81a7e88faf3fdef913a7b9db13222c70b1a40c0ed70dfc3ecd4"
+  },
+  {
+    "tool": "ls",
+    "path": "docs/agent/api",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 70,
+    "digest": "44a583ec0a2088ac00e1ca82165a6ca5a6a11a90f1d07312d1259058e7bdc7ec"
+  },
+  {
+    "tool": "read",
+    "path": "docs/agent/api/validation-baseline.yaml",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 123,
+    "digest": "9b018e8452e14e055542d4fd86ad7643970c62fd290c7f4c31471a97cd17c19d"
+  },
+  {
+    "tool": "read",
+    "path": "docs/agent/api/repo-inventory.yaml",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 118,
+    "digest": "3798fe847160fbc9c73801118cdc8c3c67cf7112a725b605fc664f6fb55e1843"
+  },
+  {
+    "tool": "read",
+    "path": "docs/agent/api/project-intent.yaml",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 118,
+    "digest": "d1c308adb87708dc3e88a26d8086e3aa60ab0e787646c6ed1cc33eef2f6acfe9"
+  },
+  {
+    "tool": "find",
+    "path": "docs/agent/api",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 47,
+    "digest": "43a9aee004abfbf313da0797db17c3db52281974b46a0f985bba667965b611dc"
+  },
+  {
+    "tool": "ls",
+    "path": "docs/agent/api",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 70,
+    "digest": "44a583ec0a2088ac00e1ca82165a6ca5a6a11a90f1d07312d1259058e7bdc7ec"
+  },
+  {
+    "tool": "read",
+    "path": "docs/agent/api/architecture.yaml",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 2156,
+    "digest": "fe342b1717fd0837e91923a62a8bc9b30375cf5b0028dfd3d7b6763fdfba3dc0"
+  },
+  {
+    "tool": "read",
+    "path": "docs/agent/api/contracts.yaml",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1995,
+    "digest": "6263202928449b981ec2d7821a9933581c4fa75cfd2c910fda12339bc688b4e0"
+  },
+  {
+    "tool": "read",
+    "path": "docs/agent/api/dependency-rules.yaml",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1479,
+    "digest": "ba1202b4d0a16589e6e5acf9ff638f1e181f49b4bb1ca223e7aa94c159478296"
+  },
+  {
+    "tool": "read",
+    "path": "docs/agent/api/invariants.yaml",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 2491,
+    "digest": "12554748be5f01127fe804b2a1632c52875292c443ac522f9767406dd955ecbd"
+  },
+  {
+    "tool": "write",
+    "path": "docs/agent/api/validation-baseline.yaml",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 61,
+    "digest": "4d06d790821576ee893ef21e4820988c1953790c67adf3fda9f59bee1563a2ee"
+  }
+]

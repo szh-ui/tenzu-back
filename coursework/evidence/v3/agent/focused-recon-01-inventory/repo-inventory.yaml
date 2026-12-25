@@ -1,0 +1,124 @@
+schema_version: "1.0"
+artifact: repo_inventory
+artifact_id: repo:tenzu-backend
+scope:
+  id: scope:repo:tenzu-backend
+  kind: repo
+  source: https://github.com/BIRU-Scop/tenzu-backend
+  docs_path: docs/agent/api
+status: partial
+evidence_mode: observed
+last_validated: null
+owners:
+  primary: Tenzu Core Team
+  source_of_truth: true
+depends_on:
+  artifacts: []
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:readme:project-description
+  kind: readme
+  path: README.md
+  symbol: null
+  command: null
+  observation: >-
+    Tenzu is an open-source companion tool to launch digital projects, with mission to help all actors in a project team share knowledge and make informed decisions. Built with Python, Django, and Django Ninja.
+  confidence: high
+- id: ev:readme:features
+  kind: readme
+  path: README.md
+  symbol: null
+  command: null
+  observation: >-
+    Features include Project spaces, KANBAN boards, Dark theme and Multi-language support, Live collaborative editing of tickets, and roadmap includes Scrum and issue tracking.
+  confidence: high
+- id: ev:pytest:config
+  kind: config
+  path: src/pytest.ini
+  symbol: null
+  command: null
+  observation: >-
+    Test configuration uses pytest with --reuse-db, --create-db, and excludes integration and unit tests; testpaths points to tests/ directory.
+  confidence: high
+unknowns:
+- id: ev:unknown:frontend-integration
+  kind: frontend-integration
+  path: README.md
+  symbol: null
+  command: null
+  observation: >-
+    README states "The Tenzu app is only complete if you also use the [Tenzu frontend](https://github.com/BIRU-Scop/tenzu-front/) in combination with this backend." but no details on how they integrate (API contracts, auth flow, etc.) are present in this repo.
+  confidence: low
+- id: ev:unknown:production-readiness
+  kind: production-readiness
+  path: README.md
+  symbol: null
+  command: null
+  observation: >-
+    README says "This project is ready for production" but provides no evidence (e.g., uptime SLA, monitoring setup, deployment pipeline) in repo.
+  confidence: low
+project:
+  name: Tenzu Backend
+  description: >-
+    Open-source backend for Tenzu, a collaborative project management platform.
+  homepage: https://tenzu.app/
+  documentation: https://tenzu.net/docs
+  repository: https://github.com/BIRU-Scop/tenzu-backend
+  license: MIT
+  language: Python
+  framework: Django, Django Ninja
+  status: active
+  maturity: beta
+  version: unknown
+  release_cycle: unknown
+directories:
+- path: src/
+  purpose: >-
+    Contains main application source code, including Django apps like auth, projects, workspaces, workflows, tasksqueue, users, etc.
+- path: tests/
+  purpose: >-
+    Contains test suites (though pytest.ini excludes some subdirs).
+- path: docs/
+  purpose: >-
+    Contains documentation assets.
+entry_points:
+- id: entry:manage.py
+  path: src/manage.py
+  type: django-management-command
+  description: Django manage.py script for running development server, migrations, and other admin tasks.
+- id: entry:pytest.ini
+  path: src/pytest.ini
+  type: pytest-config
+  description: Pytest configuration file defining test options and exclusions.
+commands:
+- id: command:pytest
+  description: Run tests using configured pytest settings.
+  invocation: "cd src && pytest"
+- id: command:django-runserver
+  description: Start Django development server.
+  invocation: "cd src && python manage.py runserver"
+external_boundaries:
+- id: boundary:frontend
+  type: http-api
+  description: >-
+    Backend exposes REST API consumed by tenzu-front. Exact endpoints, auth scheme, and contract not documented in this repo.
+  address: https://api.tenzu.app/
+- id: boundary:email-service
+  type: smtp
+  description: >-
+    Backend sends emails (e.g., notifications, invites); SMTP configuration is externalized.
+  address: smtp://[configured-host]/
+configs:
+- id: config:pytest
+  path: src/pytest.ini
+  type: pytest-config
+  description: Pytest configuration with addopts, asyncio settings, and testpaths.
+- id: config:dockerignore
+  path: .dockerignore
+  type: docker-ignore
+  description: Files and directories excluded from Docker builds.
+- id: config:gitignore
+  path: .gitignore
+  type: git-ignore
+  description: Files and directories excluded from Git version control.

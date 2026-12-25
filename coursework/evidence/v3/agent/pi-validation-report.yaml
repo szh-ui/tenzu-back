@@ -1,0 +1,53 @@
+verdict: pass_with_warnings
+schema:
+  status: pass
+  findings: []
+refs:
+  status: pass
+  findings: []
+evidence:
+  status: mixed
+  findings:
+  - severity: warning
+    artifact_path: docs/agent/api/contracts.yaml
+    record_id: contract:system-languages-get
+    layer: evidence
+    problem: Evidence path src/system/api.py does not exist in current repository
+    evidence: File not found in repository
+    impact: Cannot verify that the contract specification matches actual implementation
+    recommended_next_step: Verify and update evidence path or add missing file
+  - severity: warning
+    artifact_path: docs/agent/api/contracts.yaml
+    record_id: contract:story-transition
+    layer: evidence
+    problem: Evidence path src/stories/stories/api/validators.py does not exist in current repository
+    evidence: File not found in repository
+    impact: Cannot verify that the story transition contract matches actual implementation
+    recommended_next_step: Verify and update evidence path or add missing file
+  - severity: warning
+    artifact_path: docs/agent/api/invariants.yaml
+    record_id: invariant:s5
+    layer: evidence
+    problem: Evidence path src/base/occ/repositories.py does not exist in current repository
+    evidence: File not found in repository
+    impact: Cannot verify that OCC version predicate is correctly implemented
+    recommended_next_step: Verify and update evidence path or add missing file
+coverage:
+  status: mixed
+  findings:
+  - severity: warning
+    artifact_path: docs/agent/api/repo-inventory.yaml
+    record_id: null
+    layer: coverage
+    problem: Repository inventory shows paths like src/system, src/stories/stories, src/base/occ but these directories don't exist in current repository
+    evidence: Directory listing shows src/ directory but no subdirectories matching these paths
+    impact: Documentation describes code structure that doesn't match current repository
+    recommended_next_step: Update repo-inventory.yaml to match actual repository structure or add missing source directories
+granularity:
+  status: pass
+  findings: []
+recommendations:
+- For system languages: Focus on validating the contract:system-languages-get contract and associated invariants L1-L5
+- For Story transition/OCC: Focus on validating the contract:story-transition contract and associated invariants S1-S6
+- Update evidence paths to point to actual files in the repository
+- Ensure all referenced source paths exist in the repository

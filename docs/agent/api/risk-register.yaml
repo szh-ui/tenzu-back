@@ -1,0 +1,114 @@
+schema_version: '1.0'
+artifact: risk_register
+artifact_id: repo:risk-register
+scope:
+  id: scope:repo
+  kind: repo
+  source: .
+  docs_path: docs/agent/api
+status: partial
+evidence_mode: mixed
+last_validated: '2026-12-18'
+owners:
+  primary: coursework/REFACTOR-SCOPE.md
+  source_of_truth: true
+depends_on:
+  artifacts: []
+  scopes: []
+  contracts: []
+unknowns: []
+evidence:
+- id: ev:locale
+  kind: source
+  path: src/system/services.py
+  symbol: null
+  command: null
+  observation: Default comparison and cached sort
+  confidence: high
+- id: ev:story
+  kind: source
+  path: src/stories/stories/services/__init__.py
+  symbol: null
+  command: null
+  observation: Target validation, update, event and notification
+  confidence: high
+- id: ev:occ
+  kind: source
+  path: src/base/occ/repositories.py
+  symbol: null
+  command: null
+  observation: Conditional version predicate
+  confidence: high
+risks:
+- id: risk:r1
+  rule: dr-002
+  test: test_imports
+  severity: high
+  title: HTTP dependencies leak into service
+  confidence: high
+  status: tracked
+  evidence_refs:
+  - ev:locale
+  affected_refs:
+  - contract:system-languages-get
+  recommended_action: Exercise test_imports on both revisions
+- id: risk:r2
+  rule: S2
+  test: foreign_status
+  severity: high
+  title: cross-workflow status
+  confidence: high
+  status: tracked
+  evidence_refs:
+  - ev:story
+  affected_refs:
+  - contract:story-transition
+  recommended_action: Exercise foreign_status on both revisions
+- id: risk:r3
+  rule: S3
+  test: foreign_workflow
+  severity: high
+  title: cross-project move
+  confidence: high
+  status: tracked
+  evidence_refs:
+  - ev:story
+  affected_refs:
+  - contract:story-transition
+  recommended_action: Exercise foreign_workflow on both revisions
+- id: risk:r4
+  rule: S5
+  test: stale_title
+  severity: high
+  title: overwriting newer title
+  confidence: high
+  status: tracked
+  evidence_refs:
+  - ev:occ
+  affected_refs:
+  - contract:story-transition
+  recommended_action: Exercise stale_title on both revisions
+- id: risk:r5
+  rule: L4
+  test: test_cache_and_read_failure
+  severity: medium
+  title: partial results after read failure
+  confidence: high
+  status: tracked
+  evidence_refs:
+  - ev:locale
+  affected_refs:
+  - contract:system-languages-get
+  recommended_action: Exercise test_cache_and_read_failure on both revisions
+- id: risk:r6
+  rule: S6
+  test: test_transition_contract
+  severity: high
+  title: notification after rejected update
+  confidence: high
+  status: tracked
+  evidence_refs:
+  - ev:story
+  affected_refs:
+  - contract:story-transition
+  recommended_action: Exercise test_transition_contract on both revisions

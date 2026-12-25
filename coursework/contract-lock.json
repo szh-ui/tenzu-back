@@ -1,0 +1,20 @@
+{
+  "coursework/case-trace.yaml": "e051744a13c5e0974781f43732355b8a4727f7b3f465bce3b6e74fb121d7e126",
+  "coursework/test_architecture.py": "449e78ce27be1b9ce8af2c99f43cd78788271a5e2b74bfde01af8dbd330dca42",
+  "coursework/test_v3_gate.py": "7c718e442b756020f8dbc3461bd50eaa6add64faca8e52d41d2b511c43bcd039",
+  "coursework/v3_gate.py": "d104173e42cc77232b2d171ea069fb652681bd9991a1d117f4ff71a1bb77bc32",
+  "docs/agent/api/architecture.yaml": "fe342b1717fd0837e91923a62a8bc9b30375cf5b0028dfd3d7b6763fdfba3dc0",
+  "docs/agent/api/contracts.yaml": "6263202928449b981ec2d7821a9933581c4fa75cfd2c910fda12339bc688b4e0",
+  "docs/agent/api/data-flow.yaml": "dbbc0e5b9a2c7aabcf07a5f6ab05634b668942eb942ccc96d6106234c2997d62",
+  "docs/agent/api/data-model.yaml": "0955fa952ec0d447ace1d62afa59f77833034e18ca1fd324613c7c0aee959d9f",
+  "docs/agent/api/dependency-rules.yaml": "ba1202b4d0a16589e6e5acf9ff638f1e181f49b4bb1ca223e7aa94c159478296",
+  "docs/agent/api/design-issues.yaml": "166550efd8ac8ba75e5aad39513d6703ce65e280b4ff0ba4a03e8250003df503",
+  "docs/agent/api/invariants.yaml": "12554748be5f01127fe804b2a1632c52875292c443ac522f9767406dd955ecbd",
+  "docs/agent/api/repo-inventory.yaml": "82d47acfd9940a9b5cf86c6b5c3f36853a89ea65229e72d2b3469cd1cbd181d5",
+  "docs/agent/api/risk-register.yaml": "4cbbf7b7ec86ecc46cfd0973a0e104a72c983a60abc900fbee360b7b5ae7abb9",
+  "docs/agent/api/testing-strategy.yaml": "c6c301217a21f6854e836c87b21f22d5353ec9d90a0eae12410026369a485655",
+  "src/tests/stories/stories/test_transaction_contract.py": "8e362e7b3ae4f46ca71618b699f285952f8c7b168a39d4b84b2735fb2ed81271",
+  "src/tests/stories/stories/test_transition_contract.py": "75493772fa3cff166d10584cc52b968ca82fae1160ede05dd351c83e4585dc22",
+  "src/tests/system/test_language_depth.py": "9adf17219f47ace572a1a550dcb6f8d0d1e9f5cb89eb0de5a83f953eac0f1ea2",
+  "src/tests/system/test_languages_contract.py": "b75208b143f340108643c5f4c6493e20d59d03935cc8fe621181874aae957f7d"
+}

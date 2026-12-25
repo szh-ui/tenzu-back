@@ -1,0 +1,18 @@
+observations:
+  - id: risk:story-status-competition
+    source: src/base/occ/repositories.py::update
+    test: test_same_version_in_two_transactions
+    evidence: before-run.log
+    result: Both unprotected status writes succeed and increment the version.
+    decision: Preserve existing client behavior. Review contract before broadening the version predicate.
+  - id: risk:story-notify-after-write
+    source: src/stories/stories/services/__init__.py::update_story
+    test: test_failure_boundary
+    evidence: after-run.log
+    result: An event or notification failure can occur after the row is committed.
+    decision: Review retry and transactional delivery separately.
+  - id: risk:language-mutable-cache
+    source: src/system/services.py::get_available_languages_info
+    evidence: source inspection and existing cache test
+    result: A caller that mutates the returned list can affect subsequent in-process callers.
+    decision: Preserve the cache contract. No production caller mutation identified in the scoped review.

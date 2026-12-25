@@ -1,0 +1,95 @@
+schema_version: '1.0'
+artifact: data_flow
+artifact_id: repo:data-flow
+scope:
+  id: scope:repo
+  kind: repo
+  source: .
+  docs_path: docs/agent/api
+status: partial
+evidence_mode: mixed
+last_validated: '2026-12-18'
+owners:
+  primary: coursework/REFACTOR-SCOPE.md
+  source_of_truth: true
+depends_on:
+  artifacts: []
+  scopes: []
+  contracts: []
+unknowns: []
+evidence:
+- id: ev:locale
+  kind: source
+  path: src/system/services.py
+  symbol: null
+  command: null
+  observation: Default comparison and cached sort
+  confidence: high
+- id: ev:story
+  kind: source
+  path: src/stories/stories/services/__init__.py
+  symbol: null
+  command: null
+  observation: Target validation, update, event and notification
+  confidence: high
+- id: ev:occ
+  kind: source
+  path: src/base/occ/repositories.py
+  symbol: null
+  command: null
+  observation: Conditional version predicate
+  confidence: high
+failure_boundaries:
+  pre_write: no side effects expected
+  post_write: no atomic guarantee inferred for external notifications
+flows:
+- id: flow:system-languages-get
+  trigger: GET
+  inputs:
+  - locale directory
+  steps:
+  - locale_directory
+  - get_locales_cache
+  - service_lru_cache
+  - API_or_Admin
+  outputs:
+  - data
+  error_states:
+  - OSError
+  trust_boundaries:
+  - Ninja validation
+  sensitive_data: []
+  risk_refs:
+  - risk:r1
+  - risk:r5
+- id: flow:story-update
+  trigger: PATCH
+  inputs:
+  - project
+  - ref
+  - version
+  - targets
+  steps:
+  - validator
+  - permission_check
+  - target_resolution
+  - order_calculation
+  - conditional_update
+  - detail_read
+  - event
+  - notification
+  outputs:
+  - story detail
+  error_states:
+  - 400
+  - 403
+  - 422
+  trust_boundaries:
+  - Ninja validation
+  sensitive_data:
+  - story title
+  risk_refs:
+  - risk:r2
+  - risk:r3
+  - risk:r4
+  - risk:r6

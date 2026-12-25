@@ -1,0 +1,75 @@
+schema_version: "1.0"
+artifact: design_issues
+artifact_id: artifact:design-issues
+scope:
+  id: scope:system
+  kind: path
+  source: src/system
+  docs_path: docs/agent/api/design-issues.yaml
+status: partial
+evidence_mode: observed
+last_validated: null
+owners:
+  primary: null
+  source_of_truth: false
+depends_on:
+  artifacts: []
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:services-get_available_languages_info
+  kind: function
+  path: src/system/services.py
+  symbol: get_available_languages_info
+  command: null
+  observation: 'Uses functools.lru_cache; sorts by script_type then name.title(); no explicit error handling for malformed locales'
+  confidence: high
+- id: ev:serializers-LanguageSerializer
+  kind: class
+  path: src/system/serializers.py
+  symbol: LanguageSerializer
+  command: null
+  observation: 'Inherits from BaseSchema; no custom validation or serialization logic beyond field definition'
+  confidence: high
+- id: ev:serializers-get_script_type
+  kind: function
+  path: src/system/serializers.py
+  symbol: get_script_type
+  command: null
+  observation: 'Relies on static i18n_choices.*_LANGS sets; no fallback or dynamic detection'
+  confidence: high
+unknowns:
+- id: unknown:cache-invalidation
+  kind: operability
+  observation: 'No mechanism to invalidate lru_cache when locale configuration changes at runtime'
+  confidence: medium
+- id: unknown:rtl-ltr-detection
+  kind: quality-attribute
+  observation: 'TextDirection determined solely by loc.bidi flag; no heuristic fallback for scripts with mixed directionality'
+  confidence: medium
+- id: unknown:script-type-extensibility
+  kind: quality-attribute
+  observation: 'ScriptType enum is closed; adding new script families requires code change, not config'
+  confidence: medium
+issues:
+- id: issue:cache-invalidation-risk
+  title: LRU Cache Invalidation Risk for Language Metadata
+  description: Cached language list becomes stale if locale configuration changes without process restart
+  category: operability
+  severity: medium
+  status: open
+  evidence: [ev:services-get_available_languages_info]
+- id: issue:script-type-enumeration-limitation
+  title: Script Type Enumeration Is Not Extensible
+  description: ScriptType enum and get_script_type lack support for dynamically registering new script families
+  category: maintainability
+  severity: medium
+  status: open
+  evidence: [ev:serializers-get_script_type]
+- id: issue:bidirectional-text-detection-gaps
+  title: Bidirectional Text Detection Relies Solely on Locale Flag
+  description: TextDirection assignment ignores script-specific heuristics or context-aware detection
+  category: quality-attribute
+  severity: medium
+  status: open
+  evidence: [ev:serializers-LanguageSerializer]

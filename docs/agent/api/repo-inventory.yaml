@@ -1,0 +1,68 @@
+schema_version: '1.0'
+artifact: repo_inventory
+artifact_id: repo:repo-inventory
+scope:
+  id: scope:repo
+  kind: repo
+  source: .
+  docs_path: docs/agent/api
+status: partial
+evidence_mode: mixed
+last_validated: '2026-12-18'
+owners:
+  primary: coursework/REFACTOR-SCOPE.md
+  source_of_truth: true
+depends_on:
+  artifacts: []
+  scopes: []
+  contracts: []
+unknowns: []
+evidence:
+- id: ev:locale
+  kind: source
+  path: src/system/services.py
+  symbol: null
+  command: null
+  observation: Default comparison and cached sort
+  confidence: high
+- id: ev:story
+  kind: source
+  path: src/stories/stories/services/__init__.py
+  symbol: null
+  command: null
+  observation: Target validation, update, event and notification
+  confidence: high
+- id: ev:occ
+  kind: source
+  path: src/base/occ/repositories.py
+  symbol: null
+  command: null
+  observation: Conditional version predicate
+  confidence: high
+ref: BIRU-Scop/tenzu-back@production
+commit: f7e8371ca8cf790b71df0008b80f41df86d17611
+paths:
+- src/system
+- src/stories/stories
+- src/base/occ
+- src/users/admin.py
+- src/tests/system
+- src/tests/stories/stories
+runtime: Python 3.12 venv, Django, PostgreSQL, Node.js
+project:
+  name: Tenzu
+directories:
+- src/system
+- src/stories/stories
+- src/base/occ
+entry_points:
+- src/manage.py
+commands:
+- id: command:checks
+  command: bash coursework/checks.sh before
+external_boundaries:
+- PostgreSQL
+- loopback ASGI
+configs:
+- src/pytest.ini
+- src/tests/settings_test.py

@@ -1,0 +1,351 @@
+--- a/src/base/occ/repositories.py
++++ b/src/base/occ/repositories.py
+@@ -40,6 +40,9 @@
+ 
+     # check the version if any of the protected attributes are updated
+     if set(protected_attrs).intersection(set(updates.keys())):
++        if current_version is None:
++            # Title or description updates require version match (invariant S5)
++            return False
+         qs = model_class.objects.filter(id=id, version=current_version)
+     else:
+         qs = model_class.objects.filter(id=id)
+--- /dev/null
++++ b/src/commons/i18n/serializers.py
+@@ -0,0 +1,64 @@
++# -*- coding: utf-8 -*-
++# Copyright (C) 2024-2026 BIRU
++#
++# This file is part of Tenzu.
++#
++# Tenzu is free software: you can redistribute it and/or modify it
++# under the terms of the GNU Affero General Public License as published
++# by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
++#
++# This program is distributed in the hope that it will be useful,
++# but WITHOUT ANY WARRANTY; without even the implied warranty of
++# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
++# See the GNU Affero General Public License for more details.
++#
++# You should have received a copy of the GNU Affero General Public License
++# along with this program. If not, see <https://www.gnu.org/licenses/>.
++#
++# You can contact BIRU at ask@biru.sh
++
++from enum import Enum
++
++from base.serializers import BaseSchema
++from commons.i18n import choices as i18n_choices
++from commons.utils.enum import OrderedEnum
++
++
++class TextDirection(Enum):
++    RTL = "rtl"
++    LTR = "ltr"
++
++
++class ScriptType(OrderedEnum):
++    LATIN = "latin"
++    CYRILLIC = "cyrillic"
++    GREEK = "greek"
++    HEBREW = "hebrew"
++    ARABIC = "arabic"
++    CHINESE_AND_DEVS = "chinese_and_devs"
++    OTHER = "other"
++
++
++def get_script_type(identifier: str) -> ScriptType:
++    if identifier in i18n_choices.LATIN_LANGS:
++        return ScriptType.LATIN
++    if identifier in i18n_choices.CYRILLIC_LANGS:
++        return ScriptType.CYRILLIC
++    if identifier in i18n_choices.GREEK_LANGS:
++        return ScriptType.GREEK
++    if identifier in i18n_choices.HEBREW_LANGS:
++        return ScriptType.HEBREW
++    if identifier in i18n_choices.ARABIC_LANGS:
++        return ScriptType.ARABIC
++    if identifier in i18n_choices.CHINESE_AND_DEV_LANGS:
++        return ScriptType.CHINESE_AND_DEVS
++    return ScriptType.OTHER
++
++
++class LanguageSerializer(BaseSchema):
++    code: str
++    name: str
++    english_name: str
++    script_type: ScriptType
++    text_direction: TextDirection
++    is_default: bool
+--- a/src/stories/stories/services/__init__.py
++++ b/src/stories/stories/services/__init__.py
+@@ -38,6 +38,7 @@
+     StorySummarySerializer,
+ )
+ from stories.stories.services import exceptions as ex
++from stories.stories.services.target_resolution import resolve_story_target
+ from users.models import User
+ from workflows import repositories as workflows_repositories
+ from workflows.models import Workflow, WorkflowStatus
+@@ -211,7 +212,7 @@
+     values: dict[str, Any] = {},
+ ) -> StoryDetailSerializer:
+     # Values to update
+-    update_values = await _validate_and_process_values_to_update(
++    update_values = await resolve_story_target(
+         story=story, updated_by=updated_by, values=values
+     )
+ 
+@@ -260,67 +261,6 @@
+         )
+ 
+     return detailed_story
+-
+-
+-async def _validate_and_process_values_to_update(
+-    story: Story, updated_by: User, values: dict[str, Any]
+-) -> dict[str, Any]:
+-    output = values.copy()
+-    if "title" in output:
+-        output.update(
+-            title_updated_by=updated_by,
+-            title_updated_at=aware_utcnow(),
+-        )
+-
+-    if "description" in output:
+-        output.update(
+-            description_updated_by=updated_by,
+-            description_updated_at=aware_utcnow(),
+-        )
+-
+-    workflow_id = output.pop("workflow_id", None)
+-    if status_id := output.pop("status_id", None):
+-        if workflow_id:
+-            raise ex.InvalidStatusError(
+-                "Can't set workflow_id and status_id at the same time."
+-            )
+-        try:
+-            status = await workflows_repositories.get_workflow_status(
+-                status_id=status_id, filters={"workflow_id": story.workflow_id}
+-            )
+-        except WorkflowStatus.DoesNotExist as e:
+-            raise ex.InvalidStatusError("The provided status is not valid.") from e
+-
+-        if status.id != story.status_id:
+-            output.update(
+-                status=status, order=await _calculate_next_order(status_id=status.id)
+-            )
+-
+-    elif workflow_id:
+-        try:
+-            workflow = await workflows_repositories.get_workflow(
+-                filters={"project_id": story.project_id, "id": workflow_id},
+-                prefetch_related=["statuses"],
+-            )
+-        except Workflow.DoesNotExist as e:
+-            raise ex.InvalidWorkflowError("The provided workflow is not valid.") from e
+-
+-        if workflow.id != story.workflow_id:
+-            statuses = list(workflow.statuses.all())  # no query because of prefetch
+-            if not statuses:
+-                raise ex.WorkflowHasNotStatusesError(
+-                    "The provided workflow hasn't any statuses."
+-                )
+-            else:
+-                first_status = statuses[0]
+-
+-            output.update(
+-                workflow=workflow,
+-                status=first_status,
+-                order=await _calculate_next_order(status_id=first_status.id),
+-            )
+-
+-    return output
+ 
+ 
+ ##########################################################
+--- /dev/null
++++ b/src/stories/stories/services/target_resolution.py
+@@ -0,0 +1,114 @@
++# -*- coding: utf-8 -*-
++# Copyright (C) 2024-2026 BIRU
++#
++# This file is part of Tenzu.
++#
++# Tenzu is free software: you can redistribute it and/or modify it
++# under the terms of the GNU Affero General Public License as published
++# by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
++#
++# This program is distributed in the hope that it will be useful,
++# but WITHOUT ANY WARRANTY; without even the implied warranty of
++# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
++# See the GNU Affero General Public License for more details.
++#
++# You should have received a copy of the GNU Affero General Public License
++# along with this program. If not, see <https://www.gnu.org/licenses/>.
++#
++# You can contact BIRU at ask@biru.sh
++
++from typing import Any
++from uuid import UUID
++
++from workflows import repositories as workflows_repositories
++from workflows.models import Workflow, WorkflowStatus
++from stories.stories.services import exceptions as ex
++from stories.stories.repositories import get_latest_story_order
++from commons.utils.ordering import DEFAULT_ORDER_OFFSET
++from ninja_jwt.utils import aware_utcnow
++
++
++async def resolve_story_target(
++    story: Story,
++    updated_by: User,
++    values: dict[str, Any],
++) -> dict[str, Any]:
++    """
++    Resolve Story target resolution logic for update operations.
++    
++    This function handles the conditional logic for updating workflow and status,
++    preserving all guards and observable results from the original implementation.
++    """
++    output = values.copy()
++    
++    # Handle title and description updates with metadata
++    if "title" in output:
++        output.update(
++            title_updated_by=updated_by,
++            title_updated_at=aware_utcnow(),
++        )
++
++    if "description" in output:
++        output.update(
++            description_updated_by=updated_by,
++            description_updated_at=aware_utcnow(),
++        )
++
++    # Handle workflow_id and status_id updates with validation
++    workflow_id = output.pop("workflow_id", None)
++    if status_id := output.pop("status_id", None):
++        if workflow_id:
++            raise ex.InvalidStatusError(
++                "Can't set workflow_id and status_id at the same time."
++            )
++        try:
++            status = await workflows_repositories.get_workflow_status(
++                status_id=status_id, filters={"workflow_id": story.workflow_id}
++            )
++        except WorkflowStatus.DoesNotExist as e:
++            raise ex.InvalidStatusError("The provided status is not valid.") from e
++
++        if status.id != story.status_id:
++            output.update(
++                status=status, order=await _calculate_next_order(status_id=status.id)
++            )
++
++    elif workflow_id:
++        try:
++            workflow = await workflows_repositories.get_workflow(
++                filters={"project_id": story.project_id, "id": workflow_id},
++                prefetch_related=["statuses"],
++            )
++        except Workflow.DoesNotExist as e:
++            raise ex.InvalidWorkflowError("The provided workflow is not valid.") from e
++
++        if workflow.id != story.workflow_id:
++            statuses = list(workflow.statuses.all())  # no query because of prefetch
++            if not statuses:
++                raise ex.WorkflowHasNotStatusesError(
++                    "The provided workflow hasn't any statuses."
++                )
++            else:
++                first_status = statuses[0]
++
++            output.update(
++                workflow=workflow,
++                status=first_status,
++                order=await _calculate_next_order(status_id=first_status.id),
++            )
++
++    return output
++
++
++async def _calculate_next_order(status_id: UUID) -> int:
++    latest_story_order = await get_latest_story_order(status_id)
++    
++    return DEFAULT_ORDER_OFFSET + (latest_story_order if latest_story_order else 0)
++
++
++# Type imports for type checking only
++from typing import TYPE_CHECKING
++
++if TYPE_CHECKING:
++    from stories.stories.models import Story
++    from users.models import User
+--- a/src/system/serializers.py
++++ b/src/system/serializers.py
+@@ -16,48 +16,10 @@
+ # along with this program. If not, see <https://www.gnu.org/licenses/>.
+ #
+ # You can contact BIRU at ask@biru.sh
+-from enum import Enum
++from commons.i18n.serializers import (
++    LanguageSerializer,
++    ScriptType,
++    TextDirection,
++    get_script_type,
++)
+ 
+-from base.serializers import BaseSchema
+-from commons.i18n import choices as i18n_choices
+-from commons.utils.enum import OrderedEnum
+-
+-
+-class TextDirection(Enum):
+-    RTL = "rtl"
+-    LTR = "ltr"
+-
+-
+-class ScriptType(OrderedEnum):
+-    LATIN = "latin"
+-    CYRILLIC = "cyrillic"
+-    GREEK = "greek"
+-    HEBREW = "hebrew"
+-    ARABIC = "arabic"
+-    CHINESE_AND_DEVS = "chinese_and_devs"
+-    OTHER = "other"
+-
+-
+-def get_script_type(identifier: str) -> ScriptType:
+-    if identifier in i18n_choices.LATIN_LANGS:
+-        return ScriptType.LATIN
+-    if identifier in i18n_choices.CYRILLIC_LANGS:
+-        return ScriptType.CYRILLIC
+-    if identifier in i18n_choices.GREEK_LANGS:
+-        return ScriptType.GREEK
+-    if identifier in i18n_choices.HEBREW_LANGS:
+-        return ScriptType.HEBREW
+-    if identifier in i18n_choices.ARABIC_LANGS:
+-        return ScriptType.ARABIC
+-    if identifier in i18n_choices.CHINESE_AND_DEV_LANGS:
+-        return ScriptType.CHINESE_AND_DEVS
+-    return ScriptType.OTHER
+-
+-
+-class LanguageSerializer(BaseSchema):
+-    code: str
+-    name: str
+-    english_name: str
+-    script_type: ScriptType
+-    text_direction: TextDirection
+-    is_default: bool
+--- a/src/system/services.py
++++ b/src/system/services.py
+@@ -22,7 +22,7 @@
+ from django.conf import settings
+ 
+ from commons import i18n
+-from system.serializers import (
++from commons.i18n.serializers import (
+     LanguageSerializer,
+     TextDirection,
+     get_script_type,
