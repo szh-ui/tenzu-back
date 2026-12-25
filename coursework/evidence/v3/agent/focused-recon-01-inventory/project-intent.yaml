@@ -1,0 +1,119 @@
+schema_version: "1.0"
+artifact: project_intent
+artifact_id: intent:tenzu-backend
+scope:
+  id: scope:repo:tenzu-backend
+  kind: repo
+  source: https://github.com/BIRU-Scop/tenzu-backend
+  docs_path: docs/agent/api
+status: partial
+evidence_mode: observed
+last_validated: null
+owners:
+  primary: Tenzu Core Team
+  source_of_truth: true
+depends_on:
+  artifacts: ["repo:tenzu-backend"]
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:readme:mission
+  kind: readme
+  path: README.md
+  symbol: null
+  command: null
+  observation: >-
+    Mission is to help all actors in a project team (Techs, Product, Designers, Leaders) share knowledge and make informed decisions.
+  confidence: high
+- id: ev:readme:features
+  kind: readme
+  path: README.md
+  symbol: null
+  command: null
+  observation: >-
+    Features include Project spaces, KANBAN boards, Dark theme, Multi-language, Live collaborative editing, and upcoming Scrum & issue tracking.
+  confidence: high
+unknowns:
+- id: ev:unknown:target-users-detail
+  kind: target-users-detail
+  path: README.md
+  symbol: null
+  command: null
+  observation: >-
+    README names user roles (Techs, Product, Designers, Leaders) but gives no detail on personas, usage frequency, or pain points.
+  confidence: low
+- id: ev:unknown:primary-journeys
+  kind: primary-journeys
+  path: README.md
+  symbol: null
+  command: null
+  observation: >-
+    No explicit description of core user journeys (e.g., "As a Product Manager, I create a new project space and invite team members") exists in the repo.
+  confidence: low
+intent:
+  product_goal: >-
+    Enable cross-functional project teams to collaborate effectively on digital projects through shared knowledge, real-time coordination, and visual workflow management.
+  target_users:
+  - Techs (developers, DevOps)
+  - Product Managers
+  - Designers
+  - Project Leaders / Stakeholders
+  primary_journeys:
+  - Create and organize project spaces by workspace
+  - Manage work using customizable KANBAN boards with custom statuses
+  - Collaborate in real time on tickets and tasks
+  - Switch between light/dark themes and languages
+  must_have_features:
+  - Project spaces organized by workspace
+  - Unlimited KANBAN boards with custom statuses
+  - Real-time collaborative editing of tickets
+  - Dark theme and multi-language support
+  non_goals:
+  - Monolithic application (frontend/backend are separate repos)
+  - Built-in video conferencing or chat (focus is on async task/workflow coordination)
+  - Desktop or mobile native apps (web-first)
+  constraints:
+  - Must integrate with tenzu-front frontend via HTTP API
+  - Must be open-source and licensed under MIT
+  - Must be deployable on standard Python/Django infrastructure
+  assumptions:
+  - Users have basic familiarity with agile workflows (KANBAN, Scrum)
+  - Teams prefer asynchronous collaboration over synchronous tools for task tracking
+  - Backend performance is acceptable if UI remains responsive under typical load
+  open_questions:
+  - What are the exact SLA expectations for API latency and uptime?
+  - How will authentication and authorization be shared between frontend and backend?
+  - What is the data retention and export policy for user-owned project data?
+  quality_attributes:
+  - name: Availability
+    priority: high
+    scenario: >-
+      System must remain available during business hours for distributed global teams.
+    target: "99.5% uptime monthly"
+    tradeoff_notes: May require redundancy, health checks, and automated failover.
+  - name: Maintainability
+    priority: high
+    scenario: >-
+      New contributors must understand codebase and safely extend functionality.
+    target: >-
+      Clear documentation, consistent patterns, and comprehensive test coverage.
+    tradeoff_notes: May increase initial development time.
+  - name: Security
+    priority: high
+    scenario: >-
+      User data and project information must be protected against unauthorized access.
+    target: >-
+      OWASP Top 10 compliance, regular SAST/DAST scans, and prompt CVE patching.
+    tradeoff_notes: May constrain use of third-party libraries or rapid feature delivery.
+  operating_constraints:
+  - Must run on Python 3.6+
+  - Must be compatible with Django 4.x and Django Ninja
+  - Must support PostgreSQL and SQLite for development
+  success_metrics:
+  - % of active users who complete onboarding flow successfully
+  - Median time from ticket creation to first comment
+  - API error rate < 0.1%
+  risk_areas:
+  - Integration fragility with tenzu-front due to lack of versioned API contracts
+  - Scalability bottlenecks in real-time collaboration layer under high concurrency
+  - Legal/compliance risks around data residency and GDPR/CCPA handling

@@ -1,0 +1,80 @@
+schema_version: "1.0"
+artifact: validation_baseline
+artifact_id: baseline:tenzu-backend
+scope:
+  id: scope:repo:tenzu-backend
+  kind: repo
+  source: https://github.com/BIRU-Scop/tenzu-backend
+  docs_path: docs/agent/api
+status: partial
+evidence_mode: observed
+last_validated: null
+owners:
+  primary: Tenzu Core Team
+  source_of_truth: true
+depends_on:
+  artifacts: ["repo:tenzu-backend"]
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:readme:validation-readiness
+  kind: readme
+  path: README.md
+  symbol: null
+  command: null
+  observation: >-
+    README states "This project is ready for production" but provides no explicit validation criteria, success metrics, or quality gates.
+  confidence: medium
+- id: ev:pytest:config
+  kind: config
+  path: src/pytest.ini
+  symbol: null
+  command: null
+  observation: >-
+    pytest.ini defines test execution settings but lacks coverage thresholds, linting, security scanning, or performance validation steps.
+  confidence: high
+unknowns:
+- id: ev:unknown:validation-criteria
+  kind: validation-criteria
+  path: README.md
+  symbol: null
+  command: null
+  observation: >-
+    No documented validation criteria (e.g., code coverage %, SAST pass rate, uptime SLA, latency P95) exist in the repo.
+  confidence: low
+commands:
+- id: command:pytest
+  description: Run all configured tests.
+  invocation: "cd src && pytest"
+  required: true
+  blocking: false
+- id: command:django-migrate
+  description: Apply database migrations before testing or deployment.
+  invocation: "cd src && python manage.py migrate"
+  required: true
+  blocking: true
+- id: command:django-check
+  description: Run Django system check for common errors.
+  invocation: "cd src && python manage.py check --deploy"
+  required: false
+  blocking: false
+blockers:
+- id: blocker:missing-migrations
+  title: Unapplied database migrations detected
+  description: >-
+    Django migrations must be applied before service startup or test execution; unapplied migrations will cause runtime failures.
+  severity: critical
+  evidence_ref: ev:pytest:config
+  remediation: "Run `cd src && python manage.py migrate`"
+- id: blocker:missing-frontend-integration-test
+  title: No integration tests with tenzu-front
+  description: >-
+    README states frontend/backend co-deployment is required, yet no tests verify API contract compliance or end-to-end flows.
+  severity: high
+  evidence_ref: ev:readme:project-description
+  remediation: >-
+    Add integration test suite using tenzu-front's public API surface or mock frontend requests.
+recommended_order:
+- command:django-migrate
+- command:pytest
+- command:django-check

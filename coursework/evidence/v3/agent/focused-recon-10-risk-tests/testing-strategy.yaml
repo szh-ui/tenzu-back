@@ -1,0 +1,100 @@
+schema_version: "1.0"
+artifact: testing_strategy
+artifact_id: repo:testing_strategy
+scope:
+  id: scope:repo
+  kind: repo
+  source: null
+  docs_path: docs/agent/api/testing-strategy.yaml
+status: current
+evidence_mode: observed
+last_validated: null
+owners:
+  primary: null
+  source_of_truth: false
+depends_on:
+  artifacts: []
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:test-api-structure
+  kind: test_structure
+  path: src/tests/stories/stories/test_api.py
+  symbol: null
+  command: null
+  observation: >-
+    Test file contains multiple async test functions covering POST
+    /workflows/<id>/stories with varied permission and input validation cases.
+    Structure follows pytest conventions with fixtures, parameterized assertions,
+    and status-code-based expectations.
+  confidence: high
+- id: ev:pytest-config
+  kind: test_config
+  path: src/pytest.ini
+  symbol: null
+  command: null
+  observation: >-
+    pytest config enables verbose output, database reuse, Django DB setup,
+    and excludes integration and unit test directories; focuses on end-to-end
+    story workflow tests.
+  confidence: high
+unknowns: []
+test_structure:
+- name: api_end_to_end
+  description: >-
+    End-to-end API tests for story creation workflows using real async client,
+    fixtures, and database state.
+  coverage: 100%
+  layers: [api, integration]
+  files: [src/tests/stories/stories/test_api.py]
+quality_attribute_coverage:
+- attribute: correctness
+  coverage: high
+  evidence: >-
+    Tests validate HTTP status codes (200, 400, 403), response data shape,
+    and business logic (e.g., ownership checks, permission enforcement).
+- attribute: reliability
+  coverage: medium
+  evidence: >-
+    Covers failure modes like invalid b64id and missing refs, but no explicit
+    retry or timeout resilience tests.
+- attribute: security
+  coverage: medium
+  evidence: >-
+    Validates authorization (403) and input validation (400), but no dedicated
+    auth token, CSRF, or injection attack surface tests.
+coverage_gaps:
+- gap: operability
+  description: >-
+    No tests for service startup, health checks, logging, metrics, or graceful
+    degradation under load or partial failure.
+- gap: performance
+  description: >-
+    No latency, throughput, or concurrency benchmarks or assertions.
+- gap: observability
+  description: >-
+    No validation of structured logs, trace propagation, or metric emission.
+risk_to_test_priorities:
+- risk: unauthorized_story_creation
+  priority: high
+  mitigation: >-
+    Test verifies 403 when workspace owner attempts story creation without
+    project ownership.
+- risk: invalid_workflow_status_assignment
+  priority: high
+  mitigation: >-
+    Test verifies 400 when invalid statusId is provided.
+- risk: missing_permission_enforcement
+  priority: medium
+  mitigation: >-
+    Test verifies 403 when user lacks CREATE_STORY permission.
+known_blockers: []
+operability_checks:
+- name: service_health_check
+  description: >-
+    Validate /health endpoint returns 200 and includes uptime, DB connectivity,
+    and cache status.
+- name: log_format_validation
+  description: >-
+    Confirm all logs emitted during story creation are JSON-formatted with
+    required fields (timestamp, level, service, trace_id).

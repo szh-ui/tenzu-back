@@ -1,0 +1,335 @@
+[
+  {
+    "tool": "read",
+    "path": "skills/structured-doc-validate/SKILL.md",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 9971,
+    "digest": "8e91e6230a951bee0c7e3f99d5c4e5d2c0b909769bf88436052db762dcd71c5b"
+  },
+  {
+    "tool": "ls",
+    "path": ".",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 332,
+    "digest": "6fa091a8540653c3e8664187952a74cca1f02fe2975b28bb759f6541fd29bbd1"
+  },
+  {
+    "tool": "read",
+    "path": "docs/agent/api",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 46,
+    "digest": "9cf2c24363f1f79a6be61d95f512cb292f8f3805e2514946727684ba23d7b6c4"
+  },
+  {
+    "tool": "ls",
+    "path": ".",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 332,
+    "digest": "6fa091a8540653c3e8664187952a74cca1f02fe2975b28bb759f6541fd29bbd1"
+  },
+  {
+    "tool": "ls",
+    "path": ".git",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 46,
+    "digest": "d5000dd28b30be2de8b8c52f4b3d148004366649017a75e5635a67eb5e7bfe6d"
+  },
+  {
+    "tool": "read",
+    "path": "<workspace-or-tool-directory>",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 4080,
+    "digest": "fbc7abec7d0829ac8bc4b217e950794e1ba4d8d1b3e0850f970da318ad72e863"
+  },
+  {
+    "tool": "ls",
+    "path": "docs",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 6,
+    "digest": "ca1cb08b5d6abf30471782457d393a5e926805f77cf5c482fcb4e6447e2bff3f"
+  },
+  {
+    "tool": "ls",
+    "path": "docs/agent",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 4,
+    "digest": "0cb82c334d9e9e59fa00db41b51ed3ce2a88dad2e2c69e7216576746fa6b77c1"
+  },
+  {
+    "tool": "ls",
+    "path": "docs/agent/api",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 146,
+    "digest": "45467c0ebf73c8f6c11931cc657b692c59902e21ddc2cfdbb9037258a7ddccd7"
+  },
+  {
+    "tool": "ls",
+    "path": "docs/_shared",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 54,
+    "digest": "0e6a72856e0d64c7ad014b1fabe0cac09cb8006cc481b6a4bee33e0c05f2584f"
+  },
+  {
+    "tool": "find",
+    "path": ".",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 47,
+    "digest": "43a9aee004abfbf313da0797db17c3db52281974b46a0f985bba667965b611dc"
+  },
+  {
+    "tool": "find",
+    "path": ".",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 47,
+    "digest": "43a9aee004abfbf313da0797db17c3db52281974b46a0f985bba667965b611dc"
+  },
+  {
+    "tool": "ls",
+    "path": ".",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 332,
+    "digest": "6fa091a8540653c3e8664187952a74cca1f02fe2975b28bb759f6541fd29bbd1"
+  },
+  {
+    "tool": "ls",
+    "path": "_shared",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 49,
+    "digest": "cbecf878b3af1ddca7f14225488ccf1824c266627a4ddb18cbbaa3e28e9d2d0c"
+  },
+  {
+    "tool": "ls",
+    "path": "<workspace-or-tool-directory>",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 82,
+    "digest": "5f82b3fa06e98ba7d546156648e7f1027db10ab4b2df899d7dedc466ce15b799"
+  },
+  {
+    "tool": "ls",
+    "path": "<workspace-or-tool-directory>",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 55,
+    "digest": "254fccb1e9a876d40e8648252b4e9bb9dec5e90e0f67fa4bae89888d4cd93c2d"
+  },
+  {
+    "tool": "ls",
+    "path": "<workspace-or-tool-directory>",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 6,
+    "digest": "975092bf2e1970dead5e45e1bf66f0058d9b1cde8a6e597f1a140bbefe2b6db9"
+  },
+  {
+    "tool": "ls",
+    "path": "<workspace-or-tool-directory>",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 58,
+    "digest": "3c84c86c2f8159fd4a0da85717a22c9b27edf09b8cc66301d0e73826233dbdd2"
+  },
+  {
+    "tool": "ls",
+    "path": "<workspace-or-tool-directory>",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1014,
+    "digest": "6f795e07a728511b69e742590ca87865d7e476bc02fa442c9f473179c5e98fce"
+  },
+  {
+    "tool": "find",
+    "path": "<workspace-or-tool-directory>",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 47,
+    "digest": "43a9aee004abfbf313da0797db17c3db52281974b46a0f985bba667965b611dc"
+  },
+  {
+    "tool": "ls",
+    "path": "<workspace-or-tool-directory>",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 92,
+    "digest": "ad3c3b399255af7c1af58fde445deef3a62738b461a7251ad860e05861c6fb00"
+  },
+  {
+    "tool": "ls",
+    "path": "<workspace-or-tool-directory>",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 62,
+    "digest": "6682093f6dad232e29a2b9c28a43bb3bfd57fbaf871eacaaddabe53b86252c2f"
+  },
+  {
+    "tool": "ls",
+    "path": "<workspace-or-tool-directory>",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 716,
+    "digest": "987a79378c4a027bdd5500d654ffb627ef9082aa235f73587dd5c40efccecb0c"
+  },
+  {
+    "tool": "ls",
+    "path": "<workspace-or-tool-directory>",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 56,
+    "digest": "aa1f92088b5194d91f118f3de52ed11caa55325e62d0da6e4d707f4fb5a10418"
+  },
+  {
+    "tool": "ls",
+    "path": "<workspace-or-tool-directory>",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1317,
+    "digest": "ac4ecb0f2f9721d177c0a327f4ab82b98540ed5443ef941b8fa425e8272b0d13"
+  },
+  {
+    "tool": "find",
+    "path": "<workspace-or-tool-directory>",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 47,
+    "digest": "43a9aee004abfbf313da0797db17c3db52281974b46a0f985bba667965b611dc"
+  },
+  {
+    "tool": "ls",
+    "path": "<workspace-or-tool-directory>",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 62,
+    "digest": "6682093f6dad232e29a2b9c28a43bb3bfd57fbaf871eacaaddabe53b86252c2f"
+  },
+  {
+    "tool": "read",
+    "path": "<workspace-or-tool-directory>",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1392,
+    "digest": "48dee9d94ebcba379c5367e327b8e36c2f4bcdb7ae70211a94fb21942a7f48b4"
+  },
+  {
+    "tool": "read",
+    "path": "docs/agent/api/repo-inventory.yaml",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1453,
+    "digest": "82d47acfd9940a9b5cf86c6b5c3f36853a89ea65229e72d2b3469cd1cbd181d5"
+  },
+  {
+    "tool": "read",
+    "path": "docs/agent/api/architecture.yaml",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 2156,
+    "digest": "fe342b1717fd0837e91923a62a8bc9b30375cf5b0028dfd3d7b6763fdfba3dc0"
+  },
+  {
+    "tool": "read",
+    "path": "docs/agent/api/contracts.yaml",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1995,
+    "digest": "6263202928449b981ec2d7821a9933581c4fa75cfd2c910fda12339bc688b4e0"
+  },
+  {
+    "tool": "read",
+    "path": "docs/agent/api/invariants.yaml",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 2491,
+    "digest": "12554748be5f01127fe804b2a1632c52875292c443ac522f9767406dd955ecbd"
+  },
+  {
+    "tool": "read",
+    "path": "docs/agent/api/data-flow.yaml",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1785,
+    "digest": "dbbc0e5b9a2c7aabcf07a5f6ab05634b668942eb942ccc96d6106234c2997d62"
+  },
+  {
+    "tool": "read",
+    "path": "docs/agent/api/risk-register.yaml",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 2633,
+    "digest": "4cbbf7b7ec86ecc46cfd0973a0e104a72c983a60abc900fbee360b7b5ae7abb9"
+  },
+  {
+    "tool": "read",
+    "path": "docs/agent/api/dependency-rules.yaml",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1479,
+    "digest": "ba1202b4d0a16589e6e5acf9ff638f1e181f49b4bb1ca223e7aa94c159478296"
+  },
+  {
+    "tool": "read",
+    "path": "docs/agent/api/testing-strategy.yaml",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1472,
+    "digest": "c6c301217a21f6854e836c87b21f22d5353ec9d90a0eae12410026369a485655"
+  },
+  {
+    "tool": "write",
+    "path": "validation-report.yaml",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 44,
+    "digest": "cb254c7ca101eeac6700882bd598a39341db2ded9930dc2111c257431ac71cf6"
+  }
+]

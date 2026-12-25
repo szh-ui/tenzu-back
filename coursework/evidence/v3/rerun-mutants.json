@@ -1,0 +1,79 @@
+[
+  {
+    "id": "M01",
+    "rule": "L1",
+    "test": "tests/system/test_languages_contract.py::test_list_languages_full_payload",
+    "outcome": "detected",
+    "reason": "AssertionError: assert {'data': [{'i...guage', ...}]} == {'data': [{'c...other', ...}]}"
+  },
+  {
+    "id": "M02",
+    "rule": "L2",
+    "test": "tests/system/test_languages_contract.py::test_list_languages_full_payload",
+    "outcome": "detected",
+    "reason": "AssertionError: assert {'data': [{'c...other', ...}]} == {'data': [{'c...other', ...}]}"
+  },
+  {
+    "id": "M03",
+    "rule": "L3",
+    "test": "tests/system/test_languages_contract.py::test_list_languages_full_payload",
+    "outcome": "detected",
+    "reason": "AssertionError: assert {'data': [{'c...other', ...}]} == {'data': [{'c...other', ...}]}"
+  },
+  {
+    "id": "M04",
+    "rule": "L5",
+    "test": "tests/system/test_languages_contract.py::test_list_languages_full_payload",
+    "outcome": "detected",
+    "reason": "AssertionError: assert {'data': [{'c...other', ...}]} == {'data': [{'c...other', ...}]}"
+  },
+  {
+    "id": "M05",
+    "rule": "L4",
+    "test": "tests/system/test_language_depth.py::test_cache_and_read_failure",
+    "outcome": "detected",
+    "reason": "AssertionError: assert ['en-us', 'fr-fr'] == ['en-us']"
+  },
+  {
+    "id": "M06",
+    "rule": "dr-002",
+    "test": "coursework/test_architecture.py::test_imports[dr-002]",
+    "outcome": "detected",
+    "reason": "AssertionError: ['system.serializers']"
+  },
+  {
+    "id": "M07",
+    "rule": "S2",
+    "test": "tests/stories/stories/test_transition_contract.py::test_transition_contract[foreign_status-400]",
+    "outcome": "detected",
+    "reason": "AssertionError: unexpected successful Story update"
+  },
+  {
+    "id": "M08",
+    "rule": "S3",
+    "test": "tests/stories/stories/test_transition_contract.py::test_transition_contract[foreign_workflow-400]",
+    "outcome": "detected",
+    "reason": "AssertionError: unexpected successful Story update"
+  },
+  {
+    "id": "M09",
+    "rule": "S5",
+    "test": "tests/stories/stories/test_transition_contract.py::test_transition_contract[stale_title-400]",
+    "outcome": "detected",
+    "reason": "AssertionError: unexpected successful Story update"
+  },
+  {
+    "id": "M10",
+    "rule": "S6",
+    "test": "tests/stories/stories/test_transition_contract.py::test_transition_contract[move-200]",
+    "outcome": "detected",
+    "reason": "AssertionError: assert 0 == 1"
+  },
+  {
+    "id": "M11",
+    "rule": "S5",
+    "test": "tests/stories/stories/test_transition_contract.py::test_transition_contract[stale_status-200]",
+    "outcome": "detected",
+    "reason": "AssertionError: {'error': {'code': 'bad-request', 'detail': 'updating-story-with-wrong-version-error', 'msg': 'Updating a story with the wrong version.'}}"
+  }
+]

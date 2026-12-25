@@ -1,0 +1,113 @@
+schema_version: "1.0"
+artifact: architecture
+artifact_id: artifact:architecture
+depends_on:
+  artifacts: []
+  scopes: []
+  contracts: []
+scope:
+  id: scope:repo
+  kind: repo
+  source: null
+  docs_path: docs/agent/api/architecture.yaml
+evidence_mode: observed
+status: current
+last_validated: null
+owners:
+  primary: null
+  source_of_truth: false
+evidence:
+- id: ev:system-services-py
+  kind: file
+  path: src/system/services.py
+  symbol: get_available_languages_info
+  command: read
+  observation: 'Service function for retrieving and sorting available languages by script type (Latin, Cyrillic, etc.) and name; uses caching via @lru_cache.'
+  confidence: high
+- id: ev:users-admin-py
+  kind: file
+  path: src/users/admin.py
+  symbol: UserAdmin.get_form
+  command: read
+  observation: 'Django admin customization that dynamically populates the `lang` field dropdown using `get_available_languages_info()` from system.services.'
+  confidence: high
+- id: ev:stories-api-init-py
+  kind: file
+  path: src/stories/stories/api/__init__.py
+  symbol: stories_router
+  command: read
+  observation: 'Ninja API router defining CRUD endpoints for stories with permission checks, pagination, versioning, and async service calls; demonstrates layered architecture with services, serializers, validators, permissions.'
+  confidence: high
+unknowns:
+- 'Specific database layer details (e.g., ORM usage patterns, migrations) not observed in these files.'
+- 'Deployment topology (e.g., container orchestration, reverse proxy config) is not present in the examined code.'
+- 'Detailed observability instrumentation (e.g., specific logging levels, metric exporters) is not visible in these files.'
+- 'Security hardening details beyond Django defaults (e.g., CSP headers, rate limiting) are not observed.'
+architecture:
+  style: "Layered (Presentation/API, Business Logic/Services, Data Access)"
+  style_rationale: "The code exhibits clear separation: Ninja routers handle HTTP concerns, services encapsulate domain logic and async DB operations, and models/serializers handle data representation. This enables testability, maintainability, and independent evolution of layers."
+  alternatives_considered:
+  - "Domain-Driven Design (DDD) aggregates": "Not evident; domain logic appears more service-oriented than aggregate-root based."
+  - "Event-Driven Architecture": "No event publishing/consumption patterns observed in these files."
+  boundaries:
+  - "API Boundary: HTTP request/response handled by Ninja router."
+  - "Service Boundary: Async business logic and DB interaction in `services.py`."
+  - "Data Boundary: Django ORM models and querysets abstract persistence."
+  reliability_expectations:
+    availability_target: null
+    degradation_strategy: null
+    recovery_strategy: null
+    backup_or_failover: null
+  observability_expectations:
+    logs: null
+    metrics: null
+    traces: null
+    alerts: null
+  security_assumptions:
+  - "Authentication and authorization are delegated to Django's built-in systems and custom permission classes."
+  - "Input validation is performed via Ninja validators and Django forms."
+  deployment_shape: null
+  operating_model: null
+components:
+- id: component:api-router
+  name: API Router
+  description: "Ninja-based HTTP endpoint handler for stories and other resources."
+  technology: "Django + Ninja"
+- id: component:service-layer
+  name: Service Layer
+  description: "Async Python functions containing core business logic and data access (e.g., `get_available_languages_info`, `create_story`)."
+  technology: "Python, Django ORM, async/await"
+- id: component:admin-interface
+  name: Django Admin Interface
+  description: "Customized Django admin for user management, integrating service-layer data."
+  technology: "Django Admin"
+- id: component:data-model
+  name: Data Model
+  description: "Django ORM models defining the persistent domain entities."
+  technology: "Django ORM"
+dependency_direction:
+  api-router: [service-layer]
+  service-layer: [data-model]
+  admin-interface: [service-layer, data-model]
+execution_flows:
+- id: flow:create-story
+  name: Create Story Flow
+  description: "HTTP POST -> Ninja router -> permission check -> service call -> DB write -> response."
+  steps:
+  - "Client sends POST to /workflows/{id}/stories"
+  - "Router validates input with `CreateStoryValidator`"
+  - "`check_permissions` verifies user has CREATE permission on workflow"
+  - "`stories_services.create_story` executes async DB operation"
+  - "Router returns serialized `StoryDetailSerializer`"
+- id: flow:get-languages
+  name: Get Available Languages Flow
+  description: "Admin form initialization -> cached service call -> dynamic choice population."
+  steps:
+  - "Django admin `UserAdmin.get_form` is invoked"
+  - "`get_available_languages_info()` is called (cached)"
+  - "Result is used to populate `lang` field choices"
+side_effect_boundaries:
+- "Database writes occur only within service-layer functions."
+- "External API calls (if any) are not visible in these files but would be encapsulated in services."
+notes: null
+replacement_ref: null

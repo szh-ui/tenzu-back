@@ -1,0 +1,47 @@
+schema_version: "1.0"
+artifact: risk_register
+artifact_id: repo:risk-register
+scope:
+  id: scope:repo
+  kind: repo
+  source: null
+  docs_path: docs/agent/api/risk-register.yaml
+status: current
+evidence_mode: observed
+last_validated: null
+owners:
+  primary: null
+  source_of_truth: false
+depends_on:
+  artifacts: []
+  scopes: []
+  contracts: []
+evidence:
+- id: ev:update-story-no-version-check
+  kind: code
+  path: src/stories/stories/services/__init__.py
+  symbol: update_story
+  command: null
+  observation: 'update_story calls stories_repositories.update_story without checking if the updated values include protected attributes, unlike the generic update() function which conditionally checks version when protected_attrs intersect updates.keys(). This may allow unsafe concurrent updates to protected fields.'
+  confidence: high
+- id: ev:generic-update-has-version-check
+  kind: code
+  path: src/base/occ/repositories.py
+  symbol: update
+  command: null
+  observation: 'The generic update() function in repositories.py correctly checks current_version only when protected_attrs intersect the update keys, ensuring safe optimistic concurrency control for protected fields.'
+  confidence: high
+unknowns: []
+risks:
+- id: risk:story-update-missing-protected-attr-version-check
+  title: Story update bypasses version check for protected attributes
+  severity: high
+  confidence: high
+  status: open
+  evidence_refs:
+  - ev:update-story-no-version-check
+  - ev:generic-update-has-version-check
+  affected_refs:
+  - src/stories/stories/services/__init__.py#update_story
+  - src/base/occ/repositories.py#update
+  recommended_action: 'Backport the protected attribute version-check logic from base/occ/repositories.py::update into stories_repositories.update_story to prevent race conditions and data corruption when updating protected story fields.'

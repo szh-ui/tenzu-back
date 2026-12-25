@@ -1,0 +1,3197 @@
+[
+  {
+    "tool": "read",
+    "path": "skills/codebase-recon/SKILL.md",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 14545,
+    "digest": "cde9c94202263228ac9e51e1879eaf40a54657d0c2110ef64b68632179f4e22d"
+  },
+  {
+    "tool": "read",
+    "path": "skills/codebase-recon/_shared/references/artifact-api.md",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 170,
+    "digest": "591146d3b29bda084de8368766ad2605efd0fdaee17e8448b3f49c6f0d35d2a4"
+  },
+  {
+    "tool": "read",
+    "path": "skills/codebase-recon/_shared/references/schemas/common.schema.json",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 181,
+    "digest": "13ec5af3f58c72dc1f61a56ff2f0ee7dc478a09827d53acab0102e78c43a40a3"
+  },
+  {
+    "tool": "ls",
+    "path": ".",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 332,
+    "digest": "6fa091a8540653c3e8664187952a74cca1f02fe2975b28bb759f6541fd29bbd1"
+  },
+  {
+    "tool": "read",
+    "path": "README.md",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 7124,
+    "digest": "695fe2b6767bab7819d6b58d7851c8c549fa9d06c52c7b95530b2546debdae7d"
+  },
+  {
+    "tool": "read",
+    "path": "docs/",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 46,
+    "digest": "9cf2c24363f1f79a6be61d95f512cb292f8f3805e2514946727684ba23d7b6c4"
+  },
+  {
+    "tool": "ls",
+    "path": "docs/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 6,
+    "digest": "ca1cb08b5d6abf30471782457d393a5e926805f77cf5c482fcb4e6447e2bff3f"
+  },
+  {
+    "tool": "read",
+    "path": "docs/agent/",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 46,
+    "digest": "9cf2c24363f1f79a6be61d95f512cb292f8f3805e2514946727684ba23d7b6c4"
+  },
+  {
+    "tool": "ls",
+    "path": "docs/agent/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 4,
+    "digest": "0cb82c334d9e9e59fa00db41b51ed3ce2a88dad2e2c69e7216576746fa6b77c1"
+  },
+  {
+    "tool": "read",
+    "path": "src/",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 46,
+    "digest": "9cf2c24363f1f79a6be61d95f512cb292f8f3805e2514946727684ba23d7b6c4"
+  },
+  {
+    "tool": "ls",
+    "path": "docs/agent/api",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 17,
+    "digest": "9a710d6a34319806ff00f6f6093a2341f856beab01c2bf447d78b8d34fcef60f"
+  },
+  {
+    "tool": "read",
+    "path": "src/",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 46,
+    "digest": "9cf2c24363f1f79a6be61d95f512cb292f8f3805e2514946727684ba23d7b6c4"
+  },
+  {
+    "tool": "ls",
+    "path": "src/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 290,
+    "digest": "af658a5e2b2042e712da404d5fb768885b4a70419c2ba06226cafb67cbe4f4df"
+  },
+  {
+    "tool": "read",
+    "path": "src/core/",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 75,
+    "digest": "259e24df616af1a5e8c2b4c62564281e0e452617ff856c6a975cd9bc2be41e89"
+  },
+  {
+    "tool": "ls",
+    "path": "src/core/",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 47,
+    "digest": "d9e1b730cf734a1575b0b3c1fd2f92c48c579b3cc28822715d7a521eed18f932"
+  },
+  {
+    "tool": "ls",
+    "path": "src/stories/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 62,
+    "digest": "5c55d6ed09a45190eec08d82ad0e9b9e793d02e44cc353fac3a6b7ecfcf71d57"
+  },
+  {
+    "tool": "read",
+    "path": "src/stories/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 769,
+    "digest": "edc46a905b9aee7db9b35726935fadfa8ebbe91a02365331d949419f065633ab"
+  },
+  {
+    "tool": "read",
+    "path": "src/stories/models.py",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 88,
+    "digest": "4c7998b59e9a42e92596106f249c6faae55e7b1a7175407fd2dc5d2250f7d771"
+  },
+  {
+    "tool": "read",
+    "path": "src/stories/views.py",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 87,
+    "digest": "dfe0d1d400896417a5bcc30cb1eb922266d9239a7d4ce7319d76b0c7f4d0237a"
+  },
+  {
+    "tool": "read",
+    "path": "src/stories/serializers.py",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 93,
+    "digest": "5a4ed22d34fe7d5548dcc08ac74cb5fb26ecf4ae25e3b7602a89b77e074dbc5a"
+  },
+  {
+    "tool": "ls",
+    "path": "src/stories/stories/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 124,
+    "digest": "488d9ebd1920cc42b521fb24f51ba4542ee5c3f9ddaa1b2c1d6071136dcd45eb"
+  },
+  {
+    "tool": "read",
+    "path": "src/stories/stories/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 769,
+    "digest": "edc46a905b9aee7db9b35726935fadfa8ebbe91a02365331d949419f065633ab"
+  },
+  {
+    "tool": "read",
+    "path": "src/stories/stories/models.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 3224,
+    "digest": "f7d4552816631f5d67702900bd3ee38474f13188346c0ae2af3615106cee6801"
+  },
+  {
+    "tool": "read",
+    "path": "src/stories/stories/views.py",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 95,
+    "digest": "542e7028bc2bc38ab64226f2be1c580ad1cc707d653771090d5442e820d3a976"
+  },
+  {
+    "tool": "read",
+    "path": "src/stories/stories/serializers.py",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 101,
+    "digest": "eec2a6f9f21c389360377a52e8473833a50a8ede58a2b8bf3eb9e85ff819ab55"
+  },
+  {
+    "tool": "ls",
+    "path": "src/stories/stories/api/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 25,
+    "digest": "bfe124c30dbbb29e0e9de94b6746ee5e5b4b7be35d3dc6c1197f6a43f94a937c"
+  },
+  {
+    "tool": "read",
+    "path": "src/stories/stories/api/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 8552,
+    "digest": "6ca6e63c7bec8b537abbca342e1dc0c7ea81f5f9cce4cfff8dbb7efa8b945150"
+  },
+  {
+    "tool": "read",
+    "path": "src/stories/stories/api/views.py",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 99,
+    "digest": "e340f8d57713658ca820292cbe48416667cd5cd934563e05b836fcbf95895f1b"
+  },
+  {
+    "tool": "read",
+    "path": "src/stories/stories/api/serializers.py",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 105,
+    "digest": "ea66904bf557d82bab6dfaebe281dfbf063ab4d1d911b4cf538b50ffc17acfef"
+  },
+  {
+    "tool": "ls",
+    "path": "src/stories/stories/serializers/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 21,
+    "digest": "d527bcfe9c662964199d193584538b64a2aa245a03c701f52f196ecbca015f8d"
+  },
+  {
+    "tool": "read",
+    "path": "src/stories/stories/serializers/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 2081,
+    "digest": "1c747a24ee98ad334e16c365291c78013f037d79ef329f8a535857edc0e04b53"
+  },
+  {
+    "tool": "read",
+    "path": "src/stories/stories/serializers/serializers.py",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 113,
+    "digest": "bb62156b4a15f6aa97a6b3d31952b94d97f38043e17ad1f2f005b49b6898cb2c"
+  },
+  {
+    "tool": "ls",
+    "path": "src/stories/stories/serializers/nested.py",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 81,
+    "digest": "9f05520baa10b3ac9c3f8615797a5050eb6c7c76dce2ace689d4e6222dc11ea0"
+  },
+  {
+    "tool": "read",
+    "path": "src/stories/stories/serializers/nested.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1017,
+    "digest": "be962b5a741d2b1340d372ae1638f78057c0ce40bd7399269819ba66acd2b365"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/occ/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 37,
+    "digest": "95496d6a97e74636ce3a310cc8bbff1beb881d4685a5efbf352a8bc994fa50cd"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1187,
+    "digest": "96d06a9241a1bfc35beaa2404a5d00177ff5038cebc5f6e96ad2eac4a899988a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/models.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 997,
+    "digest": "18afcbae80b088f4028f8dae4f95ad9d3e2cb3ef5b19c08f0af33377df3fbb71"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/repositories.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1573,
+    "digest": "a9c022760c0902077263b278d623369dc89c56b8216005b0a4eaaac0cec902f9"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/db/models/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 31,
+    "digest": "2829a6f3a7dd9519763d99835697453a126a902ddfb7acb5b133037d4b993ce9"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1830,
+    "digest": "ced512c6ddbe7a7825ba4f77456059c9557092444af5de07149b7e5673a4f813"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/mixins.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 3739,
+    "digest": "b430b30d50e96a8db3beb5d017a57be7089bcc6d9a576a908a63e480164bd68a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/base.py",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 93,
+    "digest": "97cf40157ea235583339560277afa531be597d3a64487adbe1b2cafba7b7f385"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/db/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 105,
+    "digest": "2197a6826d528c459fa6e2bf31d308e5b333d7d2205655d3a62482aeb99d1997"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 769,
+    "digest": "edc46a905b9aee7db9b35726935fadfa8ebbe91a02365331d949419f065633ab"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models.py",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 88,
+    "digest": "e10cfb20fe5d8a6dce375ce1af8c3bfacc7523f16fd6d1c6fae2f71f6daf9d51"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 92,
+    "digest": "71662388a23661f3df02b6e9f1363d47130e8b31cd84163ecbe1e80237775503"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 769,
+    "digest": "edc46a905b9aee7db9b35726935fadfa8ebbe91a02365331d949419f065633ab"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/api.py",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 82,
+    "digest": "6e88290c7a7917b497fee21856b35d90884ed3508f4ecfdff212005d40627967"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/api/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 25,
+    "digest": "0c7a428dbfe415342e12eac3e96bb11832f50308797ed970484b7dc825b72b90"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/api/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 846,
+    "digest": "fd663bbd3193048fddc7cdab5022ffd5f3fc88aaf48f4fbe061c46d43e1cd1ca"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/api/pagination.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1521,
+    "digest": "2a69985bcfced8cd5da59ab96aee327542938f3c8585cc07b86cbf040511eb52"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/serializers/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 21,
+    "digest": "6e5b281a83555572627a39c36e64357452bda6d1b81a5686a4137837172f126a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1452,
+    "digest": "defad7cbdf0649c387ea2989c04d42c460bd7dead55e7dc5186225a457e11a39"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/base.py",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 95,
+    "digest": "193e8eaa979435337e0869722fc0fee3419ec4d3de0cb1e0e93bee1b46385517"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/serializers/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 70,
+    "digest": "ebf640deebfe89ca550f921782022d17084365346893753563bd37e6d819e208"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1506,
+    "digest": "f3d8f392ef2e9e7025c9a1c523f4a583badd2664fd66c00b1d052cbdd56e97db"
+  },
+  {
+    "tool": "ls",
+    "path": "src/commons/utils/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 158,
+    "digest": "524d9b4461decb5df239b9ca224ceeb644ccd98603fc72188c1ad511843b4539"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/uuid.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1077,
+    "digest": "90cdc75216c3471429d8307973ee1147d796b3a04804a3d7856be9ffdf623da8"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/strings.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1913,
+    "digest": "690a112a34b8516322910ae6232dc84477b045bd52ef38eb9389be424b1758e9"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/url.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1009,
+    "digest": "67b360431d525058a594d7bb1aa5abcb10dba1785145811d28ea2cdd17a846a6"
+  },
+  {
+    "tool": "ls",
+    "path": "src/projects/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 59,
+    "digest": "d9743433d0cf0783d8f858f61fd49f5b328f9894f52e89b5448ae432229dfb4d"
+  },
+  {
+    "tool": "read",
+    "path": "src/projects/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 769,
+    "digest": "edc46a905b9aee7db9b35726935fadfa8ebbe91a02365331d949419f065633ab"
+  },
+  {
+    "tool": "read",
+    "path": "src/projects/models.py",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 89,
+    "digest": "7507c130f3214013908535cb2563001c8fe6ff3eb0fbdfd2349471d658cd8b9c"
+  },
+  {
+    "tool": "ls",
+    "path": "src/projects/projects/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 137,
+    "digest": "7b019a54f316ee09502e702622fb78e383fdf0a27248f1bc11d06df4ee7b22a8"
+  },
+  {
+    "tool": "read",
+    "path": "src/projects/projects/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 769,
+    "digest": "edc46a905b9aee7db9b35726935fadfa8ebbe91a02365331d949419f065633ab"
+  },
+  {
+    "tool": "read",
+    "path": "src/projects/projects/models.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 4456,
+    "digest": "199d99d4d37f21707041dbe0c63eb6c5d6639d7c64ab7a0d69ddddcd7050e501"
+  },
+  {
+    "tool": "ls",
+    "path": "src/workflows/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 109,
+    "digest": "6a5688f7ab61a00dc3c90d4cc0b2de79c1787b760d424171b754a4122520a438"
+  },
+  {
+    "tool": "read",
+    "path": "src/workflows/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 769,
+    "digest": "edc46a905b9aee7db9b35726935fadfa8ebbe91a02365331d949419f065633ab"
+  },
+  {
+    "tool": "read",
+    "path": "src/workflows/models.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 3525,
+    "digest": "7241270d7bf9cdf734206f49dc9f4caf0210379fa01c2353e7408ab53994047d"
+  },
+  {
+    "tool": "ls",
+    "path": "src/workflows/serializers/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 21,
+    "digest": "d527bcfe9c662964199d193584538b64a2aa245a03c701f52f196ecbca015f8d"
+  },
+  {
+    "tool": "read",
+    "path": "src/workflows/serializers/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1458,
+    "digest": "4606bf6fc159bd47c54e11ca54a7c250320eb263b8f1373b916203e6b6efab83"
+  },
+  {
+    "tool": "read",
+    "path": "src/workflows/serializers/nested.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1051,
+    "digest": "847164d4af741c9fc27ed93581cdb5c2a5063441cfceaaa76abeeb0cfc9ba29d"
+  },
+  {
+    "tool": "ls",
+    "path": "src/workflows/api/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 25,
+    "digest": "bfe124c30dbbb29e0e9de94b6746ee5e5b4b7be35d3dc6c1197f6a43f94a937c"
+  },
+  {
+    "tool": "read",
+    "path": "src/workflows/api/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 13743,
+    "digest": "db3391a2dbd194db3910a6e0896b0a7ab9567b8879505829c596567b7a1748cb"
+  },
+  {
+    "tool": "read",
+    "path": "src/workflows/api/views.py",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 93,
+    "digest": "59e16e2dc6c76484acfa927a3381faf9cf64ea0cdeea60fb03e2a62b33383d42"
+  },
+  {
+    "tool": "ls",
+    "path": "src/workflows/api/validators.py",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 71,
+    "digest": "101bef98e769044fda696086f727236cb0364ac8f9de66fe9e4701114b8a004f"
+  },
+  {
+    "tool": "read",
+    "path": "src/workflows/api/validators.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 2546,
+    "digest": "745ebe99d9c7e3c0e1248b791e8d9cf6731dac4745a0abcd458207c8bfb833c5"
+  },
+  {
+    "tool": "ls",
+    "path": "src/workflows/services.py",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 64,
+    "digest": "0f1c6206a3674ef9516ebea05a8c62eda805aceb70de9060a1ca82160f806462"
+  },
+  {
+    "tool": "read",
+    "path": "src/workflows/services.py",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 92,
+    "digest": "7edd3b371be2320776b1ce04a81383c519eb50fd7c71eec4164d04c9fff0a377"
+  },
+  {
+    "tool": "ls",
+    "path": "src/stories/stories/services.py",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 70,
+    "digest": "6e085cb82fe8dca4290cbf5c3acbf0ef6b87a2180be2a87b07892334d7e91685"
+  },
+  {
+    "tool": "read",
+    "path": "src/stories/stories/services.py",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 98,
+    "digest": "e98d25c7cd5b475da6c84a34d3430a1325814baa4cc976b039b3a05487a65a12"
+  },
+  {
+    "tool": "ls",
+    "path": "src/stories/stories/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 124,
+    "digest": "488d9ebd1920cc42b521fb24f51ba4542ee5c3f9ddaa1b2c1d6071136dcd45eb"
+  },
+  {
+    "tool": "read",
+    "path": "src/stories/stories/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 769,
+    "digest": "edc46a905b9aee7db9b35726935fadfa8ebbe91a02365331d949419f065633ab"
+  },
+  {
+    "tool": "read",
+    "path": "src/stories/stories/models.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 3224,
+    "digest": "f7d4552816631f5d67702900bd3ee38474f13188346c0ae2af3615106cee6801"
+  },
+  {
+    "tool": "ls",
+    "path": "src/stories/stories/repositories.py",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 75,
+    "digest": "ddf9c4208960530e5439d15d1c15d44b9a919af5bd0e8063bf73bede08f50ccd"
+  },
+  {
+    "tool": "read",
+    "path": "src/stories/stories/repositories.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 7343,
+    "digest": "245362806fbfe467869eeb8c6789f3e30f137799410155661c9b5f958dd7fe97"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/occ/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 37,
+    "digest": "95496d6a97e74636ce3a310cc8bbff1beb881d4685a5efbf352a8bc994fa50cd"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1187,
+    "digest": "96d06a9241a1bfc35beaa2404a5d00177ff5038cebc5f6e96ad2eac4a899988a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/models.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 997,
+    "digest": "18afcbae80b088f4028f8dae4f95ad9d3e2cb3ef5b19c08f0af33377df3fbb71"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/repositories.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1573,
+    "digest": "a9c022760c0902077263b278d623369dc89c56b8216005b0a4eaaac0cec902f9"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/db/models/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 31,
+    "digest": "2829a6f3a7dd9519763d99835697453a126a902ddfb7acb5b133037d4b993ce9"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1830,
+    "digest": "ced512c6ddbe7a7825ba4f77456059c9557092444af5de07149b7e5673a4f813"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/mixins.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 3739,
+    "digest": "b430b30d50e96a8db3beb5d017a57be7089bcc6d9a576a908a63e480164bd68a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/base.py",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 93,
+    "digest": "97cf40157ea235583339560277afa531be597d3a64487adbe1b2cafba7b7f385"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/db/models/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 68,
+    "digest": "52b909944c0a0d655db253fbb86baa753d17b6a55ef1aa904908b10144f5d92d"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1325,
+    "digest": "57f88ab8e13ec2625cdedc819ce6f961be0a63f2cdd5134bca23e30b5d354ab1"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/serializers/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 21,
+    "digest": "6e5b281a83555572627a39c36e64357452bda6d1b81a5686a4137837172f126a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1452,
+    "digest": "defad7cbdf0649c387ea2989c04d42c460bd7dead55e7dc5186225a457e11a39"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1506,
+    "digest": "f3d8f392ef2e9e7025c9a1c523f4a583badd2664fd66c00b1d052cbdd56e97db"
+  },
+  {
+    "tool": "ls",
+    "path": "src/commons/utils/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 158,
+    "digest": "524d9b4461decb5df239b9ca224ceeb644ccd98603fc72188c1ad511843b4539"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/uuid.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1077,
+    "digest": "90cdc75216c3471429d8307973ee1147d796b3a04804a3d7856be9ffdf623da8"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/strings.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1913,
+    "digest": "690a112a34b8516322910ae6232dc84477b045bd52ef38eb9389be424b1758e9"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/url.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1009,
+    "digest": "67b360431d525058a594d7bb1aa5abcb10dba1785145811d28ea2cdd17a846a6"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/api/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 25,
+    "digest": "0c7a428dbfe415342e12eac3e96bb11832f50308797ed970484b7dc825b72b90"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/api/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 846,
+    "digest": "fd663bbd3193048fddc7cdab5022ffd5f3fc88aaf48f4fbe061c46d43e1cd1ca"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/api/pagination.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1521,
+    "digest": "2a69985bcfced8cd5da59ab96aee327542938f3c8585cc07b86cbf040511eb52"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 92,
+    "digest": "71662388a23661f3df02b6e9f1363d47130e8b31cd84163ecbe1e80237775503"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 769,
+    "digest": "edc46a905b9aee7db9b35726935fadfa8ebbe91a02365331d949419f065633ab"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/api.py",
+    "offset": null,
+    "limit": null,
+    "status": "error",
+    "chars": 82,
+    "digest": "6e88290c7a7917b497fee21856b35d90884ed3508f4ecfdff212005d40627967"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/api/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 25,
+    "digest": "0c7a428dbfe415342e12eac3e96bb11832f50308797ed970484b7dc825b72b90"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/api/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 846,
+    "digest": "fd663bbd3193048fddc7cdab5022ffd5f3fc88aaf48f4fbe061c46d43e1cd1ca"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/api/pagination.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1521,
+    "digest": "2a69985bcfced8cd5da59ab96aee327542938f3c8585cc07b86cbf040511eb52"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/serializers/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 21,
+    "digest": "6e5b281a83555572627a39c36e64357452bda6d1b81a5686a4137837172f126a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1452,
+    "digest": "defad7cbdf0649c387ea2989c04d42c460bd7dead55e7dc5186225a457e11a39"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1506,
+    "digest": "f3d8f392ef2e9e7025c9a1c523f4a583badd2664fd66c00b1d052cbdd56e97db"
+  },
+  {
+    "tool": "ls",
+    "path": "src/commons/utils/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 158,
+    "digest": "524d9b4461decb5df239b9ca224ceeb644ccd98603fc72188c1ad511843b4539"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/uuid.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1077,
+    "digest": "90cdc75216c3471429d8307973ee1147d796b3a04804a3d7856be9ffdf623da8"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/strings.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1913,
+    "digest": "690a112a34b8516322910ae6232dc84477b045bd52ef38eb9389be424b1758e9"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/url.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1009,
+    "digest": "67b360431d525058a594d7bb1aa5abcb10dba1785145811d28ea2cdd17a846a6"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/occ/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 37,
+    "digest": "95496d6a97e74636ce3a310cc8bbff1beb881d4685a5efbf352a8bc994fa50cd"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1187,
+    "digest": "96d06a9241a1bfc35beaa2404a5d00177ff5038cebc5f6e96ad2eac4a899988a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/models.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 997,
+    "digest": "18afcbae80b088f4028f8dae4f95ad9d3e2cb3ef5b19c08f0af33377df3fbb71"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/repositories.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1573,
+    "digest": "a9c022760c0902077263b278d623369dc89c56b8216005b0a4eaaac0cec902f9"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/db/models/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 31,
+    "digest": "2829a6f3a7dd9519763d99835697453a126a902ddfb7acb5b133037d4b993ce9"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1830,
+    "digest": "ced512c6ddbe7a7825ba4f77456059c9557092444af5de07149b7e5673a4f813"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/mixins.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 3739,
+    "digest": "b430b30d50e96a8db3beb5d017a57be7089bcc6d9a576a908a63e480164bd68a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1325,
+    "digest": "57f88ab8e13ec2625cdedc819ce6f961be0a63f2cdd5134bca23e30b5d354ab1"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/serializers/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 21,
+    "digest": "6e5b281a83555572627a39c36e64357452bda6d1b81a5686a4137837172f126a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1452,
+    "digest": "defad7cbdf0649c387ea2989c04d42c460bd7dead55e7dc5186225a457e11a39"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1506,
+    "digest": "f3d8f392ef2e9e7025c9a1c523f4a583badd2664fd66c00b1d052cbdd56e97db"
+  },
+  {
+    "tool": "ls",
+    "path": "src/commons/utils/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 158,
+    "digest": "524d9b4461decb5df239b9ca224ceeb644ccd98603fc72188c1ad511843b4539"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/uuid.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1077,
+    "digest": "90cdc75216c3471429d8307973ee1147d796b3a04804a3d7856be9ffdf623da8"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/strings.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1913,
+    "digest": "690a112a34b8516322910ae6232dc84477b045bd52ef38eb9389be424b1758e9"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/url.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1009,
+    "digest": "67b360431d525058a594d7bb1aa5abcb10dba1785145811d28ea2cdd17a846a6"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/occ/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 37,
+    "digest": "95496d6a97e74636ce3a310cc8bbff1beb881d4685a5efbf352a8bc994fa50cd"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1187,
+    "digest": "96d06a9241a1bfc35beaa2404a5d00177ff5038cebc5f6e96ad2eac4a899988a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/models.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 997,
+    "digest": "18afcbae80b088f4028f8dae4f95ad9d3e2cb3ef5b19c08f0af33377df3fbb71"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/repositories.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1573,
+    "digest": "a9c022760c0902077263b278d623369dc89c56b8216005b0a4eaaac0cec902f9"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/db/models/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 31,
+    "digest": "2829a6f3a7dd9519763d99835697453a126a902ddfb7acb5b133037d4b993ce9"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1830,
+    "digest": "ced512c6ddbe7a7825ba4f77456059c9557092444af5de07149b7e5673a4f813"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/mixins.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 3739,
+    "digest": "b430b30d50e96a8db3beb5d017a57be7089bcc6d9a576a908a63e480164bd68a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1325,
+    "digest": "57f88ab8e13ec2625cdedc819ce6f961be0a63f2cdd5134bca23e30b5d354ab1"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/serializers/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 21,
+    "digest": "6e5b281a83555572627a39c36e64357452bda6d1b81a5686a4137837172f126a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1452,
+    "digest": "defad7cbdf0649c387ea2989c04d42c460bd7dead55e7dc5186225a457e11a39"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1506,
+    "digest": "f3d8f392ef2e9e7025c9a1c523f4a583badd2664fd66c00b1d052cbdd56e97db"
+  },
+  {
+    "tool": "ls",
+    "path": "src/commons/utils/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 158,
+    "digest": "524d9b4461decb5df239b9ca224ceeb644ccd98603fc72188c1ad511843b4539"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/uuid.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1077,
+    "digest": "90cdc75216c3471429d8307973ee1147d796b3a04804a3d7856be9ffdf623da8"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/strings.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1913,
+    "digest": "690a112a34b8516322910ae6232dc84477b045bd52ef38eb9389be424b1758e9"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/url.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1009,
+    "digest": "67b360431d525058a594d7bb1aa5abcb10dba1785145811d28ea2cdd17a846a6"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/occ/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 37,
+    "digest": "95496d6a97e74636ce3a310cc8bbff1beb881d4685a5efbf352a8bc994fa50cd"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1187,
+    "digest": "96d06a9241a1bfc35beaa2404a5d00177ff5038cebc5f6e96ad2eac4a899988a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/models.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 997,
+    "digest": "18afcbae80b088f4028f8dae4f95ad9d3e2cb3ef5b19c08f0af33377df3fbb71"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/repositories.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1573,
+    "digest": "a9c022760c0902077263b278d623369dc89c56b8216005b0a4eaaac0cec902f9"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/db/models/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 31,
+    "digest": "2829a6f3a7dd9519763d99835697453a126a902ddfb7acb5b133037d4b993ce9"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1830,
+    "digest": "ced512c6ddbe7a7825ba4f77456059c9557092444af5de07149b7e5673a4f813"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/mixins.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 3739,
+    "digest": "b430b30d50e96a8db3beb5d017a57be7089bcc6d9a576a908a63e480164bd68a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1325,
+    "digest": "57f88ab8e13ec2625cdedc819ce6f961be0a63f2cdd5134bca23e30b5d354ab1"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/serializers/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 21,
+    "digest": "6e5b281a83555572627a39c36e64357452bda6d1b81a5686a4137837172f126a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1452,
+    "digest": "defad7cbdf0649c387ea2989c04d42c460bd7dead55e7dc5186225a457e11a39"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1506,
+    "digest": "f3d8f392ef2e9e7025c9a1c523f4a583badd2664fd66c00b1d052cbdd56e97db"
+  },
+  {
+    "tool": "ls",
+    "path": "src/commons/utils/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 158,
+    "digest": "524d9b4461decb5df239b9ca224ceeb644ccd98603fc72188c1ad511843b4539"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/uuid.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1077,
+    "digest": "90cdc75216c3471429d8307973ee1147d796b3a04804a3d7856be9ffdf623da8"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/strings.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1913,
+    "digest": "690a112a34b8516322910ae6232dc84477b045bd52ef38eb9389be424b1758e9"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/url.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1009,
+    "digest": "67b360431d525058a594d7bb1aa5abcb10dba1785145811d28ea2cdd17a846a6"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/occ/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 37,
+    "digest": "95496d6a97e74636ce3a310cc8bbff1beb881d4685a5efbf352a8bc994fa50cd"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1187,
+    "digest": "96d06a9241a1bfc35beaa2404a5d00177ff5038cebc5f6e96ad2eac4a899988a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/models.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 997,
+    "digest": "18afcbae80b088f4028f8dae4f95ad9d3e2cb3ef5b19c08f0af33377df3fbb71"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/repositories.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1573,
+    "digest": "a9c022760c0902077263b278d623369dc89c56b8216005b0a4eaaac0cec902f9"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/db/models/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 31,
+    "digest": "2829a6f3a7dd9519763d99835697453a126a902ddfb7acb5b133037d4b993ce9"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1830,
+    "digest": "ced512c6ddbe7a7825ba4f77456059c9557092444af5de07149b7e5673a4f813"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/mixins.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 3739,
+    "digest": "b430b30d50e96a8db3beb5d017a57be7089bcc6d9a576a908a63e480164bd68a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1325,
+    "digest": "57f88ab8e13ec2625cdedc819ce6f961be0a63f2cdd5134bca23e30b5d354ab1"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/serializers/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 21,
+    "digest": "6e5b281a83555572627a39c36e64357452bda6d1b81a5686a4137837172f126a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1452,
+    "digest": "defad7cbdf0649c387ea2989c04d42c460bd7dead55e7dc5186225a457e11a39"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1506,
+    "digest": "f3d8f392ef2e9e7025c9a1c523f4a583badd2664fd66c00b1d052cbdd56e97db"
+  },
+  {
+    "tool": "ls",
+    "path": "src/commons/utils/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 158,
+    "digest": "524d9b4461decb5df239b9ca224ceeb644ccd98603fc72188c1ad511843b4539"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/uuid.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1077,
+    "digest": "90cdc75216c3471429d8307973ee1147d796b3a04804a3d7856be9ffdf623da8"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/strings.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1913,
+    "digest": "690a112a34b8516322910ae6232dc84477b045bd52ef38eb9389be424b1758e9"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/url.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1009,
+    "digest": "67b360431d525058a594d7bb1aa5abcb10dba1785145811d28ea2cdd17a846a6"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/occ/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 37,
+    "digest": "95496d6a97e74636ce3a310cc8bbff1beb881d4685a5efbf352a8bc994fa50cd"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1187,
+    "digest": "96d06a9241a1bfc35beaa2404a5d00177ff5038cebc5f6e96ad2eac4a899988a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/models.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 997,
+    "digest": "18afcbae80b088f4028f8dae4f95ad9d3e2cb3ef5b19c08f0af33377df3fbb71"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/repositories.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1573,
+    "digest": "a9c022760c0902077263b278d623369dc89c56b8216005b0a4eaaac0cec902f9"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/db/models/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 31,
+    "digest": "2829a6f3a7dd9519763d99835697453a126a902ddfb7acb5b133037d4b993ce9"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1830,
+    "digest": "ced512c6ddbe7a7825ba4f77456059c9557092444af5de07149b7e5673a4f813"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/mixins.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 3739,
+    "digest": "b430b30d50e96a8db3beb5d017a57be7089bcc6d9a576a908a63e480164bd68a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1325,
+    "digest": "57f88ab8e13ec2625cdedc819ce6f961be0a63f2cdd5134bca23e30b5d354ab1"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/serializers/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 21,
+    "digest": "6e5b281a83555572627a39c36e64357452bda6d1b81a5686a4137837172f126a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1452,
+    "digest": "defad7cbdf0649c387ea2989c04d42c460bd7dead55e7dc5186225a457e11a39"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1506,
+    "digest": "f3d8f392ef2e9e7025c9a1c523f4a583badd2664fd66c00b1d052cbdd56e97db"
+  },
+  {
+    "tool": "ls",
+    "path": "src/commons/utils/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 158,
+    "digest": "524d9b4461decb5df239b9ca224ceeb644ccd98603fc72188c1ad511843b4539"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/uuid.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1077,
+    "digest": "90cdc75216c3471429d8307973ee1147d796b3a04804a3d7856be9ffdf623da8"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/strings.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1913,
+    "digest": "690a112a34b8516322910ae6232dc84477b045bd52ef38eb9389be424b1758e9"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/url.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1009,
+    "digest": "67b360431d525058a594d7bb1aa5abcb10dba1785145811d28ea2cdd17a846a6"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/occ/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 37,
+    "digest": "95496d6a97e74636ce3a310cc8bbff1beb881d4685a5efbf352a8bc994fa50cd"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1187,
+    "digest": "96d06a9241a1bfc35beaa2404a5d00177ff5038cebc5f6e96ad2eac4a899988a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/models.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 997,
+    "digest": "18afcbae80b088f4028f8dae4f95ad9d3e2cb3ef5b19c08f0af33377df3fbb71"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/repositories.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1573,
+    "digest": "a9c022760c0902077263b278d623369dc89c56b8216005b0a4eaaac0cec902f9"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/db/models/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 31,
+    "digest": "2829a6f3a7dd9519763d99835697453a126a902ddfb7acb5b133037d4b993ce9"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1830,
+    "digest": "ced512c6ddbe7a7825ba4f77456059c9557092444af5de07149b7e5673a4f813"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/mixins.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 3739,
+    "digest": "b430b30d50e96a8db3beb5d017a57be7089bcc6d9a576a908a63e480164bd68a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1325,
+    "digest": "57f88ab8e13ec2625cdedc819ce6f961be0a63f2cdd5134bca23e30b5d354ab1"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/serializers/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 21,
+    "digest": "6e5b281a83555572627a39c36e64357452bda6d1b81a5686a4137837172f126a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1452,
+    "digest": "defad7cbdf0649c387ea2989c04d42c460bd7dead55e7dc5186225a457e11a39"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1506,
+    "digest": "f3d8f392ef2e9e7025c9a1c523f4a583badd2664fd66c00b1d052cbdd56e97db"
+  },
+  {
+    "tool": "ls",
+    "path": "src/commons/utils/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 158,
+    "digest": "524d9b4461decb5df239b9ca224ceeb644ccd98603fc72188c1ad511843b4539"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/uuid.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1077,
+    "digest": "90cdc75216c3471429d8307973ee1147d796b3a04804a3d7856be9ffdf623da8"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/strings.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1913,
+    "digest": "690a112a34b8516322910ae6232dc84477b045bd52ef38eb9389be424b1758e9"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/url.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1009,
+    "digest": "67b360431d525058a594d7bb1aa5abcb10dba1785145811d28ea2cdd17a846a6"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/occ/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 37,
+    "digest": "95496d6a97e74636ce3a310cc8bbff1beb881d4685a5efbf352a8bc994fa50cd"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1187,
+    "digest": "96d06a9241a1bfc35beaa2404a5d00177ff5038cebc5f6e96ad2eac4a899988a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/models.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 997,
+    "digest": "18afcbae80b088f4028f8dae4f95ad9d3e2cb3ef5b19c08f0af33377df3fbb71"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/repositories.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1573,
+    "digest": "a9c022760c0902077263b278d623369dc89c56b8216005b0a4eaaac0cec902f9"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/db/models/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 31,
+    "digest": "2829a6f3a7dd9519763d99835697453a126a902ddfb7acb5b133037d4b993ce9"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1830,
+    "digest": "ced512c6ddbe7a7825ba4f77456059c9557092444af5de07149b7e5673a4f813"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/mixins.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 3739,
+    "digest": "b430b30d50e96a8db3beb5d017a57be7089bcc6d9a576a908a63e480164bd68a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1325,
+    "digest": "57f88ab8e13ec2625cdedc819ce6f961be0a63f2cdd5134bca23e30b5d354ab1"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/serializers/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 21,
+    "digest": "6e5b281a83555572627a39c36e64357452bda6d1b81a5686a4137837172f126a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1452,
+    "digest": "defad7cbdf0649c387ea2989c04d42c460bd7dead55e7dc5186225a457e11a39"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1506,
+    "digest": "f3d8f392ef2e9e7025c9a1c523f4a583badd2664fd66c00b1d052cbdd56e97db"
+  },
+  {
+    "tool": "ls",
+    "path": "src/commons/utils/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 158,
+    "digest": "524d9b4461decb5df239b9ca224ceeb644ccd98603fc72188c1ad511843b4539"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/uuid.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1077,
+    "digest": "90cdc75216c3471429d8307973ee1147d796b3a04804a3d7856be9ffdf623da8"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/strings.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1913,
+    "digest": "690a112a34b8516322910ae6232dc84477b045bd52ef38eb9389be424b1758e9"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/url.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1009,
+    "digest": "67b360431d525058a594d7bb1aa5abcb10dba1785145811d28ea2cdd17a846a6"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/occ/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 37,
+    "digest": "95496d6a97e74636ce3a310cc8bbff1beb881d4685a5efbf352a8bc994fa50cd"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1187,
+    "digest": "96d06a9241a1bfc35beaa2404a5d00177ff5038cebc5f6e96ad2eac4a899988a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/models.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 997,
+    "digest": "18afcbae80b088f4028f8dae4f95ad9d3e2cb3ef5b19c08f0af33377df3fbb71"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/repositories.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1573,
+    "digest": "a9c022760c0902077263b278d623369dc89c56b8216005b0a4eaaac0cec902f9"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/db/models/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 31,
+    "digest": "2829a6f3a7dd9519763d99835697453a126a902ddfb7acb5b133037d4b993ce9"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1830,
+    "digest": "ced512c6ddbe7a7825ba4f77456059c9557092444af5de07149b7e5673a4f813"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/mixins.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 3739,
+    "digest": "b430b30d50e96a8db3beb5d017a57be7089bcc6d9a576a908a63e480164bd68a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1325,
+    "digest": "57f88ab8e13ec2625cdedc819ce6f961be0a63f2cdd5134bca23e30b5d354ab1"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/serializers/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 21,
+    "digest": "6e5b281a83555572627a39c36e64357452bda6d1b81a5686a4137837172f126a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1452,
+    "digest": "defad7cbdf0649c387ea2989c04d42c460bd7dead55e7dc5186225a457e11a39"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1506,
+    "digest": "f3d8f392ef2e9e7025c9a1c523f4a583badd2664fd66c00b1d052cbdd56e97db"
+  },
+  {
+    "tool": "ls",
+    "path": "src/commons/utils/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 158,
+    "digest": "524d9b4461decb5df239b9ca224ceeb644ccd98603fc72188c1ad511843b4539"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/uuid.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1077,
+    "digest": "90cdc75216c3471429d8307973ee1147d796b3a04804a3d7856be9ffdf623da8"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/strings.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1913,
+    "digest": "690a112a34b8516322910ae6232dc84477b045bd52ef38eb9389be424b1758e9"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/url.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1009,
+    "digest": "67b360431d525058a594d7bb1aa5abcb10dba1785145811d28ea2cdd17a846a6"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/occ/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 37,
+    "digest": "95496d6a97e74636ce3a310cc8bbff1beb881d4685a5efbf352a8bc994fa50cd"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1187,
+    "digest": "96d06a9241a1bfc35beaa2404a5d00177ff5038cebc5f6e96ad2eac4a899988a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/models.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 997,
+    "digest": "18afcbae80b088f4028f8dae4f95ad9d3e2cb3ef5b19c08f0af33377df3fbb71"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/repositories.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1573,
+    "digest": "a9c022760c0902077263b278d623369dc89c56b8216005b0a4eaaac0cec902f9"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/db/models/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 31,
+    "digest": "2829a6f3a7dd9519763d99835697453a126a902ddfb7acb5b133037d4b993ce9"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1830,
+    "digest": "ced512c6ddbe7a7825ba4f77456059c9557092444af5de07149b7e5673a4f813"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/mixins.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 3739,
+    "digest": "b430b30d50e96a8db3beb5d017a57be7089bcc6d9a576a908a63e480164bd68a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1325,
+    "digest": "57f88ab8e13ec2625cdedc819ce6f961be0a63f2cdd5134bca23e30b5d354ab1"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/serializers/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 21,
+    "digest": "6e5b281a83555572627a39c36e64357452bda6d1b81a5686a4137837172f126a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1452,
+    "digest": "defad7cbdf0649c387ea2989c04d42c460bd7dead55e7dc5186225a457e11a39"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1506,
+    "digest": "f3d8f392ef2e9e7025c9a1c523f4a583badd2664fd66c00b1d052cbdd56e97db"
+  },
+  {
+    "tool": "ls",
+    "path": "src/commons/utils/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 158,
+    "digest": "524d9b4461decb5df239b9ca224ceeb644ccd98603fc72188c1ad511843b4539"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/uuid.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1077,
+    "digest": "90cdc75216c3471429d8307973ee1147d796b3a04804a3d7856be9ffdf623da8"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/strings.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1913,
+    "digest": "690a112a34b8516322910ae6232dc84477b045bd52ef38eb9389be424b1758e9"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/url.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1009,
+    "digest": "67b360431d525058a594d7bb1aa5abcb10dba1785145811d28ea2cdd17a846a6"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/occ/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 37,
+    "digest": "95496d6a97e74636ce3a310cc8bbff1beb881d4685a5efbf352a8bc994fa50cd"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1187,
+    "digest": "96d06a9241a1bfc35beaa2404a5d00177ff5038cebc5f6e96ad2eac4a899988a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/models.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 997,
+    "digest": "18afcbae80b088f4028f8dae4f95ad9d3e2cb3ef5b19c08f0af33377df3fbb71"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/repositories.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1573,
+    "digest": "a9c022760c0902077263b278d623369dc89c56b8216005b0a4eaaac0cec902f9"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/db/models/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 31,
+    "digest": "2829a6f3a7dd9519763d99835697453a126a902ddfb7acb5b133037d4b993ce9"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1830,
+    "digest": "ced512c6ddbe7a7825ba4f77456059c9557092444af5de07149b7e5673a4f813"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/mixins.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 3739,
+    "digest": "b430b30d50e96a8db3beb5d017a57be7089bcc6d9a576a908a63e480164bd68a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1325,
+    "digest": "57f88ab8e13ec2625cdedc819ce6f961be0a63f2cdd5134bca23e30b5d354ab1"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/serializers/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 21,
+    "digest": "6e5b281a83555572627a39c36e64357452bda6d1b81a5686a4137837172f126a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1452,
+    "digest": "defad7cbdf0649c387ea2989c04d42c460bd7dead55e7dc5186225a457e11a39"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1506,
+    "digest": "f3d8f392ef2e9e7025c9a1c523f4a583badd2664fd66c00b1d052cbdd56e97db"
+  },
+  {
+    "tool": "ls",
+    "path": "src/commons/utils/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 158,
+    "digest": "524d9b4461decb5df239b9ca224ceeb644ccd98603fc72188c1ad511843b4539"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/uuid.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1077,
+    "digest": "90cdc75216c3471429d8307973ee1147d796b3a04804a3d7856be9ffdf623da8"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/strings.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1913,
+    "digest": "690a112a34b8516322910ae6232dc84477b045bd52ef38eb9389be424b1758e9"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/url.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1009,
+    "digest": "67b360431d525058a594d7bb1aa5abcb10dba1785145811d28ea2cdd17a846a6"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/occ/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 37,
+    "digest": "95496d6a97e74636ce3a310cc8bbff1beb881d4685a5efbf352a8bc994fa50cd"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1187,
+    "digest": "96d06a9241a1bfc35beaa2404a5d00177ff5038cebc5f6e96ad2eac4a899988a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/models.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 997,
+    "digest": "18afcbae80b088f4028f8dae4f95ad9d3e2cb3ef5b19c08f0af33377df3fbb71"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/repositories.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1573,
+    "digest": "a9c022760c0902077263b278d623369dc89c56b8216005b0a4eaaac0cec902f9"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/db/models/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 31,
+    "digest": "2829a6f3a7dd9519763d99835697453a126a902ddfb7acb5b133037d4b993ce9"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1830,
+    "digest": "ced512c6ddbe7a7825ba4f77456059c9557092444af5de07149b7e5673a4f813"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1325,
+    "digest": "57f88ab8e13ec2625cdedc819ce6f961be0a63f2cdd5134bca23e30b5d354ab1"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/serializers/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 21,
+    "digest": "6e5b281a83555572627a39c36e64357452bda6d1b81a5686a4137837172f126a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1452,
+    "digest": "defad7cbdf0649c387ea2989c04d42c460bd7dead55e7dc5186225a457e11a39"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1506,
+    "digest": "f3d8f392ef2e9e7025c9a1c523f4a583badd2664fd66c00b1d052cbdd56e97db"
+  },
+  {
+    "tool": "ls",
+    "path": "src/commons/utils/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 158,
+    "digest": "524d9b4461decb5df239b9ca224ceeb644ccd98603fc72188c1ad511843b4539"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/uuid.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1077,
+    "digest": "90cdc75216c3471429d8307973ee1147d796b3a04804a3d7856be9ffdf623da8"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/strings.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1913,
+    "digest": "690a112a34b8516322910ae6232dc84477b045bd52ef38eb9389be424b1758e9"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/url.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1009,
+    "digest": "67b360431d525058a594d7bb1aa5abcb10dba1785145811d28ea2cdd17a846a6"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/occ/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 37,
+    "digest": "95496d6a97e74636ce3a310cc8bbff1beb881d4685a5efbf352a8bc994fa50cd"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1187,
+    "digest": "96d06a9241a1bfc35beaa2404a5d00177ff5038cebc5f6e96ad2eac4a899988a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/models.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 997,
+    "digest": "18afcbae80b088f4028f8dae4f95ad9d3e2cb3ef5b19c08f0af33377df3fbb71"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/repositories.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1573,
+    "digest": "a9c022760c0902077263b278d623369dc89c56b8216005b0a4eaaac0cec902f9"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/db/models/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 31,
+    "digest": "2829a6f3a7dd9519763d99835697453a126a902ddfb7acb5b133037d4b993ce9"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1830,
+    "digest": "ced512c6ddbe7a7825ba4f77456059c9557092444af5de07149b7e5673a4f813"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1325,
+    "digest": "57f88ab8e13ec2625cdedc819ce6f961be0a63f2cdd5134bca23e30b5d354ab1"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/serializers/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 21,
+    "digest": "6e5b281a83555572627a39c36e64357452bda6d1b81a5686a4137837172f126a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1452,
+    "digest": "defad7cbdf0649c387ea2989c04d42c460bd7dead55e7dc5186225a457e11a39"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1506,
+    "digest": "f3d8f392ef2e9e7025c9a1c523f4a583badd2664fd66c00b1d052cbdd56e97db"
+  },
+  {
+    "tool": "ls",
+    "path": "src/commons/utils/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 158,
+    "digest": "524d9b4461decb5df239b9ca224ceeb644ccd98603fc72188c1ad511843b4539"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/uuid.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1077,
+    "digest": "90cdc75216c3471429d8307973ee1147d796b3a04804a3d7856be9ffdf623da8"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/strings.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1913,
+    "digest": "690a112a34b8516322910ae6232dc84477b045bd52ef38eb9389be424b1758e9"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/url.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1009,
+    "digest": "67b360431d525058a594d7bb1aa5abcb10dba1785145811d28ea2cdd17a846a6"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/occ/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 37,
+    "digest": "95496d6a97e74636ce3a310cc8bbff1beb881d4685a5efbf352a8bc994fa50cd"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1187,
+    "digest": "96d06a9241a1bfc35beaa2404a5d00177ff5038cebc5f6e96ad2eac4a899988a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/repositories.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1573,
+    "digest": "a9c022760c0902077263b278d623369dc89c56b8216005b0a4eaaac0cec902f9"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/db/models/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 31,
+    "digest": "2829a6f3a7dd9519763d99835697453a126a902ddfb7acb5b133037d4b993ce9"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1830,
+    "digest": "ced512c6ddbe7a7825ba4f77456059c9557092444af5de07149b7e5673a4f813"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1325,
+    "digest": "57f88ab8e13ec2625cdedc819ce6f961be0a63f2cdd5134bca23e30b5d354ab1"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/serializers/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 21,
+    "digest": "6e5b281a83555572627a39c36e64357452bda6d1b81a5686a4137837172f126a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1452,
+    "digest": "defad7cbdf0649c387ea2989c04d42c460bd7dead55e7dc5186225a457e11a39"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1506,
+    "digest": "f3d8f392ef2e9e7025c9a1c523f4a583badd2664fd66c00b1d052cbdd56e97db"
+  },
+  {
+    "tool": "ls",
+    "path": "src/commons/utils/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 158,
+    "digest": "524d9b4461decb5df239b9ca224ceeb644ccd98603fc72188c1ad511843b4539"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/uuid.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1077,
+    "digest": "90cdc75216c3471429d8307973ee1147d796b3a04804a3d7856be9ffdf623da8"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/strings.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1913,
+    "digest": "690a112a34b8516322910ae6232dc84477b045bd52ef38eb9389be424b1758e9"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/url.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1009,
+    "digest": "67b360431d525058a594d7bb1aa5abcb10dba1785145811d28ea2cdd17a846a6"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/occ/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 37,
+    "digest": "95496d6a97e74636ce3a310cc8bbff1beb881d4685a5efbf352a8bc994fa50cd"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1187,
+    "digest": "96d06a9241a1bfc35beaa2404a5d00177ff5038cebc5f6e96ad2eac4a899988a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/repositories.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1573,
+    "digest": "a9c022760c0902077263b278d623369dc89c56b8216005b0a4eaaac0cec902f9"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/db/models/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 31,
+    "digest": "2829a6f3a7dd9519763d99835697453a126a902ddfb7acb5b133037d4b993ce9"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1830,
+    "digest": "ced512c6ddbe7a7825ba4f77456059c9557092444af5de07149b7e5673a4f813"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1325,
+    "digest": "57f88ab8e13ec2625cdedc819ce6f961be0a63f2cdd5134bca23e30b5d354ab1"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/serializers/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 21,
+    "digest": "6e5b281a83555572627a39c36e64357452bda6d1b81a5686a4137837172f126a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1452,
+    "digest": "defad7cbdf0649c387ea2989c04d42c460bd7dead55e7dc5186225a457e11a39"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1506,
+    "digest": "f3d8f392ef2e9e7025c9a1c523f4a583badd2664fd66c00b1d052cbdd56e97db"
+  },
+  {
+    "tool": "ls",
+    "path": "src/commons/utils/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 158,
+    "digest": "524d9b4461decb5df239b9ca224ceeb644ccd98603fc72188c1ad511843b4539"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/uuid.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1077,
+    "digest": "90cdc75216c3471429d8307973ee1147d796b3a04804a3d7856be9ffdf623da8"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/strings.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1913,
+    "digest": "690a112a34b8516322910ae6232dc84477b045bd52ef38eb9389be424b1758e9"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/url.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1009,
+    "digest": "67b360431d525058a594d7bb1aa5abcb10dba1785145811d28ea2cdd17a846a6"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/occ/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 37,
+    "digest": "95496d6a97e74636ce3a310cc8bbff1beb881d4685a5efbf352a8bc994fa50cd"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1187,
+    "digest": "96d06a9241a1bfc35beaa2404a5d00177ff5038cebc5f6e96ad2eac4a899988a"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/db/models/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 31,
+    "digest": "2829a6f3a7dd9519763d99835697453a126a902ddfb7acb5b133037d4b993ce9"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1830,
+    "digest": "ced512c6ddbe7a7825ba4f77456059c9557092444af5de07149b7e5673a4f813"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1325,
+    "digest": "57f88ab8e13ec2625cdedc819ce6f961be0a63f2cdd5134bca23e30b5d354ab1"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/serializers/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 21,
+    "digest": "6e5b281a83555572627a39c36e64357452bda6d1b81a5686a4137837172f126a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1452,
+    "digest": "defad7cbdf0649c387ea2989c04d42c460bd7dead55e7dc5186225a457e11a39"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1506,
+    "digest": "f3d8f392ef2e9e7025c9a1c523f4a583badd2664fd66c00b1d052cbdd56e97db"
+  },
+  {
+    "tool": "ls",
+    "path": "src/commons/utils/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 158,
+    "digest": "524d9b4461decb5df239b9ca224ceeb644ccd98603fc72188c1ad511843b4539"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/uuid.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1077,
+    "digest": "90cdc75216c3471429d8307973ee1147d796b3a04804a3d7856be9ffdf623da8"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/strings.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1913,
+    "digest": "690a112a34b8516322910ae6232dc84477b045bd52ef38eb9389be424b1758e9"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/url.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1009,
+    "digest": "67b360431d525058a594d7bb1aa5abcb10dba1785145811d28ea2cdd17a846a6"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/occ/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 37,
+    "digest": "95496d6a97e74636ce3a310cc8bbff1beb881d4685a5efbf352a8bc994fa50cd"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1187,
+    "digest": "96d06a9241a1bfc35beaa2404a5d00177ff5038cebc5f6e96ad2eac4a899988a"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/db/models/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 31,
+    "digest": "2829a6f3a7dd9519763d99835697453a126a902ddfb7acb5b133037d4b993ce9"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1830,
+    "digest": "ced512c6ddbe7a7825ba4f77456059c9557092444af5de07149b7e5673a4f813"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1325,
+    "digest": "57f88ab8e13ec2625cdedc819ce6f961be0a63f2cdd5134bca23e30b5d354ab1"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/serializers/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 21,
+    "digest": "6e5b281a83555572627a39c36e64357452bda6d1b81a5686a4137837172f126a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1452,
+    "digest": "defad7cbdf0649c387ea2989c04d42c460bd7dead55e7dc5186225a457e11a39"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1506,
+    "digest": "f3d8f392ef2e9e7025c9a1c523f4a583badd2664fd66c00b1d052cbdd56e97db"
+  },
+  {
+    "tool": "ls",
+    "path": "src/commons/utils/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 158,
+    "digest": "524d9b4461decb5df239b9ca224ceeb644ccd98603fc72188c1ad511843b4539"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/uuid.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1077,
+    "digest": "90cdc75216c3471429d8307973ee1147d796b3a04804a3d7856be9ffdf623da8"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/strings.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1913,
+    "digest": "690a112a34b8516322910ae6232dc84477b045bd52ef38eb9389be424b1758e9"
+  },
+  {
+    "tool": "read",
+    "path": "src/commons/utils/url.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1009,
+    "digest": "67b360431d525058a594d7bb1aa5abcb10dba1785145811d28ea2cdd17a846a6"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/occ/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 37,
+    "digest": "95496d6a97e74636ce3a310cc8bbff1beb881d4685a5efbf352a8bc994fa50cd"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/occ/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1187,
+    "digest": "96d06a9241a1bfc35beaa2404a5d00177ff5038cebc5f6e96ad2eac4a899988a"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/db/models/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 31,
+    "digest": "2829a6f3a7dd9519763d99835697453a126a902ddfb7acb5b133037d4b993ce9"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1830,
+    "digest": "ced512c6ddbe7a7825ba4f77456059c9557092444af5de07149b7e5673a4f813"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/db/models/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1325,
+    "digest": "57f88ab8e13ec2625cdedc819ce6f961be0a63f2cdd5134bca23e30b5d354ab1"
+  },
+  {
+    "tool": "ls",
+    "path": "src/base/serializers/",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 21,
+    "digest": "6e5b281a83555572627a39c36e64357452bda6d1b81a5686a4137837172f126a"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/__init__.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1452,
+    "digest": "defad7cbdf0649c387ea2989c04d42c460bd7dead55e7dc5186225a457e11a39"
+  },
+  {
+    "tool": "read",
+    "path": "src/base/serializers/fields.py",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1506,
+    "digest": "f3d8f392ef2e9e7025c9a1c523f4a583badd2664fd66c00b1d052cbdd56e97db"
+  }
+]

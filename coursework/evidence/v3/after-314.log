@@ -1,0 +1,8 @@
+Python 3.14.4
+sitecustomize: /usr/lib/python3.14/sitecustomize.py
+native UUID version: 7
+6.1.2
+pytest 9.1.1
+System check identified no issues (0 silenced).
+  No migrations to apply.
+====================== 113 passed, 96 warnings in 12.96s =======================

@@ -1,0 +1,10 @@
+PASS architecture.yaml repo:architecture
+PASS contracts.yaml repo:contracts
+PASS data-flow.yaml repo:data-flow
+PASS data-model.yaml repo:data-model
+PASS dependency-rules.yaml repo:dependency-rules
+PASS design-issues.yaml repo:design-issues
+PASS invariants.yaml repo:invariants
+PASS repo-inventory.yaml repo:repo-inventory
+PASS risk-register.yaml repo:risk-register
+PASS testing-strategy.yaml repo:testing-strategy

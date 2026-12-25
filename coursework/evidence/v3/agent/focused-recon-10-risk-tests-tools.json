@@ -1,0 +1,56 @@
+[
+  {
+    "tool": "read",
+    "path": "src/tests/stories/stories/test_api.py",
+    "offset": null,
+    "limit": 110,
+    "status": "ok",
+    "chars": 3705,
+    "digest": "3202641674a8f8b2115458bdd1fb8a76780a4c33bf47517f80b00b8e682bf7e8"
+  },
+  {
+    "tool": "read",
+    "path": "src/pytest.ini",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 261,
+    "digest": "9148594f13cf0d8daeeb32966c9b7fe6324ad5e5797182f6db91e68aeaa48cf9"
+  },
+  {
+    "tool": "read",
+    "path": "skills/_shared/references/schemas/common.schema.json",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 3613,
+    "digest": "3318515c44463c91603fc7c2231519f2abe92ee40fb182b6219d8120a2362597"
+  },
+  {
+    "tool": "read",
+    "path": "skills/_shared/references/artifact-api.md",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 3416,
+    "digest": "eee58ea58dba3b91ef1c1ff46e6c8e6e0a825358ff264ec6c82c87d481c9ffbe"
+  },
+  {
+    "tool": "read",
+    "path": "skills/_shared/references/schemas/testing-strategy.schema.json",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 1696,
+    "digest": "5891e555a531413fe5818223a24d3fb327e11c882bed2755e8f098c42877cc9c"
+  },
+  {
+    "tool": "write",
+    "path": "docs/agent/api/testing-strategy.yaml",
+    "offset": null,
+    "limit": null,
+    "status": "ok",
+    "chars": 58,
+    "digest": "489d5d9adaa22739ae54b09f748adb4a2b2c4c2956d0067e4666e34bbb39c660"
+  }
+]
